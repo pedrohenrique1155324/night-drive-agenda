@@ -1,5 +1,5 @@
-/* Night Drive Agenda: offline support. Build d817b1deea2a */
-const CACHE = 'nda-d817b1deea2a';
+/* Night Drive Agenda: offline support. Build 3aa752b613b0 */
+const CACHE = 'nda-3aa752b613b0';
 const FILES = ["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","fonts/barlow-latin-300-normal.woff2","fonts/barlow-latin-400-normal.woff2","fonts/barlow-latin-500-normal.woff2","fonts/barlow-latin-600-normal.woff2"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

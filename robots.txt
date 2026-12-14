@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://pedrohenrique1155324.github.io/night-drive-agenda/sitemap.xml
