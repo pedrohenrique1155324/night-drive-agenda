@@ -23,6 +23,8 @@
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="app/icon-180.png">
+<script>/* the glow at the top follows the visitor's clock: moonlight at night, a warm streetlight at dusk, first light at dawn */
+(function(){var d=new Date(),m=d.getHours()*60+d.getMinutes(),K=[[0,.11,.03],[180,.07,.01],[300,.06,.06],[400,.05,.2],[500,.09,.03],[1000,.09,.03],[1140,.09,.18],[1260,.13,.04],[1440,.11,.03]],i=0;while(i<K.length-2&&K[i+1][0]<=m)i++;var a=K[i],b=K[i+1],f=(m-a[0])/(b[0]-a[0]),s=document.documentElement.style;s.setProperty('--moon',(a[1]+(b[1]-a[1])*f).toFixed(3));s.setProperty('--warm',(a[2]+(b[2]-a[2])*f).toFixed(3));})();</script>
 <style>
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
@@ -31,7 +33,24 @@
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--soft);font:17px/1.6 Barlow,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(900px 420px at 50% -120px,rgba(140,203,255,.10),transparent 70%) no-repeat,var(--bg)}
+  background:radial-gradient(900px 420px at 50% -120px,rgba(140,203,255,var(--moon,.10)),transparent 70%) no-repeat,radial-gradient(640px 300px at 12% -150px,rgba(255,164,120,var(--warm,0)),transparent 72%) no-repeat,var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .16 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(130% 100% at 50% 40%,transparent 58%,rgba(0,0,0,.30) 100%)}
+header,main,footer{position:relative;z-index:1}
+.lights{position:absolute;left:0;top:0;width:100%;height:460px;overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.lights i{position:absolute;left:0;top:var(--y);width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);border-radius:50%;opacity:var(--o);background:radial-gradient(circle,rgba(255,196,132,.7),rgba(255,170,100,.16) 38%,transparent 70%);will-change:transform;transform:translateX(var(--x));animation:pass var(--d) linear var(--w) infinite}
+.lights i.ice{background:radial-gradient(circle,rgba(200,228,255,.75),rgba(140,203,255,.16) 38%,transparent 70%)}
+.lights i:nth-child(1){--y:40px;--s:150px;--o:.30;--d:15s;--w:-2s;--x:18vw}
+.lights i:nth-child(2){--y:150px;--s:84px;--o:.26;--d:10s;--w:-7s;--x:64vw}
+.lights i:nth-child(3){--y:6px;--s:220px;--o:.16;--d:21s;--w:-11s;--x:86vw}
+.lights i:nth-child(4){--y:236px;--s:62px;--o:.32;--d:8s;--w:-4s;--x:40vw}
+.lights i:nth-child(5){--y:104px;--s:120px;--o:.18;--d:17s;--w:-13s;--x:8vw}
+.lights i:nth-child(6){--y:300px;--s:170px;--o:.10;--d:24s;--w:-5s;--x:74vw}
+.lights i:nth-child(7){--y:196px;--s:44px;--o:.34;--d:7s;--w:-1s;--x:52vw}
+@keyframes pass{from{transform:translateX(calc(100vw + 120px))}to{transform:translateX(-120px)}}
+@media (prefers-reduced-motion:reduce){.lights i{animation:none}}
+.sign{position:relative;display:inline-block;margin:64px 0 6px;padding:18px 24px 14px;border:1.5px solid rgba(230,233,238,.75);border-radius:14px;background:#10151b;box-shadow:0 0 0 5px #10151b,0 0 0 6px rgba(230,233,238,.18),0 18px 50px rgba(0,0,0,.45)}
+.sign small{position:absolute;top:-13px;left:18px;padding:3px 10px;border-radius:6px;background:var(--acc);color:#06121e;font-size:12px;font-weight:500;letter-spacing:.12em}
+.sign h1{margin:0}
 main,header,footer{max-width:720px;margin:0 auto;padding:0 22px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:28px}
 header img{width:40px;height:40px;border-radius:10px}
@@ -67,6 +86,7 @@ footer a{color:var(--mute)}
 </style>
 </head>
 <body>
+<div class="lights" aria-hidden="true"><i></i><i class="ice"></i><i></i><i></i><i class="ice"></i><i></i><i class="ice"></i></div>
 <header><a href="index.html" aria-hidden="true" tabindex="-1"><img src="icon.png" alt="" width="40" height="40"></a><a href="index.html">Night Drive Agenda</a>
 <nav aria-label="Pages"><a href="app/">Open app</a><a href="index.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
 <main>

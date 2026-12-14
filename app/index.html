@@ -52,10 +52,13 @@ button:disabled{cursor:default}
 [hidden]{display:none!important}
 svg{display:block}
 .sky{position:absolute;left:0;right:0;top:0;height:380px;pointer-events:none;z-index:0;background:
-radial-gradient(170px 170px at 86% 30px,rgba(140,203,255,.085),transparent 70%),
-radial-gradient(90px 90px at 68% 6px,rgba(255,178,122,.05),transparent 70%),
-radial-gradient(130px 130px at 6% 140px,rgba(140,203,255,.04),transparent 70%),
-linear-gradient(180deg,#10141a 0%,rgba(11,13,16,0) 100%)}
+radial-gradient(170px 170px at 86% 30px,rgba(140,203,255,var(--sky-moon,.085)),transparent 70%),
+radial-gradient(150px 120px at 68% 6px,rgba(255,178,122,var(--sky-warm,.05)),transparent 70%),
+radial-gradient(130px 130px at 6% 140px,rgba(140,203,255,var(--sky-haze,.04)),transparent 70%),
+radial-gradient(440px 230px at 14% -30px,rgba(255,158,118,var(--sky-dawn,0)),transparent 75%),
+linear-gradient(180deg,var(--sky-top,#10141a) 0%,rgba(11,13,16,0) 100%)}
+/* film grain and a soft vignette over everything, like a photo taken on a night drive; it never catches a tap */
+body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .16 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),radial-gradient(130% 100% at 50% 40%,transparent 58%,rgba(0,0,0,.30) 100%)}
 #app{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:calc(8px + var(--sat)) max(18px,var(--sar)) calc(180px + var(--sab)) max(18px,var(--sal))}
 
 /* header */
@@ -202,7 +205,30 @@ linear-gradient(180deg,#10141a 0%,rgba(11,13,16,0) 100%)}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .plus{min-width:60px;height:44px;border-radius:12px;background:var(--s2);border:1px solid var(--line2);color:var(--acc);font-weight:600;font-size:15px;padding:0 12px;text-align:center}
 .goal.met .meta{color:var(--acc)}
-.goal.met .pb i{box-shadow:0 0 10px var(--glow)}
+.gg{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center}
+.gauge{width:58px;height:46px;overflow:visible}
+.g-k{stroke:var(--line2);stroke-width:1.4;stroke-linecap:round;fill:none}
+.g-t,.g-v{fill:none;stroke-width:4;stroke-linecap:round}
+.g-t{stroke:var(--s3)}
+.g-v{stroke:var(--acc)}
+.g-n{stroke:var(--soft);stroke-width:1.6;stroke-linecap:round}
+.g-h{fill:var(--soft)}
+.gauge.met .g-v{filter:drop-shadow(0 0 4px rgba(140,203,255,.65))}
+.gauge.met .g-n{stroke:var(--acc)}
+.gauge.met .g-h{fill:var(--acc)}
+.seg{display:flex;gap:3px;margin-top:12px}
+.seg i{flex:1;height:5px;border-radius:2px;background:var(--s3)}
+.seg i.on{background:var(--acc);box-shadow:0 0 8px var(--glow)}
+.dash{display:grid;gap:8px;margin-top:16px;padding:14px 10px 13px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 150% at 50% 0,rgba(140,203,255,.07),transparent 60%),var(--s1);box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.dash>div{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.dash small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.odo{display:inline-flex;gap:2px;font-size:20px;font-weight:500;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.odo b{font-weight:500;min-width:18px;padding:6px 2px 5px;border-radius:5px;text-align:center;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(255,255,255,.035) 32%,rgba(255,255,255,.035) 68%,rgba(0,0,0,.5)),#0d1014}
+.odo i{font-style:normal;color:var(--faint);padding:6px 1px 5px}
+.odo.lit b{color:var(--acc);text-shadow:0 0 10px var(--glow)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.night{display:flex;gap:10px;align-items:flex-start;margin:14px 2px 0;color:var(--mute);font-size:14px;line-height:1.5}
+.night::before{content:"";width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--glow);flex:none}
 .rt{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;cursor:pointer}
 .rtm b{display:block;font-weight:500;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rtm small{color:var(--mute);font-size:13px}
@@ -1368,12 +1394,14 @@ function banner() {
 }
 const sigOf = (sched, n) => sched.map((e) => (e.e <= n ? 'p' : e.s <= n ? 'c' : 'f')).join('');
 const unfinishedOn = (date) => dayEntries(date).filter((e) => e.kind === 'task' && !e.done && !e.dropped);
+const NIGHT = "The city's asleep. A new day has already started, and rest is part of the plan.";
 function renderDay() {
   const root = $('#v-day');
   if (!S.ready) { root.innerHTML = '<div class="now"><div class="lab">Loading</div><h2>Getting your day…</h2></div>'; return; }
   const date = S.sel, t = todayS(), isT = date === t, pastDay = date < t, n = nowMin();
   const E = dayEntries(date), sched = E.filter((e) => e.s != null), any = E.filter((e) => e.s == null && !e.dropped);
   let h = isT ? nowCard(sched, any, n) : '';
+  if (isT && n < 300) h += `<p class="night">${esc(NIGHT)}</p>`;
   if (pastDay) {
     const left = unfinishedOn(date).length;
     h += `<div class="acts${left ? '' : ' one'}"><button type="button" class="btn warn" data-act="disrupt">${IC.detour}Something came up</button>${left ? `<button type="button" class="btn" data-act="bringday">${IC.bring}Move ${left} to today</button>` : ''}</div>`;
@@ -1384,20 +1412,56 @@ function renderDay() {
   if (isT) h += keepBanner() + banner();
   if (!sched.length && !any.length) {
     h += pastDay
-      ? '<div class="empty"><p class="et">Nothing was planned for this day.</p><p>Past days keep what you planned and what got done.</p></div>'
-      : `<div class="empty"><p class="et">Nothing planned${isT ? ' yet' : ' for this day'}.</p><p>The road's clear. Add what's coming up, or set up the things you do every week.</p><div class="eb"><button type="button" class="btn" data-act="new" data-kind="commit">Commitment</button><button type="button" class="btn" data-act="new" data-kind="task">Task</button></div><button type="button" class="link" data-act="tab" data-tab="routine">Set up your weekly routine</button></div>`;
+      ? '<div class="empty"><p class="et">Nothing was planned for this day.</p><p>That stretch of road is behind you. Past days keep what you planned and what got done.</p></div>'
+      : `<div class="empty"><p class="et">Nothing on the road${isT ? ' yet' : ' for this day'}.</p><p>The city's quiet. Add what's coming up, or set up the things you do every week.</p><div class="eb"><button type="button" class="btn" data-act="new" data-kind="commit">Commitment</button><button type="button" class="btn" data-act="new" data-kind="task">Task</button></div><button type="button" class="link" data-act="tab" data-tab="routine">Set up your weekly routine</button></div>`;
   }
   h += timeline(sched, date, n);
   if (any.length) h += anytime(any);
   root.innerHTML = h;
   S.sig = date + sigOf(sched, n);
 }
+/* A small speedometer: a 240° dial with ticks; the arc and the needle show how far the goal has come. */
+function gauge(p, met) {
+  p = Math.max(0, Math.min(1, p));
+  const cx = 29, cy = 29, r = 21;
+  const pt = (deg, rad) => `${(cx + rad * Math.cos((deg * Math.PI) / 180)).toFixed(2)} ${(cy + rad * Math.sin((deg * Math.PI) / 180)).toFixed(2)}`;
+  const arc = `M${pt(150, r)}A${r} ${r} 0 1 1 ${pt(30, r)}`;
+  const ang = 150 + 240 * p;
+  let s = `<svg class="gauge${met ? ' met' : ''}" viewBox="0 0 58 46" aria-hidden="true">`;
+  for (let i = 0; i < 7; i++) s += `<path class="g-k" d="M${pt(150 + i * 40, r + 4)}L${pt(150 + i * 40, r + 7)}"/>`;
+  s += `<path class="g-t" d="${arc}" pathLength="100"/>`;
+  if (p > 0) s += `<path class="g-v" d="${arc}" pathLength="100" stroke-dasharray="${(p * 100).toFixed(1)} 200"/>`;
+  return s + `<path class="g-n" d="M${pt(ang + 180, 4)}L${pt(ang, r - 5)}"/><circle class="g-h" cx="${cx}" cy="${cy}" r="2.6"/></svg>`;
+}
+/* Odometer digits: "2/4" becomes 02/04 on little drums. */
+function odo(v, lit) {
+  const txt = String(v).replace(/\d+/g, (d) => d.padStart(2, '0'));
+  return `<span class="odo${lit ? ' lit' : ''}" aria-hidden="true">${[...txt].map((c) => (/\d/.test(c) ? `<b>${c}</b>` : `<i>${esc(c)}</i>`)).join('')}</span>`;
+}
+function dash(tg, ob) {
+  if (!tg.length && !ob.length) return '';
+  const cells = [];
+  if (tg.length) {
+    const met = tg.filter((g) => goalProgress(g) >= g.target).length;
+    cells.push(`<div><small>Goals met</small>${odo(`${met}/${tg.length}`, met === tg.length)}<span class="sr">${met} of ${tg.length} goals met</span></div>`);
+  }
+  if (ob.length) {
+    const all = ob.reduce((s, g) => s + g.steps.length, 0), done = ob.reduce((s, g) => s + g.steps.filter((x) => x.done).length, 0);
+    cells.push(`<div><small>Steps done</small>${odo(`${done}/${all}`, !!all && done === all)}<span class="sr">${done} of ${all} steps done</span></div>`);
+  }
+  const t = todayS(), ws = weekStart(S.sel);
+  if (t >= ws && t <= addDays(ws, 6)) {
+    const left = 8 - wdOf(t);
+    cells.push(`<div><small>Days left</small>${odo(left, false)}<span class="sr">${left} ${left === 1 ? 'day' : 'days'} left this week</span></div>`);
+  }
+  return `<div class="dash" role="group" aria-label="This week at a glance" style="grid-template-columns:repeat(${cells.length},minmax(0,1fr))">${cells.join('')}</div>`;
+}
 function goalCard(g) {
   const v = goalProgress(g), pct = Math.min(100, (v / g.target) * 100), met = v >= g.target;
   const when = g.per === 'week' ? 'this week' : S.sel === todayS() ? 'today' : `on ${shortDate(S.sel)}`;
   const amt = g.unit === 'hours' ? `${fNum(v)} of ${fNum(g.target)} hours` : `${fNum(v)} of ${fNum(g.target)} ${g.target === 1 ? 'time' : 'times'}`;
   const id = esc(g.id);
-  return `<div class="card goal${met ? ' met' : ''}"><div class="gr"><div class="body" data-act="goal" data-id="${id}"><button type="button" class="ttl" data-act="goal" data-id="${id}">${esc(g.title || 'Untitled goal')}</button><div class="meta">${esc(met ? `${amt} · done ${when}` : `${amt} ${when}`)}</div></div><button type="button" class="plus" data-act="log" data-id="${id}" aria-label="${g.unit === 'hours' ? 'Log 30 minutes' : 'Log one'}: ${esc(g.title)}">${g.unit === 'hours' ? '+30m' : '+1'}</button></div><div class="pb"><i style="width:${pct.toFixed(1)}%"></i></div></div>`;
+  return `<div class="card goal${met ? ' met' : ''}"><div class="gg">${gauge(pct / 100, met)}<div class="body" data-act="goal" data-id="${id}"><button type="button" class="ttl" data-act="goal" data-id="${id}">${esc(g.title || 'Untitled goal')}</button><div class="meta">${esc(met ? `${amt} · done ${when}` : `${amt} ${when}`)}</div></div><button type="button" class="plus" data-act="log" data-id="${id}" aria-label="${g.unit === 'hours' ? 'Log 30 minutes' : 'Log one'}: ${esc(g.title)}">${g.unit === 'hours' ? '+30m' : '+1'}</button></div></div>`;
 }
 function dueLabel(due) {
   const diff = Math.round((parseD(due) - parseD(todayS())) / 864e5);
@@ -1410,7 +1474,7 @@ function objCard(g) {
   const n = g.steps.length, d = g.steps.filter((s) => s.done).length, id = esc(g.id);
   const parts = [n ? `${d} of ${n} steps` : 'No steps yet'];
   if (g.due) parts.push(dueLabel(g.due));
-  return `<div class="card obj"><div class="body" data-act="goal" data-id="${id}"><button type="button" class="ttl" data-act="goal" data-id="${id}">${esc(g.title || 'Untitled objective')}</button><div class="meta">${esc(parts.join(' · '))}</div></div><div class="pb"><i style="width:${(n ? (d / n) * 100 : 0).toFixed(1)}%"></i></div>${n ? `<ul class="chk">${g.steps.map((s) => `<li class="${s.done ? 'on' : ''}"><button type="button" class="cb${s.done ? ' on' : ''}" data-act="step" data-id="${id}" data-cid="${esc(s.id)}" aria-pressed="${s.done}" aria-label="${esc(s.t)}"></button><span>${esc(s.t)}</span></li>`).join('')}</ul>` : ''}</div>`;
+  return `<div class="card obj"><div class="body" data-act="goal" data-id="${id}"><button type="button" class="ttl" data-act="goal" data-id="${id}">${esc(g.title || 'Untitled objective')}</button><div class="meta">${esc(parts.join(' · '))}</div></div>${n && n <= 24 ? `<div class="seg" aria-hidden="true">${g.steps.map((s) => `<i${s.done ? ' class="on"' : ''}></i>`).join('')}</div>` : `<div class="pb"><i style="width:${(n ? (d / n) * 100 : 0).toFixed(1)}%"></i></div>`}${n ? `<ul class="chk">${g.steps.map((s) => `<li class="${s.done ? 'on' : ''}"><button type="button" class="cb${s.done ? ' on' : ''}" data-act="step" data-id="${id}" data-cid="${esc(s.id)}" aria-pressed="${s.done}" aria-label="${esc(s.t)}"></button><span>${esc(s.t)}</span></li>`).join('')}</ul>` : ''}</div>`;
 }
 function renderGoals() {
   const root = $('#v-goals');
@@ -1419,10 +1483,11 @@ function renderGoals() {
   const all = [...S.goals.values()].sort((a, b) => a.created - b.created);
   const tg = all.filter((g) => g.type === 'target'), ob = all.filter((g) => g.type === 'objective');
   let h = `<div class="vh"><h2>Goals</h2><p>Week of ${esc(shortDate(ws))} – ${esc(shortDate(addDays(ws, 6)))}</p></div>`;
+  h += dash(tg, ob);
   h += '<div class="sec"><h3>Goals</h3><button type="button" class="link" data-act="newgoal" data-type="target">New goal</button></div>';
-  h += tg.length ? tg.map(goalCard).join('') : '<div class="card emptyc"><p>Things you want to do regularly, like <b>gym 4 times a week</b> or <b>study 10 hours</b>. Link commitments and tasks to a goal and they count when you mark them done.</p></div>';
+  h += tg.length ? tg.map(goalCard).join('') : '<div class="card emptyc"><p><b>Where are you headed?</b> Things you want to do regularly, like <b>gym 4 times a week</b> or <b>study 10 hours</b>. Link commitments and tasks to a goal and they count when you mark them done.</p></div>';
   h += '<div class="sec"><h3>Objectives</h3><button type="button" class="link" data-act="newgoal" data-type="objective">New objective</button></div>';
-  h += ob.length ? ob.map(objCard).join('') : '<div class="card emptyc"><p>Bigger things you\'re working toward, broken into steps. Pass the driving test, finish the semester, save for a trip.</p></div>';
+  h += ob.length ? ob.map(objCard).join('') : '<div class="card emptyc"><p>Bigger things you\'re driving toward, broken into steps. Pass the driving test, finish the semester, save for a trip.</p></div>';
   root.innerHTML = h;
 }
 function routineCard(r) {
@@ -1441,10 +1506,11 @@ function renderRoutine() {
   const rs = activeRoutines().filter((r) => !r.from || r.from <= addDays(t, 365)).sort((a, b) => toMin(a.start) - toMin(b.start));
   let h = '<div class="vh"><h2>Weekly routine</h2><p>The commitments you repeat. They show up on their days by themselves, and you can still change or skip a single day from the Day view.</p></div>';
   h += `<div class="sec"><h3>${rs.length ? `${rs.length} repeating` : 'Nothing repeating yet'}</h3><button type="button" class="link" data-act="newroutine">Add</button></div>`;
-  h += rs.length ? rs.map(routineCard).join('') : '<div class="card emptyc"><p>Start from one of these, then set your own days and times.</p><div class="eb"><button type="button" class="btn" data-act="preset" data-p="school">School</button><button type="button" class="btn" data-act="preset" data-p="gym">Gym</button></div></div>';
+  h += rs.length ? rs.map(routineCard).join('') : '<div class="card emptyc"><p>The same roads, every week. Start from one of these, then set your own days and times.</p><div class="eb"><button type="button" class="btn" data-act="preset" data-p="school">School</button><button type="button" class="btn" data-act="preset" data-p="gym">Gym</button></div></div>';
   root.innerHTML = h;
 }
 function render() {
+  paintSky();
   renderHeader();
   if (S.tab !== 'routine') renderWeek();
   for (const t of ['day', 'goals', 'routine']) $('#v-' + t).hidden = S.tab !== t;
@@ -1452,6 +1518,29 @@ function render() {
   for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false');
   $('#fab').setAttribute('aria-label', S.tab === 'goals' ? 'New goal' : S.tab === 'routine' ? 'New routine' : 'Add to this day');
   syncOnb();
+}
+
+/* ---------- the sky follows the time of day ---------- */
+/* [minute, top of the sky (rgb), moon glow, blue haze, warm streetlight, first light of dawn] */
+const SKY = [
+  [0, [13, 17, 24], 0.11, 0.045, 0.035, 0],
+  [180, [9, 11, 15], 0.06, 0.025, 0.015, 0],
+  [300, [12, 14, 20], 0.045, 0.025, 0.03, 0.06],
+  [400, [27, 25, 33], 0.03, 0.03, 0.08, 0.2],
+  [500, [22, 28, 37], 0.05, 0.05, 0.03, 0.04],
+  [1000, [22, 28, 37], 0.05, 0.05, 0.035, 0],
+  [1140, [28, 24, 34], 0.06, 0.035, 0.17, 0.13],
+  [1260, [16, 21, 31], 0.12, 0.05, 0.06, 0],
+  [1440, [13, 17, 24], 0.11, 0.045, 0.035, 0],
+];
+function paintSky() {
+  const m = Math.max(0, Math.min(1439, nowMin()));
+  let i = 0;
+  while (i < SKY.length - 2 && SKY[i + 1][0] <= m) i++;
+  const [m0, c0, ...v0] = SKY[i], [m1, c1, ...v1] = SKY[i + 1], f = (m - m0) / (m1 - m0);
+  const mix = (a, b) => a + (b - a) * f, st = document.documentElement.style;
+  st.setProperty('--sky-top', `rgb(${c0.map((c, k) => Math.round(mix(c, c1[k]))).join(',')})`);
+  ['moon', 'haze', 'warm', 'dawn'].forEach((k, j) => st.setProperty(`--sky-${k}`, mix(v0[j], v1[j]).toFixed(3)));
 }
 
 /* ---------- toast ---------- */
@@ -2389,6 +2478,7 @@ document.addEventListener('click', (ev) => {
 
 /* ---------- clock ---------- */
 function tick() {
+  paintSky();
   if (!S.sel) return;
   const t = todayS();
   if (t !== S.lastToday) { if (S.sel === S.lastToday) S.sel = t; S.lastToday = t; ensureWindow(); render(); return; }
@@ -2403,6 +2493,8 @@ function tick() {
   if (bar) bar.outerHTML = dayBar(sched, true, n);
   const nl = $('#v-day .nowl .t');
   if (nl) nl.textContent = fT(n);
+  const nt = $('#v-day .night');
+  if (nt && n >= 300) nt.remove();
 }
 setInterval(tick, 20000);
 document.addEventListener('visibilitychange', () => {
