@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://pfnhcegiznirqeqdxrcf.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Night Drive Agenda</title>
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
 <meta name="theme-color" content="#0b0d10">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="A calm, dark daily planner: one timeline for your day, checklists, goals, and a reshuffle when something comes up. No account; everything stays on your device.">
+<meta name="description" content="A calm, dark daily planner: one timeline for your day, checklists, goals, and a reshuffle when something comes up. Works offline; a free account keeps your agenda safe on any device.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Night Drive Agenda">
 <meta property="og:title" content="Night Drive Agenda">
-<meta property="og:description" content="A calm, dark daily planner: one timeline for your day, checklists, goals, and a reshuffle when something comes up. No account; everything stays on your device.">
+<meta property="og:description" content="A calm, dark daily planner: one timeline for your day, checklists, goals, and a reshuffle when something comes up. Works offline; a free account keeps your agenda safe on any device.">
 <meta property="og:url" content="https://pedrohenrique1155324.github.io/night-drive-agenda/app/">
 <meta property="og:image" content="https://pedrohenrique1155324.github.io/night-drive-agenda/og.png">
 <meta property="og:image:width" content="1200">
@@ -63,6 +63,9 @@ linear-gradient(180deg,#10141a 0%,rgba(11,13,16,0) 100%)}
 .dl{font-size:15px;color:var(--mute);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tra{display:flex;align-items:center;gap:4px;flex:none}
 .sync{font-size:13px;color:var(--faint);margin-right:4px}
+.sync[data-act]{color:var(--acc);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.obl{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
+.acct{word-break:break-all;color:var(--ink)}
 .pill{min-height:32px;padding:0 13px;border-radius:16px;background:var(--acc-a);color:var(--acc);font-size:14px;font-weight:500}
 .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mute);flex:none}
 .icon svg{width:22px;height:22px}
@@ -272,7 +275,7 @@ dialog[open]{animation:up .22s cubic-bezier(.2,.8,.2,1)}
 .f>label,.lbl{font-size:14px;color:var(--mute)}
 .gl{font-size:13px;color:var(--faint);margin:28px 0 0;font-weight:500}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:11px 12px;width:100%;-webkit-appearance:none;appearance:none;display:block}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=time],input[type=date],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:11px 12px;width:100%;-webkit-appearance:none;appearance:none;display:block}
 input::placeholder,textarea::placeholder{color:var(--faint)}
 input[type=time],input[type=date]{line-height:24px}
 input::-webkit-date-and-time-value{text-align:left}
@@ -373,9 +376,11 @@ const APP = { name: 'Night Drive Agenda', version: '1.0.0' };
 /* Legal details. taxId (CPF or CNPJ) is optional: left empty, it is simply not shown.
    Changing terms or privacy below makes everyone review and accept again,
    and the website must be rebuilt (npm run site) so site/terms.html and site/privacy.html match. */
-/* host / hostPolicy: where the web version is published. Change them if you use another host than GitHub Pages. */
-const LEGAL = { controller: 'Pedro Henrique Barria Sagrillo', taxId: '', email: 'barriapedrosagrillo@gmail.com', dpo: '', effective: '2026-12-14', terms: '2.1', privacy: '2.1', minAge: 18,
-  host: 'GitHub Pages, a service of GitHub, Inc.', hostPolicy: 'the GitHub General Privacy Statement' };
+/* host / hostPolicy: where the web version is published. Change them if you use another host than GitHub Pages.
+   cloud / cloudPolicy / cloudWhere: who keeps the optional accounts (see CLOUD below). */
+const LEGAL = { controller: 'Pedro Henrique Barria Sagrillo', taxId: '', email: 'barriapedrosagrillo@gmail.com', dpo: '', effective: '2026-12-14', terms: '3.0', privacy: '3.0', minAge: 18,
+  host: 'GitHub Pages, a service of GitHub, Inc.', hostPolicy: 'the GitHub General Privacy Statement',
+  cloud: 'Supabase, Inc.', cloudPolicy: 'the Supabase Privacy Policy', cloudWhere: 'São Paulo, Brazil' };
 
 /* ---------- helpers ---------- */
 const $ = (s) => document.querySelector(s);
@@ -615,9 +620,10 @@ function planChanges(pl) {
   return ch;
 }
 
-/* ---------- storage: everything stays on this device ----------
-   In the iOS app the agenda is kept with Capacitor Preferences (iOS UserDefaults): durable, included in the
-   device's own backups and never sent anywhere. In a browser preview it falls back to localStorage. */
+/* ---------- storage on this device ----------
+   In the iOS app the agenda is kept with Capacitor Preferences (iOS UserDefaults): durable and included in the
+   device's own backups. In the web version it is kept in the browser (localStorage). With an account, the same
+   agenda is also kept in the cloud (see "account and cloud sync" below), and this copy works offline. */
 const LS = 'nightdrive.agenda.v1';
 const CAP = window.Capacitor;
 const NATIVE = !!(CAP && typeof CAP.isNativePlatform === 'function' && CAP.isNativePlatform());
@@ -664,7 +670,7 @@ async function pump() {
   writing = false;
 }
 const flushSave = () => (dirty && !writing ? pump() : Promise.resolve());
-function persist() { if (S.mode === 'local') saveLocal(); }
+function persist(col, id, body) { saveLocal(); if (col && signedIn()) enqueue(col, id, body); }
 function ensureWindow() { /* all data is in memory; nothing to load */ }
 async function startLocal() {
   S.mode = 'local';
@@ -686,10 +692,286 @@ async function startLocal() {
   S.ready = true; S.profileKnown = true; render();
   if (S.noWrite) toast("Couldn't open your saved agenda. Close the app completely and open it again.");
 }
+/* ---------- account and cloud sync (Supabase) ----------
+   Optional. Signed in, the agenda is kept in the person's account (Supabase, São Paulo) as well as on the device:
+   every change is saved here first, then sent; changes made on other devices are pulled in. Each record carries
+   the time it was changed on a device, and the most recent change wins. Signing out removes the agenda from the
+   device; it stays in the account. Without an account, everything stays only on the device.
+   CLOUD is filled in by the build from cloud.config.json: a public address and a publishable key, which only
+   allow what the database's row level security allows (each account reads and writes only its own records). */
+const CLOUD = { url: 'https://pfnhcegiznirqeqdxrcf.supabase.co', key: 'sb_publishable_yHvOm21Q7RVfipkRr2LEEQ_i3dMR1dE' };
+const CLOUD_ON = /^https:\/\/[a-z0-9]{10,40}\.supabase\.co$/.test(CLOUD.url) && /^sb_publishable_[A-Za-z0-9_-]{10,}$/.test(CLOUD.key);
+const K_SESSION = `${LS}.session`, K_QUEUE = `${LS}.queue`, K_CURSOR = `${LS}.cursor`;
+const COLS = ['items', 'routines', 'goals', 'prefs', 'profile'];
+const DEVICE_PREFS = ['installSnooze', 'webOk', 'backupAt', 'backupSnooze'];   /* per device, never synced */
+/* epoch changes whenever the account leaves this device: work started before it is dropped, never applied */
+const CL = { session: null, queue: new Map(), cursor: '', state: 'off', last: 0, running: null, again: false, timer: 0, retry: 0, epoch: 0 };
+const KV = {
+  async get(k) { if (Prefs) { const r = await Prefs.get({ key: k }); return r && typeof r.value === 'string' ? r.value : null; } return localStorage.getItem(k); },
+  async set(k, v) { if (Prefs) await Prefs.set({ key: k, value: v }); else localStorage.setItem(k, v); },
+  async del(k) { if (Prefs) await Prefs.remove({ key: k }); else localStorage.removeItem(k); },
+};
+const signedIn = () => !!CL.session;
+const qKey = (col, id) => `${col}/${id}`;
+const cloudErr = (kind, status, code) => Object.assign(new Error(kind), { kind, status: status || 0, code: String(code || '') });
+const live = (ep) => { if (ep !== CL.epoch) throw cloudErr('stale'); };
+const tsMs = (s) => Date.parse(String(s || '').replace(/(\.\d{3})\d+/, '$1')) || 0;
+function setCloud(state) {
+  if (CL.state === state) return;
+  CL.state = state; renderSync();
+  if (SH && SH.cloud && !SH.busy) { if (SH.collect) SH.collect(); redraw(SH); }
+}
+async function call(path, { method = 'GET', body, token } = {}) {
+  const h = { apikey: CLOUD.key };
+  if (body !== undefined) h['Content-Type'] = 'application/json';
+  if (token) h.Authorization = `Bearer ${token}`;
+  let r;
+  try { r = await fetch(CLOUD.url + path, { method, headers: h, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store', credentials: 'omit' }); }
+  catch (e) { throw cloudErr('offline'); }
+  const text = await r.text().catch(() => '');
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+  if (!r.ok) throw cloudErr(r.status === 401 ? 'auth' : r.status === 429 ? 'busy' : 'server', r.status, data && (data.error_code || data.code || data.error));
+  return data;
+}
+async function takeSession(d) {
+  if (!d || typeof d.access_token !== 'string' || typeof d.refresh_token !== 'string' || !d.user || typeof d.user.id !== 'string') throw cloudErr('server');
+  const exp = Number(d.expires_at) || Math.floor(Date.now() / 1000) + (Number(d.expires_in) || 3600);
+  CL.session = { at: d.access_token, rt: d.refresh_token, exp, uid: d.user.id, email: str(d.user.email, 254) };
+  try { await KV.set(K_SESSION, JSON.stringify(CL.session)); } catch (e) { /* kept in memory for this visit */ }
+}
+let refreshing = null;
+function refreshSession() {
+  if (!refreshing) {
+    refreshing = (async () => {
+      if (!CL.session) throw cloudErr('auth');
+      const ep = CL.epoch;
+      let d;
+      try { d = await call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: CL.session.rt } }); }
+      catch (e) { live(ep); if (e.kind === 'auth' || (e.kind === 'server' && e.status >= 400 && e.status < 500)) throw cloudErr('auth'); throw e; }
+      live(ep);
+      await takeSession(d);
+    })().finally(() => { refreshing = null; });
+  }
+  return refreshing;
+}
+async function authed(path, opts) {
+  if (!CL.session) throw cloudErr('auth');
+  if (CL.session.exp - Date.now() / 1000 < 60) await refreshSession();
+  try { return await call(path, { ...opts, token: CL.session.at }); }
+  catch (e) { if (e.kind !== 'auth') throw e; await refreshSession(); return call(path, { ...opts, token: CL.session.at }); }
+}
+function saveQueue() { KV.set(K_QUEUE, JSON.stringify([...CL.queue.values()])).catch(() => {}); }
+function enqueue(col, id, data, quiet) {
+  if (!COLS.includes(col) || !okId(id)) return;
+  if (col === 'prefs' && data) { data = { ...data }; for (const k of DEVICE_PREFS) delete data[k]; }
+  const prev = CL.queue.get(qKey(col, id));
+  CL.queue.set(qKey(col, id), { col, id, data: data && typeof data === 'object' ? data : null, client_updated: Math.max(Date.now(), prev ? prev.client_updated + 1 : 0) });
+  if (!quiet) { saveQueue(); scheduleSync(700); }
+}
+/* Takes one record from the account into the agenda here. Returns true if anything changed. */
+function applyRemote(r) {
+  if (!r || !COLS.includes(r.col) || !okId(r.id)) return false;
+  const data = r.data && typeof r.data === 'object' ? r.data : null;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  if (r.col === 'prefs') {
+    if (!data) return false;
+    const keep = {};
+    for (const k of DEVICE_PREFS) keep[k] = S.prefs[k];
+    const next = cleanPrefs({ ...data, ...keep });
+    if (same(next, S.prefs)) return false;
+    S.prefs = next; return true;
+  }
+  if (r.col === 'profile') {
+    const next = data ? cleanProfile(data) : null;
+    if (same(next, S.profile)) return false;
+    S.profile = next; return true;
+  }
+  const map = S[r.col], cur = map.get(r.id);
+  if (!data) { if (!cur) return false; map.delete(r.id); return true; }
+  const next = CLEAN[r.col](r.id, data);
+  if (cur && same(cur, next)) return false;
+  map.set(r.id, next); return true;
+}
+async function readAll(since, ep) {
+  const rows = [];
+  for (let offset = 0; offset < 200000; offset += 1000) {
+    const page = await authed(`/rest/v1/records?select=col,id,data,client_updated,updated_at${since ? `&updated_at=gte.${encodeURIComponent(since)}` : ''}&order=updated_at.asc,col.asc,id.asc&limit=1000&offset=${offset}`);
+    live(ep);
+    if (!Array.isArray(page)) throw cloudErr('server');
+    rows.push(...page);
+    if (page.length < 1000) break;
+  }
+  return rows;
+}
+function moveCursor(rows) {
+  let max = CL.cursor;
+  for (const r of rows) if (typeof r.updated_at === 'string' && tsMs(r.updated_at) > tsMs(max)) max = r.updated_at;
+  if (max !== CL.cursor) { CL.cursor = max; KV.set(K_CURSOR, max).catch(() => {}); }
+}
+async function pushQueue(ep) {
+  let changed = false;
+  for (let n = 0; CL.queue.size && n < 400; n++) {
+    const batch = [...CL.queue.values()].slice(0, 200);
+    const newer = await authed('/rest/v1/rpc/push_records', { method: 'POST', body: { batch } });
+    live(ep);
+    for (const b of batch) { const k = qKey(b.col, b.id), q = CL.queue.get(k); if (q && q.client_updated === b.client_updated) CL.queue.delete(k); }
+    for (const r of Array.isArray(newer) ? newer : []) if (!CL.queue.has(qKey(r.col, r.id)) && applyRemote(r)) changed = true;
+    saveQueue();
+  }
+  return changed;
+}
+async function pullChanges(ep) {
+  /* a few seconds of overlap, so a change saved while the last pull ran is never missed; applying twice is harmless */
+  const since = CL.cursor ? new Date(tsMs(CL.cursor) - 5000).toISOString() : '';
+  const rows = await readAll(since, ep);
+  let changed = false;
+  for (const r of rows) {
+    const k = qKey(r.col, r.id), q = CL.queue.get(k);
+    if (q && q.client_updated > r.client_updated) continue;   /* a newer change made here is on its way */
+    if (q) CL.queue.delete(k);
+    if (applyRemote(r)) changed = true;
+  }
+  if (rows.length) saveQueue();
+  moveCursor(rows);
+  return changed;
+}
+function scheduleSync(ms) {
+  if (!signedIn() || CL.state === 'auth') return;
+  clearTimeout(CL.timer);
+  CL.timer = setTimeout(() => { syncNow(); }, ms);
+}
+function syncNow() {
+  if (!signedIn() || CL.state === 'auth') return Promise.resolve(false);
+  if (CL.running) { CL.again = true; return CL.running; }
+  clearTimeout(CL.timer);
+  const ep = CL.epoch;
+  const run = (async () => {
+    let changed = false;
+    try {
+      for (let n = 0; n < 5; n++) {
+        CL.again = false;
+        changed = (await pushQueue(ep)) || changed;
+        changed = (await pullChanges(ep)) || changed;
+        if (!CL.again && !CL.queue.size) break;
+      }
+      CL.last = Date.now(); CL.retry = 0;
+      setCloud('ok');
+      return true;
+    } catch (e) {
+      if (e.kind === 'stale' || ep !== CL.epoch) return false;
+      setCloud(e.kind === 'offline' ? 'offline' : e.kind === 'auth' ? 'auth' : 'error');
+      if (e.kind !== 'auth') { CL.retry = Math.min(CL.retry + 1, 6); scheduleSync(Math.min(300000, 4000 * 2 ** CL.retry)); }
+      return false;
+    } finally {
+      if (CL.running === run) CL.running = null;
+      if (changed && ep === CL.epoch) { saveLocal(); if (!S.sel) S.sel = todayS(); render(); }
+    }
+  })();
+  CL.running = run;
+  return run;
+}
+/* First sign-in on a device: what is only here is added to the account; for anything in both, the account wins,
+   except the record of accepted terms, where the most recent acceptance is kept. */
+async function linkAccount() {
+  const ep = CL.epoch;
+  const rows = await readAll('', ep);
+  const cloud = new Map(rows.map((r) => [qKey(r.col, r.id), r]));
+  for (const col of ['items', 'routines', 'goals']) for (const [id, v] of S[col]) if (!cloud.has(qKey(col, id))) { const b = { ...v }; delete b.id; enqueue(col, id, b, true); }
+  const cp = cloud.get(qKey('profile', 'me'));
+  const cloudAt = cp && cp.data && typeof cp.data.acceptedAt === 'string' ? cp.data.acceptedAt : '';
+  if (S.profile && (!cloudAt || (S.profile.acceptedAt || '') > cloudAt)) enqueue('profile', 'me', { ...S.profile }, true);
+  if (!cloud.has(qKey('prefs', 'main')) && S.profile) enqueue('prefs', 'main', { ...S.prefs }, true);
+  for (const r of rows) if (!CL.queue.has(qKey(r.col, r.id))) applyRemote(r);
+  moveCursor(rows);
+  saveQueue(); saveLocal();
+  setCloud('ok'); CL.last = Date.now();
+  render();
+  await syncNow();
+}
+/* Clears the account and the whole agenda from this device (signing out, deleting the account, or another account). */
+async function forgetHere() {
+  clearTimeout(CL.timer);
+  CL.epoch++;
+  CL.session = null; CL.queue = new Map(); CL.cursor = ''; CL.last = 0; CL.retry = 0; CL.running = null; CL.again = false;
+  setCloud('off');
+  return deleteEverything();
+}
+async function signIn(email, password) {
+  const before = CL.session ? CL.session.uid : '';
+  const d = await call('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } });
+  if (before && d && d.user && d.user.id !== before) await forgetHere();
+  await takeSession(d);
+  if (before && before === CL.session.uid) { setCloud('sync'); await syncNow(); return; }   /* the same account again: keep what is waiting to sync */
+  setCloud('sync');
+  try { await linkAccount(); }
+  catch (e) {
+    /* the account couldn't be read: stay signed out, with the agenda here untouched, so trying again starts over */
+    CL.epoch++;
+    CL.session = null; CL.queue = new Map(); CL.cursor = ''; CL.running = null;
+    for (const k of [K_SESSION, K_QUEUE, K_CURSOR]) KV.del(k).catch(() => {});
+    setCloud('off');
+    throw e.kind === 'stale' ? cloudErr('server') : e;
+  }
+}
+async function signUp(email, password) {
+  await call('/functions/v1/signup', { method: 'POST', body: { email, password } });
+  await signIn(email, password);
+}
+async function signOut() {
+  const s = CL.session;
+  if (s) call('/auth/v1/logout?scope=local', { method: 'POST', token: s.at }).catch(() => {});
+  return forgetHere();
+}
+async function deleteAccount() {
+  await authed('/rest/v1/rpc/delete_my_account', { method: 'POST', body: {} });
+  return forgetHere();
+}
+function authMessage(e, mode) {
+  if (e.kind === 'offline') return "You're offline. Connect to the internet and try again.";
+  if (e.kind === 'busy' || e.code === 'too_many_attempts' || e.code === 'over_request_rate_limit') return 'Too many attempts. Wait a few minutes and try again.';
+  if (e.code === 'email_exists') return 'There is already an account with this e-mail. Sign in instead.';
+  if (e.code === 'invalid_email' || e.code === 'email_address_invalid') return 'Check the e-mail address.';
+  if (e.code === 'weak_password') return 'Use a password with at least 8 characters.';
+  if (mode === 'in' && (e.code === 'invalid_credentials' || e.status === 400)) return "The e-mail or password doesn't match.";
+  return "Couldn't reach your account right now. Try again in a moment.";
+}
+function agoLabel(t) {
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m} min ago`;
+  return m < 720 ? `at ${fT(nowMin() - m)}` : 'earlier';
+}
+function cloudLine() {
+  if (!signedIn()) return '';
+  if (CL.state === 'offline') return CL.queue.size ? "Offline. Your changes are saved here and will go to your account when you're back online." : 'Offline. Everything was saved to your account.';
+  if (CL.state === 'auth') return 'Your session ended. Sign in again to keep your agenda in sync.';
+  if (CL.state === 'error') return "Couldn't sync just now. Your changes are safe here; it will try again shortly.";
+  if (CL.state === 'sync' || CL.running) return 'Syncing…';
+  return CL.last ? `Saved to your account ${agoLabel(CL.last)}.` : 'Saved to your account.';
+}
+async function cloudStart() {
+  if (!CLOUD_ON) return;
+  try {
+    const s = JSON.parse((await KV.get(K_SESSION)) || 'null');
+    if (s && typeof s.at === 'string' && typeof s.rt === 'string' && typeof s.uid === 'string') CL.session = { at: s.at, rt: s.rt, exp: Number(s.exp) || 0, uid: s.uid, email: str(s.email, 254) };
+    const q = JSON.parse((await KV.get(K_QUEUE)) || '[]');
+    if (Array.isArray(q)) for (const x of q) if (x && COLS.includes(x.col) && okId(x.id) && Number.isFinite(x.client_updated)) CL.queue.set(qKey(x.col, x.id), { col: x.col, id: x.id, data: x.data && typeof x.data === 'object' ? x.data : null, client_updated: x.client_updated });
+    CL.cursor = str(await KV.get(K_CURSOR), 40);
+  } catch (e) { /* unreadable: start signed out */ }
+  window.addEventListener('online', () => scheduleSync(300));
+  setInterval(() => { if (!document.hidden) scheduleSync(0); }, 60000);
+  if (!CL.session) return;
+  setCloud('sync');
+  render();
+  syncNow();
+}
+
 async function boot() {
   S.sel = todayS(); S.lastToday = S.sel;
   render();
   await startLocal();
+  await cloudStart();
   if (WEB && 'serviceWorker' in navigator && document.querySelector('link[rel="manifest"]')) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
   if (STANDALONE && S.profile) keepStorage();
 }
@@ -798,7 +1080,7 @@ function goalProgress(g) {
 /* ---------- export + delete (data subject rights) ---------- */
 const EXPORT_FILE = 'night-drive-agenda-export.json';
 async function exportJson() {
-  return JSON.stringify({ app: APP.name, appVersion: APP.version, exportedAt: new Date().toISOString(), profile: S.profile, settings: S.prefs, routines: [...S.routines.values()], goals: [...S.goals.values()], items: [...S.items.values()] }, null, 2);
+  return JSON.stringify({ app: APP.name, appVersion: APP.version, exportedAt: new Date().toISOString(), account: signedIn() ? { email: CL.session.email } : null, profile: S.profile, settings: S.prefs, routines: [...S.routines.values()], goals: [...S.goals.values()], items: [...S.items.values()] }, null, 2);
 }
 /* Saves the export as a file and opens the iOS share sheet (Save to Files, AirDrop, Mail...). */
 async function shareExport(json) {
@@ -818,7 +1100,7 @@ async function deleteEverything() {
   return errors;
 }
 
-/* ---------- legal documents (one text for the web app and the iPhone app: no account, data stays on the device) ---------- */
+/* ---------- legal documents (one text for the web app and the iPhone app; the account is optional) ---------- */
 const ph = (v, label) => (v ? esc(v) : `<mark>${esc(label)}</mark>`);
 function legalDoc(kind) {
   const C = ph(LEGAL.controller, 'name of the person or company responsible');
@@ -826,52 +1108,68 @@ function legalDoc(kind) {
   const E = ph(LEGAL.email, 'contact e-mail');
   const D = LEGAL.dpo ? esc(LEGAL.dpo) : E;
   const HOST = ph(LEGAL.host, 'hosting service of the web version'), HP = ph(LEGAL.hostPolicy, 'its privacy policy');
+  const CLD = ph(LEGAL.cloud, 'provider of the accounts'), CP = ph(LEGAL.cloudPolicy, 'its privacy policy'), WH = ph(LEGAL.cloudWhere, 'where accounts are stored');
   const eff = esc(fullDate(LEGAL.effective));
   const ul = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
   if (kind === 'terms') return { title: 'Terms of Use', meta: `Version ${LEGAL.terms} · Effective ${eff}`, sec: [
     ['1. Who we are', [`${APP.name} (“the app”, “we”), offered as a web app and as an iPhone app, is provided by ${C}${ID ? `, ${ID}` : ''}. You can reach us at ${E}.`]],
     ['2. Accepting these terms', ['By completing the setup and using the app you agree to these Terms of Use and confirm that you have read our Privacy Policy. If you do not agree, do not use the app.']],
-    ['3. Who can use the app', ['You must be at least 18 years old to use the app. During setup you confirm this yourself by ticking a box; we do not ask for documents, photos or any proof of age. If you are under 18, do not use the app.']],
-    ['4. No account, your device', ['The app does not require an account. Everything you add is stored only on your device, and we never receive it, so we cannot recover it for you. You are responsible for keeping your device secure and for keeping backups.', 'In the web version your browser holds the data: removing the app from your Home Screen, clearing your browser’s website data or using private browsing can erase it, and in Safari, websites that are not installed on the Home Screen can have their data erased after some days without a visit. Install the app on your Home Screen and use Back up now, in Settings under Privacy and data, regularly to keep a copy.']],
-    ['5. Your content', ['Everything you add, such as commitments, tasks, checklists, notes and goals, remains yours. We have no access to it, we do not use it for advertising and we never sell it.']],
-    ['6. Acceptable use', ['Do not use the app to break the law, to store content you have no right to store, to disrupt the website or its hosting, or to reverse engineer the app beyond what the law allows.']],
-    ['7. What the app is, and is not', ['The app is a personal planning tool. Reshuffled schedules, time estimates and goal counts are suggestions to help you organize; you remain responsible for your decisions and commitments. The app does not send reminders or notifications and must not be relied on for medical, safety-critical, legal or financial deadlines.']],
-    ['8. Updates and availability', ['We may update the app, change or remove features, or stop offering it. The web version updates itself when you are online. Because your data is on your device, you can export it at any time in Settings, under Privacy and data.']],
-    ['9. Liability', ['The app is provided “as is” and free of charge. To the extent permitted by law, we are not liable for indirect damages, lost data or missed commitments arising from use of the app. Nothing in these terms limits rights you have under consumer protection law, including the Brazilian Consumer Defense Code (Law 8,078/1990), or any liability that the law does not allow to be limited.']],
-    ['10. Apple App Store', ['If you got the app from Apple’s App Store, Apple’s standard Licensed Application End User License Agreement also applies. These terms are between you and us, not Apple. We alone are responsible for the app, its content, maintenance and support, and for handling any claims about it, including product liability, legal compliance and intellectual property claims; Apple has no obligation to provide maintenance or support. You confirm that you are not located in a country subject to a U.S. Government embargo and are not on any U.S. Government list of prohibited or restricted parties. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you.']],
-    ['11. Ending use', ['You can stop using the app at any time. Delete all my data, in Settings under Privacy and data, erases everything the app stored on your device; removing the app does the same.']],
-    ['12. Changes to these terms', ['We may update these terms. For material changes we will ask you to review and accept the new version in the app before you continue. The version and effective date are shown at the top of this page.']],
-    ['13. Governing law', ['These terms are governed by the laws of the Federative Republic of Brazil. If you are a consumer, you may bring claims before the courts of your place of residence, and mandatory consumer protections of your country of residence continue to apply.']],
-    ['14. Contact', [`Questions about these terms or the app: ${E}.`]],
+    ['3. Who can use the app', ['You must be at least 18 years old to use the app. During setup you confirm this yourself by ticking a box; we do not ask for documents, photos or any proof of age. If you are under 18, do not use the app or create an account.']],
+    ['4. With or without an account', [
+      `You can use the app with a free account or without one. With an account, your agenda is saved to it as you use the app, kept by ${CLD} in ${WH}, and you can sign in on other devices to use the same agenda. Your device also keeps a copy, so the app works offline and sends your changes when you are back online.`,
+      'Without an account, everything stays only on your device and we never receive it, so we cannot recover it for you. In the web version your browser holds it: removing the app from your Home Screen, clearing your browser’s website data or using private browsing can erase it, and Safari can erase the data of websites that are not installed on the Home Screen after some days without a visit. Use Back up now, in Settings under Privacy and data, to keep a copy.',
+    ]],
+    ['5. Your account', ['Use an e-mail address you control and a password you do not use anywhere else, and keep it secret. An account is personal: do not share it or create accounts for other people. You are responsible for what is done in your account until you tell us that it has been misused. We never see your password and cannot tell you what it is. If you forget it, write to us from the e-mail of your account and we will help you get back in after checking that the account is yours.']],
+    ['6. Your content', ['Everything you add, such as commitments, tasks, checklists, notes and goals, remains yours. With an account, we keep it only to provide the service: to save it, sync it between your devices and give it back to you. We do not look at it unless you ask us for help with it or the law requires us to, we do not use it for advertising and we never sell it.']],
+    ['7. Acceptable use', ['Do not use the app to break the law, to store content you have no right to store, to try to access other people’s accounts or data, to overload or disrupt the service or its providers, to create accounts automatically, or to reverse engineer the app beyond what the law allows. We may suspend or close an account used in breach of these terms or of the law, telling you why where the law allows.']],
+    ['8. What the app is, and is not', ['The app is a personal planning tool. Reshuffled schedules, time estimates and goal counts are suggestions to help you organize; you remain responsible for your decisions and commitments. The app does not send reminders or notifications and must not be relied on for medical, safety-critical, legal or financial deadlines.']],
+    ['9. Availability and changes to the service', ['The app and the accounts are free and offered without guaranteed availability. Syncing may be interrupted, for example for maintenance or by our providers; your device keeps its copy and syncs when the service is back. We may update the app or change or remove features. If we decide to end the accounts service, we will give at least 30 days’ notice in the app so you can export your data. You can export everything at any time in Settings, under Privacy and data, and we recommend keeping a backup of anything important.']],
+    ['10. Liability', ['The app is provided “as is” and free of charge. To the extent permitted by law, we are not liable for indirect damages, lost data or missed commitments arising from use of the app. Nothing in these terms limits rights you have under consumer protection law, including the Brazilian Consumer Defense Code (Law 8,078/1990), or any liability that the law does not allow to be limited.']],
+    ['11. Apple App Store', ['If you got the app from Apple’s App Store, Apple’s standard Licensed Application End User License Agreement also applies. These terms are between you and us, not Apple. We alone are responsible for the app, its content, maintenance and support, and for handling any claims about it, including product liability, legal compliance and intellectual property claims; Apple has no obligation to provide maintenance or support. You confirm that you are not located in a country subject to a U.S. Government embargo and are not on any U.S. Government list of prohibited or restricted parties. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you.']],
+    ['12. Ending use', ['You can stop using the app at any time. With an account, Delete my account, in Settings under Privacy and data, deletes your account and everything in it from our servers and from your device; signing out removes the agenda from that device only. Without an account, Delete all my data erases everything the app stored on your device, and removing the app does the same.']],
+    ['13. Changes to these terms', ['We may update these terms. For material changes we will ask you to review and accept the new version in the app before you continue. The version and effective date are shown at the top of this page.']],
+    ['14. Governing law', ['These terms are governed by the laws of the Federative Republic of Brazil. If you are a consumer, you may bring claims before the courts of your place of residence, and mandatory consumer protections of your country of residence continue to apply.']],
+    ['15. Contact', [`Questions about these terms or the app: ${E}.`]],
   ] };
   return { title: 'Privacy Policy', meta: `Version ${LEGAL.privacy} · Effective ${eff}`, sec: [
-    ['1. The short version', ['We do not collect any personal data. Everything you add to the app stays on your device. There is no account, no user database, no analytics, no advertising, no tracking and no cookies. The iPhone app makes no network connections at all. The web version is downloaded from a hosting service, which necessarily sees the connection, as explained in section 5.']],
-    ['2. Who is responsible', [`${C}${ID ? ` (${ID})` : ''} publishes ${APP.name} and is responsible for it under the Brazilian General Data Protection Law (LGPD, Law 13,709/2018) and, where applicable, the EU and UK General Data Protection Regulation. Privacy contact (encarregado): ${D}.`]],
-    ['3. What the app keeps on your device', [ul([
-      'Setup: your country or region, your time zone, your confirmation that you are 18 or older, and a record of which versions of these documents you accepted and when.',
-      'Content you create: commitments, tasks, checklists, unexpected events, goals, objectives, notes and settings, including when you last made a backup.',
-    ]), 'This information is kept in the app’s storage on your device. We cannot see it, and no one else can through the app. The app does not ask for your name, e-mail, phone number, location, contacts or photos, and does not use advertising or device identifiers.']],
-    ['4. Why, and on what legal basis', ['The app uses this information only on your device, to work for you: to show and organize your agenda, adjust it to your time zone and reshuffle your day. To the extent data protection law treats this as processing by us, the legal basis is the performance of a contract with you (LGPD art. 7, V; GDPR art. 6(1)(b)). Delivering the web version through a hosting service relies on our legitimate interest in making the app available and secure (LGPD art. 7, IX; GDPR art. 6(1)(f)). We do not use any information for advertising, profiling or automated decisions.']],
-    ['5. Hosting, backups, exports and Apple', [
-      `Web version: it is hosted on ${HOST}. When your browser downloads the app or checks for an update, the host necessarily receives your IP address and basic technical information, such as your browser type, to deliver the files and protect its service, and handles them under ${HP}. We do not receive these records and they never include your agenda. Once installed, the web app works offline from your device and contacts the host only to check for updates.`,
-      'Backups: the web version keeps your data in your browser, which may not include it in your device backups, so keep a copy with Back up now, in Settings under Privacy and data. If you use the iPhone app and turn on iCloud Backup or back up your device to a computer, those backups include its data; they are handled by Apple, or by you, under Apple’s terms, not by us.',
+    ['1. The short version', [`Without an account, nothing you add leaves your device. With a free account, which is optional, we keep your e-mail address and your agenda in a database run by ${CLD} in ${WH}, only to save it and sync it between your devices. There is no advertising, no tracking, no analytics and no cookies, and we never sell your data.`]],
+    ['2. Who is responsible', [`${C}${ID ? ` (${ID})` : ''} publishes ${APP.name} and is the controller of your personal data under the Brazilian General Data Protection Law (LGPD, Law 13,709/2018) and, where applicable, the EU and UK General Data Protection Regulation. Privacy contact (encarregado): ${D}.`]],
+    ['3. What we process', [ul([
+      'On your device, always: your country or region, your time zone, your confirmation that you are 18 or older, a record of which versions of these documents you accepted and when, and the content you create (commitments, tasks, checklists, unexpected events, goals, objectives, notes and settings).',
+      'With an account, also in our database: your e-mail address; your password, which the sign-in service stores only in a one-way encrypted (hashed) form that no one can read; the same agenda content and setup record as above, with the time each record was last changed; and the times you sign in.',
+      `Technical records: to keep the service secure, ${CLD} records the connections to it, such as IP address, device and browser type, time and the request made, and keeps them for a limited period under ${CP}. To protect account creation from abuse, we also keep a keyed, irreversible code derived from the connection’s IP address for 24 hours.`,
+    ]), 'The app does not ask for your name, phone number, location, contacts or photos, and does not use advertising or device identifiers.']],
+    ['4. Why, and on what legal basis', [ul([
+      'To provide the app and, if you create one, your account: to show and organize your agenda, adjust it to your time zone, save it, sync it between your devices and give it back when you sign in. Legal basis: performance of a contract with you (LGPD art. 7, V; GDPR art. 6(1)(b)).',
+      'To keep the service and your account secure and to prevent abuse, through the technical records described above. Legal basis: our legitimate interest in a secure service (LGPD art. 7, IX; GDPR art. 6(1)(f)).',
+      'To comply with legal obligations and to exercise rights in legal proceedings, when needed (LGPD art. 7, II and VI; GDPR art. 6(1)(c)).',
+    ]), 'We do not use your data for advertising, profiling or automated decisions, and we do not use your agenda for any purpose other than giving it back to you.']],
+    ['5. Who processes data for us', [
+      `Accounts: ${CLD} provides the database, sign-in and server functions behind the accounts, as our processor (operador), under its data processing terms. Your account and agenda are stored in ${WH}.`,
+      `Website: the web version is hosted on ${HOST}. When your browser downloads the app or checks for an update, the host receives your IP address and basic technical information, such as your browser type, to deliver the files and protect its service, and handles them under ${HP}. These records never include your agenda.`,
+      'Apple: if you use the iPhone app, Apple may share with us anonymous App Store statistics, and crash reports from people who chose to share them with app developers in iOS settings. These do not include your agenda. If you turn on iCloud Backup or back up your device to a computer, those backups include the copy on your device and are handled by Apple, or by you, under Apple’s terms.',
       'Exports: when you export your data, the app creates a file and hands it to your device. It goes only where you choose, such as Files, iCloud Drive, AirDrop or Mail, and from then on is subject to that destination’s terms.',
-      'Apple may share with us anonymous App Store statistics, and crash reports from people who chose to share them with app developers in iOS settings. These do not include your agenda.',
+      'We do not sell or rent personal data, and we share it with no one else except when the law or a court order requires it.',
     ]],
-    ['6. International transfers', ['The connection data handled by the hosting service of the web version may be processed outside your country, including in the United States. This relies on the mechanisms permitted by LGPD article 33 and, where applicable, Chapter V of the GDPR.']],
-    ['7. Sensitive information', ['The app does not ask for sensitive personal data, such as information about health, religious beliefs, political opinions or sex life. Please avoid writing it in titles or notes. If you choose to, it stays on your device like everything else.']],
-    ['8. How long it is kept', ['Until you delete it. Items you delete are removed right away. Delete all my data, in Settings under Privacy and data, erases everything the app stored, including your setup and acceptance record. Removing the app also erases its data from your device. In the web version, clearing your browser’s website data erases it too, and Safari can erase the data of websites that are not installed on the Home Screen after some days without a visit. Copies you exported, or that are inside your own device backups, follow those copies.']],
-    ['9. Security', ['Your agenda never leaves your device through the app. The web version is delivered only over encrypted connections (HTTPS). Your device keeps the data in the app’s storage, and iPhones encrypt it when locked with a passcode. The app contains no advertising or analytics code, and everything it reads back, including restored backups, is checked before it is shown. Keep your device protected with a passcode to protect your agenda.']],
-    ['10. Your rights', ['Under the LGPD (art. 18) you may confirm whether your data is processed, access it, correct it, have it deleted, take it to another service (portability), learn with whom it is shared, learn about not giving consent and its consequences, and withdraw your consent. If the GDPR applies to you, you may also restrict or object to processing and lodge a complaint with your supervisory authority. California residents: we do not sell or share personal information.', `Because your data is only on your device, you exercise these rights directly in the app: edit anything to correct it; use Settings → Privacy and data → Export my data for access and portability; and use Delete all my data to erase everything and withdraw your consent. We hold no copy to send or delete. For anything else, write to ${E}; we reply within 15 days. You may also file a complaint with the ANPD at gov.br/anpd.`]],
-    ['11. Children and teenagers', ['The app is meant for adults aged 18 and over, who confirm their age during setup. We do not ask for identity documents or photos.']],
-    ['12. Changes to this policy', ['If we change how the app handles information, for example by adding an optional sync service, we will update this policy and ask you to review it in the app before anything changes for you.']],
+    ['6. International transfers', [`Your account and agenda are stored in Brazil. ${CLD} is a company based in the United States, and it and its sub-processors may access or process data from other countries to operate, secure and support the service, as may the hosting service of the website. These transfers rely on the safeguards permitted by LGPD article 33, such as standard contractual clauses in the providers’ data processing terms, and, where applicable, on Chapter V of the GDPR.`]],
+    ['7. Sensitive information', ['The app does not ask for sensitive personal data, such as information about health, religious beliefs, political opinions or sex life. Please avoid writing it in titles or notes. If you choose to, it is stored like everything else, including in your account if you have one.']],
+    ['8. How long it is kept', [ul([
+      'Your agenda: until you delete it. When you delete an item, its content is removed right away and only a deletion marker without content is kept, so your other devices remove it too.',
+      'Your account: while it exists. Delete my account, in Settings under Privacy and data, deletes your account, your agenda and your setup record from our database right away; copies in the provider’s routine backups are overwritten within its backup cycle. Signing out removes the agenda from that device only.',
+      'Without an account: on your device until you delete it. Delete all my data erases everything the app stored, removing the app does the same, and in the web version clearing your browser’s website data or Safari’s automatic clean-up of websites not installed on the Home Screen can erase it.',
+      `Technical records: for the limited periods set in ${CP}; the anti-abuse code, 24 hours. Copies you exported, or that are inside your own device backups, follow those copies.`,
+    ])]],
+    ['9. Security', ['All connections are encrypted (HTTPS). In the database, each account can read and change only its own records, a rule enforced by the database itself (row level security). Passwords are stored only in hashed form, and account creation is rate-limited. Access to the database administration is restricted to us and protected by our provider’s security controls; we do not look at your agenda unless you ask us for help with it or the law requires us to. On your device the copy is kept in the app’s storage, and iPhones encrypt it when locked with a passcode. The app contains no advertising or analytics code, and everything it reads back, including restored backups, is checked before it is shown. If a security incident could cause you relevant risk or harm, we will notify you and the ANPD as the LGPD requires.']],
+    ['10. Your rights', ['Under the LGPD (art. 18) you may confirm whether your data is processed, access it, correct it, have it anonymized, blocked or deleted, take it to another service (portability), learn with whom it is shared, learn about not giving consent and its consequences, and withdraw your consent. If the GDPR applies to you, you may also restrict or object to processing and lodge a complaint with your supervisory authority. California residents: we do not sell or share personal information.', `You can exercise most of these rights directly in the app: edit anything to correct it; use Settings → Privacy and data → Export my data for access and portability; and use Delete my account, or Delete all my data without an account, to erase everything. For anything else, write to ${E}; we reply within 15 days. You may also file a complaint with the ANPD at gov.br/anpd.`]],
+    ['11. Children and teenagers', ['The app and the accounts are meant for adults aged 18 and over, who confirm their age during setup. We do not ask for identity documents or photos. If we learn that an account belongs to someone under 18, we will delete it.']],
+    ['12. Changes to this policy', ['If we change how the app handles personal data, we will update this policy and ask you to review it in the app before anything changes for you. The version and effective date are shown at the top of this page.']],
     ['13. Contact', [`Privacy questions and requests: ${D}.`]],
   ] };
 }
 const RIGHTS = [
   ['Access and portability', 'Export a copy of everything the app stores, as a file you can keep or send.', 'export'],
-  ['Correction', 'Edit any item, goal or setting directly; changes apply immediately.', ''],
-  ['Deletion and withdrawal of consent', 'Erase everything the app stored, at any time.', 'delete'],
+  ['Correction', 'Edit any item, goal or setting directly; changes apply immediately, also in your account.', ''],
+  ['Deletion and withdrawal of consent', 'Erase everything at any time: your account, if you have one, and everything the app stored.', 'delete'],
   ['Information', 'See what the app keeps, where, and why in the Privacy Policy.', 'privacy'],
   ['Complaint', 'Contact us, or file a complaint with the ANPD (Brazil) or your local data protection authority.', ''],
 ];
@@ -891,7 +1189,9 @@ const IC = {
 /* ---------- render ---------- */
 function renderSync() {
   const el = $('#sync');
-  el.textContent = '';
+  const t = !signedIn() ? '' : CL.state === 'auth' ? 'Sign in' : CL.state === 'offline' && CL.queue.size ? 'Offline' : CL.state === 'error' ? 'Not synced' : '';
+  el.textContent = t;
+  if (t) { el.dataset.act = 'gear'; el.title = cloudLine(); } else { delete el.dataset.act; el.removeAttribute('title'); }
 }
 function summaryLine(date) {
   const t = todayS(), isT = date === t, past = date < t;
@@ -1037,7 +1337,7 @@ function backupLabel() {
   return n === Infinity ? 'never' : n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`;
 }
 function backupDue() {
-  if (!WEB || !S.profile || !hasContent()) return false;
+  if (!WEB || !S.profile || !hasContent() || signedIn()) return false;
   if (S.prefs.backupSnooze && todayS() < S.prefs.backupSnooze) return false;
   if (S.prefs.backupAt) return daysSince(S.prefs.backupAt) >= 7;
   const first = (S.profile.firstAcceptedAt || '').slice(0, 10);
@@ -1045,7 +1345,8 @@ function backupDue() {
 }
 const installOffer = () => WEB && !STANDALONE && (IOS || installEvt) && !(S.prefs.installSnooze && todayS() < S.prefs.installSnooze);
 function keepBanner() {
-  if (installOffer()) return `<div class="banner keep"><div><b>Install Night Drive</b><small>${IOS ? "On your Home Screen it keeps its own storage, so Safari won't erase your agenda." : 'Open it like an app, even offline.'}</small></div><div class="bb"><button type="button" class="btn sm" data-act="install">${installEvt ? 'Install' : 'How'}</button><button type="button" class="btn sm" data-act="install-later">Later</button></div></div>`;
+  if (installOffer()) return `<div class="banner keep"><div><b>Install Night Drive</b><small>${IOS && !signedIn() ? "On your Home Screen it keeps its own storage, so Safari won't erase your agenda." : 'Open it like an app: full screen, even offline.'}</small></div><div class="bb"><button type="button" class="btn sm" data-act="install">${installEvt ? 'Install' : 'How'}</button><button type="button" class="btn sm" data-act="install-later">Later</button></div></div>`;
+  if (backupDue() && CLOUD_ON) return `<div class="banner keep"><div><b>Keep your agenda safe</b><small>It lives only on ${DEVICE} and ${backupLabel() === 'never' ? "isn't backed up yet" : `was last backed up ${backupLabel()}`}. A free account saves it as you go, on any device.</small></div><div class="bb"><button type="button" class="btn sm pri" data-act="account">Create account</button><button type="button" class="btn sm" data-act="backup">Back up</button><button type="button" class="btn sm" data-act="backup-later">Later</button></div></div>`;
   if (backupDue()) return `<div class="banner keep"><div><b>Back up your agenda</b><small>Last backup: ${backupLabel()}. It lives only on ${DEVICE}.</small></div><div class="bb"><button type="button" class="btn sm" data-act="backup">Back up</button><button type="button" class="btn sm" data-act="backup-later">Later</button></div></div>`;
   return '';
 }
@@ -1173,12 +1474,15 @@ function toast(msg, withUndo) {
 let OB = null;
 const BEHIND = () => [$('#app'), $('#fab'), $('.tabs'), $('.sky')];
 const needsOnb = () => S.profileKnown && (!S.profile || S.profile.termsVersion !== LEGAL.terms || S.profile.privacyVersion !== LEGAL.privacy || !S.profile.ageConfirmed || S.profile.minAge !== LEGAL.minAge);
+/* After the terms, people without an account are offered one (S.offerAccount, for this visit only). */
+const wantsOnb = () => needsOnb() || !!S.offerAccount;
 function syncOnb() {
   const el = $('#onb');
-  if (needsOnb()) {
+  if (wantsOnb()) {
     if (!OB) {
       const upd = !!(S.profile && S.profile.acceptedAt);
-      OB = { step: upd ? 3 : (NEEDS_INSTALL && !S.prefs.webOk ? 0 : 1), upd, browser: false, country: S.prefs.country || (S.profile && S.profile.country) || guessCountry(), tz: S.prefs.tz || DEVICE_TZ || 'UTC', age: false, terms: false, privacy: false, err: '' };
+      OB = { step: !needsOnb() ? 4 : upd ? 3 : (NEEDS_INSTALL && !S.prefs.webOk ? 0 : 1), upd, browser: false, country: S.prefs.country || (S.profile && S.profile.country) || guessCountry(), tz: S.prefs.tz || DEVICE_TZ || 'UTC', age: false, terms: false, privacy: false, err: '',
+        mode: 'up', fromWelcome: false, email: '', pass: '', busy: false, forgot: false };
       drawOnb(true);
     }
     el.hidden = false; document.body.classList.add('lock');
@@ -1192,20 +1496,23 @@ const ck = (k, on, text) => `<button type="button" class="ck" role="checkbox" ar
 function drawOnb(focus) {
   const o = OB, el = $('#onb');
   if (!o) return;
-  const total = o.upd ? 1 : 3;
-  let h = `<div class="sky" aria-hidden="true"></div><div class="ob"><div class="obt"><span class="brand">${esc(APP.name)}</span>${total > 1 && o.step > 0 ? `<span class="step">Step ${o.step} of ${total}</span>` : ''}</div>`;
+  const total = o.upd ? 1 : CLOUD_ON ? 4 : 3;
+  const label = total > 1 && o.step > 0 && !(o.step === 4 && o.fromWelcome);
+  let h = `<div class="sky" aria-hidden="true"></div><div class="ob"><div class="obt"><span class="brand">${esc(APP.name)}</span>${label ? `<span class="step">Step ${o.step} of ${total}</span>` : ''}</div>`;
   if (o.step === 0) {
     h += `<h1 id="ob-h" tabindex="-1">Install it first.</h1>
-    <p class="lead">On iPhone, your agenda is only safe once the app is on your Home Screen. Safari can erase the saved data of websites you don't open for a while; installed, the app keeps its own storage and works offline.</p>
+    <p class="lead">${CLOUD_ON ? "On iPhone, Night Drive works best from your Home Screen: full screen, offline, with its own storage. Safari can erase what websites save if you don't open them for a while." : "On iPhone, your agenda is only safe once the app is on your Home Screen. Safari can erase the saved data of websites you don't open for a while; installed, the app keeps its own storage and works offline."}</p>
     ${installSteps()}
     ${IN_APP ? '<div class="box"><b>Opened inside another app?</b><p>Adding to the Home Screen only works in Safari. Use the menu of this app to open the page in Safari, then follow the steps.</p></div>' : '<p class="hint">Opened the link from another app, like WhatsApp or Instagram? Open it in Safari first.</p>'}
     <div class="grow"></div><div class="obf one"><button type="button" class="btn" data-o="browser">Continue in Safari instead</button></div>`;
   } else if (o.step === 1) {
     h += `<h1 id="ob-h" tabindex="-1">Welcome.</h1>
     <p class="lead">A planner for your commitments, tasks and goals that rearranges the rest of your day when something comes up.</p>
-    <div class="box"><b>No account needed</b><p>Everything you add is saved only on ${DEVICE}. Nothing is sent to us or anyone else, and there's no password to create.${WEB ? ' Keep a backup now and then: Settings → Privacy and data.' : ''}</p></div>
+    ${CLOUD_ON
+      ? `<div class="box"><b>Your agenda, kept safe</b><p>At the end of setup you can create a free account: your agenda is saved to it as you go and is there on any device you sign in. Prefer not to? It can stay only on ${DEVICE}.</p></div>`
+      : `<div class="box"><b>No account needed</b><p>Everything you add is saved only on ${DEVICE}. Nothing is sent to us or anyone else, and there's no password to create.${WEB ? ' Keep a backup now and then: Settings → Privacy and data.' : ''}</p></div>`}
     <ul class="pts"><li>Plan each day on one timeline of fixed commitments and flexible tasks.</li><li>Attach a checklist to anything, like meal prep before the gym.</li><li>Log what comes up and the rest of the day reshuffles around it.</li><li>Track weekly goals and longer objectives.</li></ul>
-    <div class="grow"></div><div class="obf one"><button type="button" class="btn pri" data-o="next">Continue</button></div>`;
+    <div class="grow"></div>${CLOUD_ON && !signedIn() ? '<div class="obf"><button type="button" class="btn" data-o="signin">Sign in</button><button type="button" class="btn pri" data-o="next">Continue</button></div>' : '<div class="obf one"><button type="button" class="btn pri" data-o="next">Continue</button></div>'}`;
   } else if (o.step === 2) {
     h += `<h1 id="ob-h" tabindex="-1">Where are you?</h1>
     <p class="lead">Your time zone sets the clock, what counts as today and how the day reshuffles. You can change it later in Settings.</p>
@@ -1214,11 +1521,26 @@ function drawOnb(focus) {
     <p class="hint" id="o-now">${esc(tzPreview(o.tz))}</p>
     ${o.err ? `<p class="err" role="alert">${esc(o.err)}</p>` : ''}
     <div class="grow"></div><div class="obf"><button type="button" class="btn" data-o="back">Back</button><button type="button" class="btn pri" data-o="next">Continue</button></div>`;
+  } else if (o.step === 4) {
+    const up = o.mode === 'up';
+    h += `<h1 id="ob-h" tabindex="-1">${up ? 'Keep your agenda safe.' : 'Welcome back.'}</h1>
+    <p class="lead">${up ? "Create a free account and your agenda is saved to it as you go. A cleared browser, private browsing or a new phone won't lose it: sign in and it's back." : 'Sign in to bring back your agenda. Everything you saved to your account comes with it.'}</p>
+    <form id="ob-acct" novalidate>
+    ${field('o-email', 'E-mail', `<input id="o-email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254" value="${esc(o.email)}"${o.busy ? ' disabled' : ''}>`)}
+    ${field('o-pass', up ? 'Password (at least 8 characters)' : 'Password', `<input id="o-pass" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" maxlength="72" value="${esc(o.pass)}"${o.busy ? ' disabled' : ''}>`)}
+    </form>
+    ${o.err ? `<p class="err" role="alert">${esc(o.err)}</p>` : ''}
+    <div class="obl"><button type="button" class="link" data-o="mode"${o.busy ? ' disabled' : ''}>${up ? 'I already have an account' : 'Create an account instead'}</button>${up ? '' : `<button type="button" class="link" data-o="forgot"${o.busy ? ' disabled' : ''}>Forgot your password?</button>`}</div>
+    ${o.forgot && !up ? `<p class="hint">Write to ${esc(LEGAL.email)} from the e-mail of your account and we'll help you get back in. We never see your password.</p>` : ''}
+    <p class="hint">Kept by ${esc(LEGAL.cloud)} in ${esc(LEGAL.cloudWhere)}. Only you can open it. <button type="button" class="link" data-o="privacy">Privacy Policy</button></p>
+    <div class="grow"></div><div class="obf"><button type="button" class="btn" data-o="${o.fromWelcome ? 'back' : 'skip'}"${o.busy ? ' disabled' : ''}>${o.fromWelcome ? 'Back' : 'Not now'}</button><button type="submit" form="ob-acct" class="btn pri"${o.busy ? ' disabled' : ''}>${o.busy ? (up ? 'Creating…' : 'Signing in…') : up ? 'Create account' : 'Sign in'}</button></div>`;
   } else {
     const ok = o.age && o.terms && o.privacy;
     h += `<h1 id="ob-h" tabindex="-1">${o.upd ? 'We updated our terms' : 'Terms and your privacy'}</h1>
     <p class="lead">${o.upd ? 'Please review the new versions before you continue.' : 'The short version, before the full documents.'}</p>
-    <ul class="pts"><li>Your agenda stays on ${DEVICE}. We never receive it.</li><li>No account, no ads, no tracking, no analytics.</li><li>Export or delete everything at any time in Settings, under Privacy and data.</li><li>Please keep health, financial and other sensitive details out of your notes.</li></ul>
+    <ul class="pts">${CLOUD_ON
+      ? `<li>With a free account, your agenda is saved to it, kept by ${esc(LEGAL.cloud)} in ${esc(LEGAL.cloudWhere)}, and only you can open it. Without one, it stays on ${DEVICE}.</li><li>No ads, no tracking, no analytics. We never sell your data.</li>`
+      : `<li>Your agenda stays on ${DEVICE}. We never receive it.</li><li>No account, no ads, no tracking, no analytics.</li>`}<li>Export or delete everything at any time${CLOUD_ON ? ', including your account,' : ''} in Settings, under Privacy and data.</li><li>Please keep health, financial and other sensitive details out of your notes.</li></ul>
     <div class="docs"><button type="button" class="btn" data-o="terms">Terms of Use</button><button type="button" class="btn" data-o="privacy">Privacy Policy</button></div>
     <button type="button" class="link" data-o="rights">Your rights over your data</button>
     <div class="age"><p class="qq" id="q-age">Are you 18 or older?</p><p class="hint">Just tick the box. No document or photo needed.</p>${ck('age', o.age, 'Yes, I am 18 or older.')}</div>
@@ -1241,12 +1563,51 @@ function acceptTerms() {
   const prof = { termsVersion: LEGAL.terms, privacyVersion: LEGAL.privacy, acceptedAt: nowIso, firstAcceptedAt: (S.profile && S.profile.firstAcceptedAt) || nowIso, ageConfirmed: true, minAge: LEGAL.minAge, country, tz, app: APP.version };
   const upd = o.upd;
   const wasToday = S.sel === todayS();
+  const offer = CLOUD_ON && !upd && !signedIn();
+  if (offer) S.offerAccount = true;
   commit('', [{ col: 'prefs', id: 'main', data: { ...S.prefs, tz, country, webOk: S.prefs.webOk || !!o.browser } }, { col: 'profile', id: 'me', data: prof }], 'none');
   keepStorage();
   if (wasToday) S.sel = todayS();
   S.lastToday = todayS();
+  if (offer && OB === o) { o.step = 4; o.mode = 'up'; o.err = ''; drawOnb(true); return; }
   render();
   toast(upd ? 'Thanks. You can carry on.' : "You're all set.");
+}
+/* The account step of the setup: create an account, or sign in (also straight from the welcome screen). */
+function obCollect() {
+  const e = document.getElementById('o-email'), p = document.getElementById('o-pass');
+  if (OB && e) OB.email = e.value;
+  if (OB && p) OB.pass = p.value;
+}
+async function obAccount() {
+  const o = OB;
+  if (!o || o.step !== 4 || o.busy) return;
+  obCollect();
+  const email = o.email.trim().toLowerCase(), up = o.mode === 'up';
+  o.err = !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email) ? 'Check the e-mail address.' : !o.pass ? 'Enter your password.' : up && o.pass.length < 8 ? 'Use a password with at least 8 characters.' : '';
+  if (o.err) { drawOnb(false); return; }
+  o.busy = true; drawOnb(false);
+  try { if (up) await signUp(email, o.pass); else await signIn(email, o.pass); }
+  catch (e) {
+    if (OB !== o) return;
+    o.busy = false;
+    if (!up && e.kind === 'server') o.pass = '';
+    if (up && e.code === 'email_exists') o.mode = 'in';
+    o.err = authMessage(e, o.mode);
+    drawOnb(false);
+    return;
+  }
+  o.pass = '';
+  S.offerAccount = false;
+  if (OB === o) OB = null;
+  render();
+  toast(up ? 'Account created. Your agenda is saved to it as you go.' : 'Signed in. Your agenda is back.');
+}
+function obSkipAccount() {
+  S.offerAccount = false;
+  OB = null;
+  render();
+  toast(`You're all set. Your agenda stays on ${DEVICE}; you can create an account any time in Settings.`);
 }
 
 /* ---------- sheets ---------- */
@@ -1546,6 +1907,7 @@ function rightsSheet(back) {
   openSheet(sh);
 }
 function dataNote() {
+  if (signedIn()) return `In your account and on ${DEVICE}. Your account is kept by ${LEGAL.cloud} in ${LEGAL.cloudWhere}, and only you can open it, with your e-mail and password. Signing out removes the agenda from ${DEVICE}; it stays in your account.`;
   if (NATIVE) return "Only on this iPhone, in the app's private storage. Nothing is sent to us or anyone else. Your iCloud or computer backups include it if you use them, and deleting the app erases it.";
   if (STANDALONE) return "Only on this device, in the app's own storage. Nothing is sent to us or anyone else. Removing the app from your Home Screen or clearing website data erases it, so keep a backup.";
   return IOS
@@ -1558,20 +1920,25 @@ function privacySheet() {
   sh.draw = () => {
     const p = S.profile;
     let h = head('Privacy and data');
-    h += `<div class="box" style="margin-top:12px"><b>Where your data lives</b><p>${esc(dataNote())}</p>${installOffer() || (WEB && !STANDALONE && IOS) ? '<button type="button" class="btn sm" style="margin-top:12px" data-s="install">How to install</button>' : ''}</div>`;
-    h += `<p class="gl">Backup</p><p class="hint">Last backup: ${backupLabel()}. Save the file somewhere safe, like iCloud Drive or your computer, and restore it on any device.</p><div class="sh-f two" style="margin-top:12px"><button type="button" class="btn" data-s="export">Back up now</button><button type="button" class="btn" data-s="restore">Restore</button></div>`;
+    const acctBtn = CLOUD_ON && !signedIn() ? '<button type="button" class="btn sm pri" style="margin:12px 10px 0 0" data-s="account">Create a free account</button>' : '';
+    const instBtn = installOffer() || (WEB && !STANDALONE && IOS) ? '<button type="button" class="btn sm" style="margin-top:12px" data-s="install">How to install</button>' : '';
+    h += `<div class="box" style="margin-top:12px"><b>Where your data lives</b><p>${esc(dataNote())}</p>${acctBtn}${instBtn}</div>`;
+    h += `<p class="gl">Backup</p><p class="hint">${signedIn() ? 'Your agenda is saved to your account as you go. You can also keep a copy as a file' : `Last backup: ${backupLabel()}. Save the file somewhere safe, like iCloud Drive or your computer,`} and restore it on any device.</p><div class="sh-f two" style="margin-top:12px"><button type="button" class="btn" data-s="export">Back up now</button><button type="button" class="btn" data-s="restore">Restore</button></div>`;
     if (p && p.acceptedAt) h += `<p class="hint">You accepted Terms v${esc(p.termsVersion)} and Privacy Policy v${esc(p.privacyVersion)} on ${esc(stampLabel(p.acceptedAt))}.</p>`;
     h += '<p class="gl">Your rights</p><ul class="rights">';
     for (const [t, d, act] of RIGHTS) h += `<li><b>${esc(t)}</b><span>${esc(d)}</span>${act === 'export' ? '<button type="button" class="btn sm" style="margin-top:10px" data-s="export">Export my data</button>' : act === 'privacy' ? '<button type="button" class="link" data-s="privacy">Read the Privacy Policy</button>' : ''}</li>`;
     h += '</ul>';
     h += `<div class="rows"><button type="button" class="row" data-s="terms"><span>Terms of Use</span>${chev}</button><button type="button" class="row" data-s="privacy"><span>Privacy Policy</span>${chev}</button></div>`;
     h += `<p class="hint">Questions or requests: ${ph(LEGAL.email, 'contact e-mail')}.</p>`;
-    h += '<div class="danger"><b>Delete all my data</b><p>Erases your commitments, tasks, routine, goals, settings and acceptance records from the app. This cannot be undone.</p><button type="button" class="btn sm dzf" data-s="delete">Delete all my data</button></div>';
+    h += signedIn()
+      ? `<div class="danger"><b>Delete my account</b><p>Deletes your account and everything in it, from our servers and from ${DEVICE}: commitments, tasks, routine, goals, settings and acceptance records. This cannot be undone.</p><button type="button" class="btn sm dzf" data-s="delete">Delete my account</button></div>`
+      : '<div class="danger"><b>Delete all my data</b><p>Erases your commitments, tasks, routine, goals, settings and acceptance records from the app. This cannot be undone.</p><button type="button" class="btn sm dzf" data-s="delete">Delete all my data</button></div>';
     return h;
   };
   sh.on = (a) => {
     if (a === 'export') { exportSheet(self); return true; }
     if (a === 'restore') { restoreSheet(self); return true; }
+    if (a === 'account') { accountSheet('up', self); return true; }
     if (a === 'install') { installSheet(); return true; }
     if (a === 'terms') { docSheet('terms', self); return true; }
     if (a === 'privacy') { docSheet('privacy', self); return true; }
@@ -1673,11 +2040,21 @@ function restoreSheet(back) {
     if (a === 'other') { sh.b = null; sh.err = ''; return false; }
     if (a === 'apply' && sh.b && !sh.busy) {
       const b = sh.b;
+      const before = { items: S.items, routines: S.routines, goals: S.goals };
       S.items = b.items; S.routines = b.routines; S.goals = b.goals;
       if (b.prefs) S.prefs = { ...b.prefs, tz: b.prefs.tz || S.prefs.tz, country: b.prefs.country || S.prefs.country, webOk: S.prefs.webOk, installSnooze: S.prefs.installSnooze };
       S.prefs.backupAt = todayS(); S.prefs.backupSnooze = '';
       undoStack.length = 0;
       saveLocal();
+      if (signedIn()) {
+        /* the account becomes exactly the backup: everything in it is saved, and what the backup lacks is deleted */
+        for (const col of ['items', 'routines', 'goals']) {
+          for (const id of before[col].keys()) if (!S[col].has(id)) enqueue(col, id, null, true);
+          for (const [id, v] of S[col]) { const d = { ...v }; delete d.id; enqueue(col, id, d, true); }
+        }
+        enqueue('prefs', 'main', { ...S.prefs }, true);
+        saveQueue(); scheduleSync(0);
+      }
       closeSheet(); render();
       toast(`Restored: ${summary(b)}.`);
       return true;
@@ -1688,17 +2065,22 @@ function restoreSheet(back) {
 }
 function deleteSheet(back) {
   const sh = { busy: false, err: '' };
-  sh.draw = () => `${head('Delete all your data?')}<p class="hint">This permanently erases everything you added to the app, your settings and the record of your acceptance of the terms.</p><p class="hint">If you want a copy, export your data first.</p>${field('f-confirm', 'Type DELETE to confirm', '<input id="f-confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">')}${errHtml(sh)}<div class="sh-f two"><button type="button" class="btn" data-s="back"${sh.busy ? ' disabled' : ''}>Cancel</button><button type="submit" class="btn dzf" id="f-del" disabled>${sh.busy ? 'Deleting…' : 'Delete everything'}</button></div>`;
+  const acct = signedIn();
+  sh.draw = () => `${head(acct ? 'Delete your account?' : 'Delete all your data?')}<p class="hint">${acct ? `This permanently deletes your account (${esc(CL.session ? CL.session.email : '')}) and everything in it, from our servers and from ${DEVICE}, including your settings and the record of your acceptance of the terms.` : 'This permanently erases everything you added to the app, your settings and the record of your acceptance of the terms.'}</p><p class="hint">If you want a copy, export your data first.</p>${field('f-confirm', 'Type DELETE to confirm', '<input id="f-confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">')}${errHtml(sh)}<div class="sh-f two"><button type="button" class="btn" data-s="back"${sh.busy ? ' disabled' : ''}>Cancel</button><button type="submit" class="btn dzf" id="f-del" disabled>${sh.busy ? 'Deleting…' : acct ? 'Delete account' : 'Delete everything'}</button></div>`;
   sh.input = (el) => { if (el.id === 'f-confirm') { const b = document.getElementById('f-del'); if (b) b.disabled = el.value.trim() !== 'DELETE' || sh.busy; } };
   sh.on = (a) => { if (a === 'back' && !sh.busy) { back(); return true; } return a === 'back'; };
   sh.save = async () => {
     const v = document.getElementById('f-confirm');
     if (!v || v.value.trim() !== 'DELETE' || sh.busy) return;
-    sh.busy = true; redraw(sh);
-    const errors = await deleteEverything();
+    sh.busy = true; sh.err = ''; redraw(sh);
+    let errors = 0;
+    if (acct) {
+      try { errors = await deleteAccount(); }
+      catch (e) { sh.busy = false; fail(sh, e.kind === 'offline' ? 'Connect to the internet to delete your account.' : e.kind === 'auth' ? 'Your session ended. Sign in again, then delete your account.' : "Couldn't delete your account right now. Try again in a moment."); return; }
+    } else errors = await deleteEverything();
     closeSheet();
     render();
-    toast(errors ? "Some data couldn't be deleted. Close the app completely, open it and try again." : 'All your data was deleted.');
+    toast(errors ? "Some data couldn't be deleted. Close the app completely, open it and try again." : acct ? 'Your account and all your data were deleted.' : 'All your data was deleted.');
   };
   openSheet(sh);
 }
@@ -1713,13 +2095,122 @@ function dayText(date) {
   if (any.length) { L.push('', 'Anytime'); for (const e of any) L.push(`  ${e.done ? '[x]' : '[ ]'} ${e.title} (${fD(e.dur)})`); }
   return L.join('\n');
 }
+/* ---------- account sheets ---------- */
+function accountSheet(mode, back) {
+  const sh = { mode: mode === 'in' ? 'in' : 'up', email: CL.session ? CL.session.email : '', pass: '', err: '', busy: false, forgot: false };
+  const leave = back || (() => closeSheet());
+  sh.draw = () => {
+    const up = sh.mode === 'up';
+    const has = S.items.size + S.routines.size + S.goals.size;
+    return head(up ? 'Create your account' : 'Sign in')
+      + `<p class="hint">${up ? `Your agenda is saved to your account as you go, so a cleared browser, private browsing or a new phone won't lose it. Free. Kept by ${esc(LEGAL.cloud)} in ${esc(LEGAL.cloudWhere)}.` : 'Sign in to bring back your agenda and keep it in sync here.'}</p>`
+      + field('f-email', 'E-mail', `<input id="f-email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="254" value="${esc(sh.email)}">`)
+      + field('f-pass', up ? 'Password (at least 8 characters)' : 'Password', `<input id="f-pass" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" maxlength="72" value="${esc(sh.pass)}">`)
+      + (has ? `<p class="hint">${up ? `What you already have on ${DEVICE} goes into the new account.` : `What you have on ${DEVICE} is added to your account.`}</p>` : '')
+      + errHtml(sh)
+      + `<div class="sh-f"><button type="submit" class="btn pri wide"${sh.busy ? ' disabled' : ''}>${sh.busy ? (up ? 'Creating your account…' : 'Signing in…') : up ? 'Create account' : 'Sign in'}</button></div>`
+      + `<div class="obl"><button type="button" class="link" data-s="mode"${sh.busy ? ' disabled' : ''}>${up ? 'I already have an account' : 'Create an account instead'}</button>${up ? '<button type="button" class="link" data-s="privacy">How we keep it</button>' : '<button type="button" class="link" data-s="forgot">Forgot your password?</button>'}</div>`
+      + (sh.forgot && !up ? `<p class="hint">Write to ${esc(LEGAL.email)} from the e-mail of your account and we'll help you get back in. We never see your password.</p>` : '');
+  };
+  sh.collect = () => {
+    const e = document.getElementById('f-email'), p = document.getElementById('f-pass');
+    if (e) sh.email = e.value; if (p) sh.pass = p.value;
+  };
+  sh.on = (a) => {
+    if (sh.busy) return true;
+    if (a === 'mode') { sh.mode = sh.mode === 'up' ? 'in' : 'up'; sh.err = ''; sh.forgot = false; return false; }
+    if (a === 'forgot') { sh.forgot = true; return false; }
+    if (a === 'privacy') { docSheet('privacy', () => openSheet(sh)); return true; }
+    if (a === 'back') { leave(); return true; }
+    return false;
+  };
+  sh.save = async () => {
+    sh.collect();
+    if (sh.busy) return;
+    const email = sh.email.trim().toLowerCase(), up = sh.mode === 'up';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email)) return fail(sh, 'Check the e-mail address.');
+    if (!sh.pass) return fail(sh, 'Enter your password.');
+    if (up && sh.pass.length < 8) return fail(sh, 'Use a password with at least 8 characters.');
+    sh.busy = true; sh.err = ''; redraw(sh);
+    try { if (up) await signUp(email, sh.pass); else await signIn(email, sh.pass); }
+    catch (e) {
+      sh.busy = false;
+      if (!up && e.kind === 'server') sh.pass = '';
+      if (up && e.code === 'email_exists') sh.mode = 'in';
+      fail(sh, authMessage(e, sh.mode));
+      return;
+    }
+    sh.pass = '';
+    if (SH === sh) closeSheet();
+    render();
+    toast(up ? 'Account created. Your agenda is saved to it as you go.' : 'Signed in. Your agenda is in sync.');
+  };
+  openSheet(sh);
+}
+function passwordSheet(back) {
+  const sh = { pass: '', err: '', busy: false };
+  sh.draw = () => `${head('Change password')}<input type="email" autocomplete="username" value="${esc(CL.session ? CL.session.email : '')}" hidden>${field('f-pass', 'New password (at least 8 characters)', `<input id="f-pass" type="password" autocomplete="new-password" maxlength="72" value="${esc(sh.pass)}">`)}${errHtml(sh)}<div class="sh-f two"><button type="button" class="btn" data-s="back"${sh.busy ? ' disabled' : ''}>Cancel</button><button type="submit" class="btn pri"${sh.busy ? ' disabled' : ''}>${sh.busy ? 'Saving…' : 'Save'}</button></div>`;
+  sh.collect = () => { const p = document.getElementById('f-pass'); if (p) sh.pass = p.value; };
+  sh.on = (a) => { if (a === 'back' && !sh.busy) { back(); return true; } return a === 'back'; };
+  sh.save = async () => {
+    sh.collect();
+    if (sh.busy) return;
+    if (sh.pass.length < 8) return fail(sh, 'Use a password with at least 8 characters.');
+    sh.busy = true; sh.err = ''; redraw(sh);
+    try { await authed('/auth/v1/user', { method: 'PUT', body: { password: sh.pass } }); }
+    catch (e) { sh.busy = false; fail(sh, e.code === 'same_password' ? 'That is already your password.' : e.kind === 'auth' ? 'Your session ended. Sign in again first.' : authMessage(e)); return; }
+    sh.pass = '';
+    back();
+    toast('Password changed');
+  };
+  openSheet(sh);
+}
+function signOutSheet(back) {
+  const sh = { busy: false, err: '', cloud: true };
+  sh.draw = () => {
+    const n = CL.queue.size;
+    return `${head('Sign out?')}<p class="hint">Your agenda stays in your account and is removed from ${DEVICE}. Sign in again, here or anywhere, to get it back.</p>`
+      + (n ? `<p class="err">${n === 1 ? "One change hasn't" : `${n} changes haven't`} reached your account yet${CL.state === 'offline' ? ", because you're offline" : ''}. Signing out now loses ${n === 1 ? 'it' : 'them'}.</p>` : '')
+      + `<div class="sh-f two"><button type="button" class="btn" data-s="back"${sh.busy ? ' disabled' : ''}>Cancel</button><button type="button" class="btn dzf" data-s="out"${sh.busy ? ' disabled' : ''}>${sh.busy ? 'Signing out…' : 'Sign out'}</button></div>`;
+  };
+  sh.on = (a) => {
+    if (sh.busy) return true;
+    if (a === 'back') { back(); return true; }
+    if (a === 'out') {
+      sh.busy = true; redraw(sh);
+      (async () => {
+        if (CL.queue.size) await syncNow();
+        await signOut();
+        if (SH === sh) closeSheet();
+        render();
+        toast('Signed out. Your agenda is safe in your account.');
+      })();
+      return true;
+    }
+    return false;
+  };
+  openSheet(sh);
+}
+function accountBlock() {
+  if (!CLOUD_ON) return '';
+  if (signedIn()) {
+    return '<p class="gl" style="margin-top:8px">Account</p>'
+      + `<div class="box" style="margin-top:10px"><b class="acct">${esc(CL.session.email)}</b><p id="f-cloud">${esc(cloudLine())}</p></div>`
+      + `<div class="sh-f two" style="margin-top:12px">${CL.state === 'auth' ? '<button type="button" class="btn pri" data-s="relogin">Sign in again</button>' : '<button type="button" class="btn" data-s="syncnow">Sync now</button>'}<button type="button" class="btn" data-s="password">Change password</button></div>`
+      + `<div class="rows"><button type="button" class="row" data-s="signout"><span>Sign out</span>${chev}</button></div>`;
+  }
+  return '<p class="gl" style="margin-top:8px">Account</p>'
+    + `<div class="box" style="margin-top:10px"><b>Keep your agenda safe</b><p>Right now it lives only on ${DEVICE}. With a free account it's saved as you go, so a cleared browser or a new phone won't lose it, and you can use it on any device.</p></div>`
+    + '<div class="sh-f two" style="margin-top:12px"><button type="button" class="btn pri" data-s="signup">Create account</button><button type="button" class="btn" data-s="signin">Sign in</button></div>';
+}
 function settingsSheet() {
   const F = { ...S.prefs };
   if (!F.tz) F.tz = validTz(DEVICE_TZ) ? DEVICE_TZ : 'UTC';
-  const sh = { F, err: '', copied: false };
+  const sh = { F, err: '', copied: false, cloud: true };
   const back = () => openSheet(sh);
   sh.draw = () => head('Settings')
-    + '<p class="gl" style="margin-top:8px">Your day</p>'
+    + accountBlock()
+    + `<p class="gl"${CLOUD_ON ? '' : ' style="margin-top:8px"'}>Your day</p>`
     + `<div class="row2">${field('f-ds', 'Day starts', `<input id="f-ds" type="time" value="${esc(F.start)}">`)}${field('f-de', 'Day ends', `<input id="f-de" type="time" value="${esc(F.end)}">`)}</div>`
     + '<p class="hint">Reshuffling only places tasks inside these hours. An end time earlier than the start counts as midnight.</p>'
     + `<div class="f"><span class="lbl">Breathing room between tasks</span><div class="chips">${[0, 5, 10, 15].map((b) => `<button type="button" class="chip" data-s="buf" data-v="${b}" aria-pressed="${F.buf === b}">${b ? `${b} min` : 'None'}</button>`).join('')}</div></div>`
@@ -1746,6 +2237,14 @@ function settingsSheet() {
   sh.on = (a, el) => {
     if (a === 'buf') F.buf = +el.dataset.v;
     if (a === 'clock') F.clock = el.dataset.v;
+    if (a === 'signup') { accountSheet('up', back); return true; }
+    if (a === 'signin' || a === 'relogin') { accountSheet('in', back); return true; }
+    if (a === 'password') { passwordSheet(back); return true; }
+    if (a === 'signout') { signOutSheet(back); return true; }
+    if (a === 'syncnow') {
+      syncNow().then((ok) => { if (SH === sh) { const p = document.getElementById('f-cloud'); if (p) p.textContent = cloudLine(); } if (ok) toast('Your agenda is in sync.'); });
+      return true;
+    }
     if (a === 'privacy') { privacySheet(); return true; }
     if (a === 'terms') { docSheet('terms', back); return true; }
     if (a === 'policy') { docSheet('privacy', back); return true; }
@@ -1803,6 +2302,13 @@ $('#onb').addEventListener('click', (ev) => {
   const b = ev.target.closest('[data-o]');
   if (!b || !OB || b.disabled) return;
   const a = b.dataset.o;
+  if (OB.step === 4) obCollect();
+  if (OB.busy) return;
+  if (a === 'signin') { OB.step = 4; OB.mode = 'in'; OB.fromWelcome = true; OB.err = ''; drawOnb(true); return; }
+  if (a === 'mode') { OB.mode = OB.mode === 'up' ? 'in' : 'up'; OB.err = ''; OB.forgot = false; drawOnb(false); return; }
+  if (a === 'forgot') { OB.forgot = true; drawOnb(false); return; }
+  if (a === 'skip') { obSkipAccount(); return; }
+  if (a === 'back' && OB.step === 4) { OB.step = 1; OB.fromWelcome = false; OB.mode = 'up'; OB.err = ''; OB.pass = ''; drawOnb(true); return; }
   if (a === 'next') {
     if (OB.step === 2) {
       const c = document.getElementById('o-country'), z = document.getElementById('o-tz');
@@ -1826,6 +2332,7 @@ $('#onb').addEventListener('click', (ev) => {
   else if (a === 'browser') { OB.browser = true; OB.step = 1; drawOnb(true); }
   else if (a === 'accept') acceptTerms();
 });
+$('#onb').addEventListener('submit', (ev) => { ev.preventDefault(); obAccount(); });
 $('#onb').addEventListener('change', (ev) => {
   if (!OB) return;
   if (ev.target.id === 'o-country') OB.country = ev.target.value;
@@ -1845,6 +2352,7 @@ document.addEventListener('click', (ev) => {
     case 'today': S.sel = todayS(); break;
     case 'tab': S.tab = ['day', 'goals', 'routine'].includes(el.dataset.tab) ? el.dataset.tab : 'day'; window.scrollTo(0, 0); break;
     case 'gear': settingsSheet(); return;
+    case 'account': accountSheet('up'); return;
     case 'toggle': { const e = find(); if (e) commit('', [patchEntry(e, { done: !e.done })], 'none'); return; }
     case 'check': { const e = find(); if (e) toggleCheck(e, el.dataset.cid); return; }
     case 'open': { const e = find(); if (e) itemSheet({ mode: e.rid ? 'inst' : 'edit', entry: e }); return; }
@@ -1897,7 +2405,10 @@ function tick() {
   if (nl) nl.textContent = fT(n);
 }
 setInterval(tick, 20000);
-document.addEventListener('visibilitychange', () => { if (document.hidden) flushSave(); else tick(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { flushSave(); if (CL.queue.size) syncNow(); }
+  else { tick(); scheduleSync(0); }
+});
 
 boot();
 }

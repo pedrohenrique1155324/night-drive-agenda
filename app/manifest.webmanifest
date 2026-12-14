@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Night Drive Agenda",
   "short_name": "Night Drive",
-  "description": "A calm, dark daily planner. Everything stays on your device.",
+  "description": "A calm, dark daily planner. Works offline; a free account keeps your agenda safe on any device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
