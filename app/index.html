@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Night Drive Agenda</title>
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="A calm, dark daily planner: one timeline for your day, checklists, goals, and a reshuffle when something comes up. No account; everything stays on your device.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Night Drive Agenda">
+<meta property="og:title" content="Night Drive Agenda">
+<meta property="og:description" content="A calm, dark daily planner: one timeline for your day, checklists, goals, and a reshuffle when something comes up. No account; everything stays on your device.">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Night Drive">
+<style>
+/* Barlow by Jeremy Tribby, SIL Open Font License 1.1 (fonts/LICENSE-OFL.txt), bundled so nothing loads from the internet */
+@font-face{font-family:Barlow;font-style:normal;font-weight:300;font-display:swap;src:url(fonts/barlow-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;
+--bg:#0b0d10;--s1:#121519;--s2:#181c22;--s3:#1f242b;--line:#232931;--line2:#2d343d;
+--ink:#e6e9ee;--soft:#c3c8d0;--mute:#8e96a2;--faint:#5f6671;
+--acc:#8ccbff;--acc-a:rgba(140,203,255,.12);--acc-b:rgba(140,203,255,.34);--glow:rgba(140,203,255,.38);--on-acc:#06121e;
+--warn:#ee8b84;--warn-a:rgba(238,139,132,.10);--warn-b:rgba(238,139,132,.30);
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--font:Barlow,"Helvetica Neue",Arial,system-ui,sans-serif;--tc:50px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,.doc,.doc *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+svg{display:block}
+.sky{position:absolute;left:0;right:0;top:0;height:380px;pointer-events:none;z-index:0;background:
+radial-gradient(170px 170px at 86% 30px,rgba(140,203,255,.085),transparent 70%),
+radial-gradient(90px 90px at 68% 6px,rgba(255,178,122,.05),transparent 70%),
+radial-gradient(130px 130px at 6% 140px,rgba(140,203,255,.04),transparent 70%),
+linear-gradient(180deg,#10141a 0%,rgba(11,13,16,0) 100%)}
+#app{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:calc(8px + var(--sat)) max(18px,var(--sar)) calc(180px + var(--sab)) max(18px,var(--sal))}
+
+/* header */
+.tr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.dl{font-size:15px;color:var(--mute);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tra{display:flex;align-items:center;gap:4px;flex:none}
+.sync{font-size:13px;color:var(--faint);margin-right:4px}
+.pill{min-height:32px;padding:0 13px;border-radius:16px;background:var(--acc-a);color:var(--acc);font-size:14px;font-weight:500}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--mute);flex:none}
+.icon svg{width:22px;height:22px}
+.big{display:flex;align-items:baseline;gap:8px}
+#clk{font-weight:300;font-size:clamp(64px,20vw,92px);line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(140,203,255,.16)}
+#clk.word{font-size:clamp(46px,13vw,66px);letter-spacing:-.015em;padding-top:10px}
+#ampm{font-size:20px;color:var(--mute)}
+.subl{color:var(--mute);font-size:15px;margin-top:8px;min-height:22px}
+.subl b{color:var(--ink);font-weight:500}
+.week{display:grid;grid-template-columns:30px repeat(7,minmax(0,1fr)) 30px;align-items:center;margin:16px -8px 0}
+.wn{height:58px;display:grid;place-items:center;color:var(--faint)}
+.wn svg{width:18px;height:18px}
+.wd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;border-radius:14px;font-variant-numeric:tabular-nums}
+.wd small{font-size:13px;color:var(--faint);line-height:1.2}
+.wd b{font-size:18px;font-weight:500;line-height:1.35}
+.wd i{width:4px;height:4px;border-radius:50%;background:transparent;margin-top:1px}
+.wd.has i{background:var(--faint)}
+.wd.tdy small{color:var(--acc)}
+.wd.sel{background:var(--s2);box-shadow:inset 0 0 0 1px var(--line2)}
+.wd.sel b{color:var(--acc)}
+.wd.sel.has i{background:var(--acc)}
+
+/* now card */
+.now{margin-top:18px;background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:15px 16px}
+.now[data-act]{cursor:pointer}
+.lab{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.live{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 9px var(--glow);flex:none}
+.now h2{margin:3px 0 0;font-weight:500;font-size:25px;line-height:1.15;overflow-wrap:anywhere}
+.now .sub{margin-top:4px;color:var(--mute);font-size:15px}
+.now .btn{margin-top:12px}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:14px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{height:3px;background:var(--s3);border-radius:2px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:2px}
+.bar i::after{content:"";position:absolute;right:-5px;top:-3.5px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.next{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:15px}
+.next span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.next span:last-child{font-variant-numeric:tabular-nums;flex:none}
+.now.w{border-color:var(--warn-b);background:linear-gradient(var(--warn-a),var(--warn-a)),var(--s1)}
+.now.w .live{background:var(--warn);box-shadow:0 0 9px rgba(238,139,132,.5)}
+.now.w .bar i{background:var(--warn)}
+
+/* buttons */
+.acts{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.acts.one{grid-template-columns:minmax(0,1fr)}
+.acts .btn{padding:0 10px;white-space:nowrap}
+.btn{min-height:46px;border-radius:13px;background:var(--s2);border:1px solid var(--line);font-weight:500;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;text-align:center}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.warn{color:var(--warn);border-color:var(--warn-b);background:var(--warn-a)}
+.btn.pri{background:var(--acc);color:var(--on-acc);border-color:transparent;font-weight:600}
+.btn.pri:disabled{background:var(--s3);color:var(--faint)}
+.btn.sm{min-height:38px;font-size:14px;padding:0 12px;border-radius:11px}
+.btn.ghost{background:none}
+.btn.dz{color:var(--warn)}
+.btn.dzf{background:var(--warn);color:#1d0b0a;border-color:transparent;font-weight:600}
+.btn.dzf:disabled{background:var(--s3);color:var(--faint)}
+.btn.wide{width:100%;min-height:52px;font-size:16px}
+.link{color:var(--acc);font-size:15px;font-weight:500;min-height:44px;padding:0 2px}
+
+/* day bar */
+.daybar{margin-top:22px}
+.track{position:relative;height:20px;border-radius:6px;background:var(--s1);border:1px solid var(--line);overflow:hidden}
+.blk{position:absolute;top:4px;bottom:4px;border-radius:3px;background:#56636f}
+.blk.k-commit{background:var(--acc);opacity:.75}
+.blk.k-disrupt{background:var(--warn);opacity:.85}
+.blk.done{opacity:.3}
+.nowm{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);box-shadow:0 0 6px rgba(255,255,255,.55)}
+.ticks{position:relative;height:18px;margin-top:5px;font-size:13px;color:var(--faint);font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.ticks .l{left:0;transform:none}.ticks .r{right:0;left:auto;transform:none}
+
+/* banner */
+.banner{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-top:18px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line2)}
+.banner b{display:block;font-weight:500}
+.banner small{display:block;color:var(--mute);font-size:14px}
+.bb{display:flex;gap:8px}
+.banner.keep{border-style:solid;border-color:var(--acc-b);background:var(--acc-a)}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;font-size:16px;color:var(--soft);line-height:1.45}
+.steps .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc-a);color:var(--acc);font-weight:600;font-size:14px}
+.steps svg{display:inline-block;width:18px;height:18px;vertical-align:-3px;color:var(--acc)}
+.vh-in{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.filebtn{position:relative}
+
+/* timeline */
+.tl{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:calc(var(--tc) + 14px);top:10px;bottom:10px;width:1px;background:var(--line)}
+.it,.gap,.nowl{display:grid;grid-template-columns:var(--tc) 28px minmax(0,1fr)}
+.it{align-items:start;padding:5px 0}
+.it .t{font-size:14px;color:var(--mute);padding:13px 6px 0 0;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.node{width:28px;height:46px;display:grid;place-items:center;position:relative;z-index:1}
+.node::before{content:"";width:13px;height:13px;border-radius:50%;border:1.5px solid var(--faint);background:var(--bg);box-sizing:border-box}
+.k-commit .node::before{border-color:var(--acc)}
+.k-disrupt .node::before{border-radius:3px;border-color:var(--warn)}
+.it .body{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 14px 12px;margin-left:6px;cursor:pointer}
+.ttl{font-size:17px;font-weight:500;line-height:1.3;color:var(--ink);display:block;width:100%;text-align:left;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+.note{margin:6px 0 0;font-size:14px;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{display:block;font-size:13px;color:var(--warn);margin-bottom:1px}
+.k-disrupt .body{background:var(--warn-a);border-color:var(--warn-b)}
+.k-disrupt .t{color:var(--warn)}
+.cur .body{border-color:var(--acc-b);box-shadow:0 10px 32px -14px rgba(140,203,255,.35)}
+.cur .node::before{box-shadow:0 0 0 4px var(--acc-a),0 0 12px var(--glow)}
+.done .ttl{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--faint)}
+.past.k-commit .body,.past.done .body{opacity:.6}
+.skip .body,.gone .body{opacity:.45}
+.skip .ttl,.gone .ttl{text-decoration:line-through}
+.gap span{grid-column:3;padding:5px 0 5px 20px;font-size:13px;color:var(--faint)}
+.nowl{align-items:center;height:24px}
+.nowl .t{font-size:13px;color:var(--acc);text-align:right;padding-right:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nowl .dot{justify-self:center;width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--glow);position:relative;z-index:1}
+.nowl .ln{height:1px;margin-left:6px;background:linear-gradient(90deg,var(--acc-b),transparent)}
+
+/* checks */
+.cb{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--faint);flex:none;position:relative;background:transparent;display:block}
+.cb::after{content:"";position:absolute;inset:-11px}
+.cb.on,.done .node::before{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2306121e' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;border-color:var(--acc)}
+.chk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.chk li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink);min-height:36px}
+.chk li span{overflow-wrap:anywhere}
+.chk li.on span{text-decoration:line-through;color:var(--faint)}
+
+/* sections + cards */
+.sec{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 6px}
+.sec h3{margin:0;font-size:15px;font-weight:500;color:var(--mute)}
+.any{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ar{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:2px 14px 2px 0}
+.ar .cb{justify-self:center}
+.ar .body{padding:10px 0;cursor:pointer}
+.ar.done .ttl{color:var(--mute);text-decoration:line-through}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+.card .body{cursor:pointer}
+.pb{height:4px;border-radius:2px;background:var(--s3);margin-top:12px;overflow:hidden}
+.pb i{display:block;height:100%;background:var(--acc);border-radius:2px}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.plus{min-width:60px;height:44px;border-radius:12px;background:var(--s2);border:1px solid var(--line2);color:var(--acc);font-weight:600;font-size:15px;padding:0 12px;text-align:center}
+.goal.met .meta{color:var(--acc)}
+.goal.met .pb i{box-shadow:0 0 10px var(--glow)}
+.rt{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;cursor:pointer}
+.rtm b{display:block;font-weight:500;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rtm small{color:var(--mute);font-size:13px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.dots span{width:24px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;color:var(--faint);background:var(--s2)}
+.dots span.on{color:var(--acc);background:var(--acc-a)}
+.vh{margin-top:22px}
+.vh h2{margin:0;font-size:30px;font-weight:500;line-height:1.1}
+.vh p{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:60ch}
+.emptyc p,.empty p{margin:0;color:var(--mute);font-size:15px}
+.emptyc p b{color:var(--ink);font-weight:500}
+.eb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.empty{margin-top:22px;padding:20px 18px 12px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.empty .et{font-size:19px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.muted{color:var(--mute);margin-top:24px}
+
+/* fab, tabs, toast */
+.fab{position:fixed;right:max(18px,calc((100vw - 640px) / 2 + 18px),var(--sar));bottom:calc(84px + var(--sab));width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--on-acc);box-shadow:0 8px 26px rgba(140,203,255,.22),0 2px 8px rgba(0,0,0,.5);display:grid;place-items:center;z-index:6}
+.fab svg{width:26px;height:26px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:rgba(11,13,16,.88);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:6px max(10px,var(--sar)) calc(6px + var(--sab)) max(10px,var(--sal))}
+.tabs button{flex:1;max-width:170px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--faint)}
+.tabs button svg{width:23px;height:23px}
+.tabs button[aria-current=page]{color:var(--acc)}
+.toast{position:fixed;inset:auto;top:auto;right:auto;margin:0;left:50%;transform:translateX(-50%);bottom:calc(156px + var(--sab));z-index:40;color:var(--ink);overflow:visible;background:var(--s3);border:1px solid var(--line2);border-radius:13px;padding:9px 8px 9px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:min(calc(100% - 32px),520px);box-shadow:0 12px 32px rgba(0,0,0,.55);font-size:15px;line-height:1.35}
+.toast button{color:var(--acc);font-weight:600;min-height:36px;padding:0 10px;flex:none}
+.toast:not(:has(button)){padding-right:16px}
+body.lock .toast,body:has(dialog[open]) .toast{bottom:calc(92px + var(--sab))}
+.toast[popover]:not(:popover-open){display:none}
+
+/* onboarding */
+#onb{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.ob{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:calc(16px + var(--sat)) max(22px,var(--sar)) 0 max(22px,var(--sal))}
+.obt{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:12px}
+.brand{font-size:15px;color:var(--soft);font-weight:500;letter-spacing:.01em}
+.step{font-size:14px;color:var(--faint)}
+.ob h1{font-weight:300;font-size:clamp(38px,11vw,52px);line-height:1.04;letter-spacing:-.02em;margin:26px 0 12px;outline:none}
+.lead{color:var(--mute);font-size:17px;margin:0;max-width:46ch}
+.grow{flex:1;min-height:24px}
+.obf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin-top:8px;position:sticky;bottom:0;z-index:2;padding:20px 0 calc(16px + var(--sab));background:linear-gradient(rgba(11,13,16,0),var(--bg) 22px)}
+.obf.one{grid-template-columns:minmax(0,1fr)}
+.obf .btn{min-height:52px;font-size:16px}
+.box{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:22px}
+.box b{display:block;font-weight:500}
+.box p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.pts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:11px}
+.pts li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:15px;color:var(--soft);line-height:1.45}
+.pts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);margin:8px 0 0 4px;box-shadow:0 0 8px var(--glow)}
+.docs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
+.cks{margin-top:12px;border-bottom:1px solid var(--line)}
+.ck{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:13px 0;border-top:1px solid var(--line);width:100%;text-align:left;font-size:15px;line-height:1.45;color:var(--soft)}
+.ck .cb{margin-top:1px}
+.age{margin-top:22px;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px 2px}
+.age .qq{margin:0;font-size:17px;font-weight:500;color:var(--ink)}
+.age .hint{margin-top:2px}
+.age .ck{border-top:0;padding:12px 0;color:var(--ink)}
+.ver{font-size:13px;color:var(--faint);margin:14px 0 0}
+mark{background:var(--warn-a);color:var(--warn);border-radius:4px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* sheet */
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:85vh;max-height:calc(100dvh - 28px - var(--sat));overflow:auto;overscroll-behavior:contain;background:var(--s1);color:var(--ink);border-radius:22px 22px 0 0;border-top:1px solid var(--line2);box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(3,4,6,.62)}
+dialog[open]{animation:up .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(30px);opacity:.5}}
+#sb{padding:0 max(20px,var(--sar)) calc(22px + var(--sab)) max(20px,var(--sal))}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line2);margin:8px auto 0}
+.sh-h{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--s1);padding:6px 0 4px;z-index:2;margin-right:-10px}
+.sh-h h2{margin:0;font-size:23px;font-weight:500;outline:none}
+.hint{margin:8px 0 0;font-size:14px;color:var(--mute);line-height:1.45}
+.f{display:grid;gap:7px;margin-top:16px}
+.f>label,.lbl{font-size:14px;color:var(--mute)}
+.gl{font-size:13px;color:var(--faint);margin:28px 0 0;font-weight:500}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:11px 12px;width:100%;-webkit-appearance:none;appearance:none;display:block}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+input[type=time],input[type=date]{line-height:24px}
+input::-webkit-date-and-time-value{text-align:left}
+input:disabled{opacity:.35}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%238e96a2' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:20px;padding-right:40px;text-overflow:ellipsis}
+textarea{min-height:76px;resize:vertical;line-height:1.45}
+.seg{display:flex;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{flex:1;min-height:40px;border-radius:9px;font-size:15px;color:var(--mute);text-align:center;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--s3);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 0 0 1px var(--line2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:40px;padding:0 14px;border-radius:20px;background:var(--s2);border:1px solid var(--line);font-size:15px;color:var(--mute);display:inline-flex;align-items:center;justify-content:center}
+.chip[aria-pressed=true]{border-color:var(--acc-b);color:var(--acc);background:var(--acc-a)}
+.chip.num{gap:2px;padding:0 12px 0 2px}
+.chip.num input{width:60px;min-height:36px;border:0;background:transparent;padding:0 4px;text-align:right}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.days button{min-height:44px;border-radius:11px;background:var(--s2);border:1px solid var(--line);font-size:14px;color:var(--mute);text-align:center}
+.days button[aria-pressed=true]{background:var(--acc-a);border-color:var(--acc-b);color:var(--acc)}
+.cl{display:grid;gap:7px}
+.ci{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:center}
+.rm{height:44px;border-radius:12px;color:var(--faint);display:grid;place-items:center}
+.rm svg{width:18px;height:18px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;margin-top:14px;width:100%}
+.sw>span:first-child{display:grid;text-align:left;font-size:16px}
+.sw small{font-size:13px;color:var(--mute)}
+.k{width:48px;height:29px;border-radius:15px;background:var(--s3);position:relative;flex:none;border:1px solid var(--line2);transition:background .15s}
+.k::after{content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:var(--mute);transition:transform .15s}
+.sw[aria-checked=true] .k{background:var(--acc);border-color:var(--acc)}
+.sw[aria-checked=true] .k::after{transform:translateX(19px);background:var(--on-acc)}
+.sh-f{margin-top:24px;display:grid;gap:12px}
+.sh-f.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.qa{display:flex;flex-wrap:wrap;gap:8px}
+.err{color:var(--warn);font-size:14px;margin:12px 0 0}
+.res{list-style:none;margin:2px 0 0;padding:0}
+.res li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.res li:last-child{border-bottom:0}
+.res li>span:first-child{overflow-wrap:anywhere}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res .tm{color:var(--mute);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res .tm b{color:var(--acc);font-weight:500}
+.rows{margin-top:8px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;width:100%;border-bottom:1px solid var(--line);font-size:16px;text-align:left;color:var(--ink)}
+.row small{color:var(--mute);font-size:14px;text-align:right}
+.row svg{width:16px;height:16px;color:var(--faint);flex:none}
+.doc .ver{margin-top:4px}
+.doc h3{font-size:17px;font-weight:500;margin:24px 0 6px;color:var(--ink)}
+.doc p,.doc li{font-size:15px;color:var(--soft);line-height:1.6;margin:0 0 9px}
+.doc ul{padding-left:20px;margin:0 0 9px}
+.rights{list-style:none;margin:6px 0 0;padding:0}
+.rights li{padding:12px 0;border-bottom:1px solid var(--line)}
+.rights li:last-child{border-bottom:0}
+.rights b{display:block;font-weight:500}
+.rights span{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+.danger{border:1px solid var(--warn-b);background:var(--warn-a);border-radius:14px;padding:14px;margin-top:22px}
+.danger b{display:block;font-weight:500;color:var(--warn)}
+.danger p{margin:4px 0 12px;color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}.k,.k::after{transition:none}}
+@media (min-width:700px){#app{padding-top:calc(20px + var(--sat))}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div id="app">
+  <header>
+    <div class="tr">
+      <div class="dl" id="dl">&nbsp;</div>
+      <div class="tra">
+        <span class="sync" id="sync" role="status"></span>
+        <button type="button" class="pill" id="todayBtn" data-act="today" hidden>Today</button>
+        <button type="button" class="icon" data-act="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+      </div>
+    </div>
+    <div class="big" id="big"><span id="clk">&nbsp;</span><span id="ampm"></span></div>
+    <div class="subl" id="subl"></div>
+    <nav class="week" id="week" aria-label="Week"></nav>
+  </header>
+  <main>
+    <section id="v-day" aria-label="Day"></section>
+    <section id="v-goals" aria-label="Goals" hidden></section>
+    <section id="v-routine" aria-label="Weekly routine" hidden></section>
+  </main>
+</div>
+<button type="button" class="fab" id="fab" data-act="fab" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<nav class="tabs" aria-label="Sections">
+  <button type="button" data-act="tab" data-tab="day" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Day</button>
+  <button type="button" data-act="tab" data-tab="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Goals</button>
+  <button type="button" data-act="tab" data-tab="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a7 7 0 0112.2-4.7L19 9"/><path d="M19 4v5h-5"/><path d="M20 13a7 7 0 01-12.2 4.7L5 15"/><path d="M5 20v-5h5"/></svg>Routine</button>
+</nav>
+<section id="onb" aria-label="Set up" hidden></section>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="sheet" aria-labelledby="sh-t"><form id="sf" novalidate><div id="sb"></div></form></dialog>
+
+<script>
+{
+'use strict';
+/* Keep version equal to "version" in package.json (it becomes the App Store version). */
+const APP = { name: 'Night Drive Agenda', version: '1.0.0' };
+/* Legal details. taxId (CPF or CNPJ) is optional: left empty, it is simply not shown.
+   Changing terms or privacy below makes everyone review and accept again,
+   and the website must be rebuilt (npm run site) so site/terms.html and site/privacy.html match. */
+/* host / hostPolicy: where the web version is published. Change them if you use another host than GitHub Pages. */
+const LEGAL = { controller: 'Pedro Henrique Barria Sagrillo', taxId: '', email: 'barriapedrosagrillo@gmail.com', dpo: '', effective: '2026-12-14', terms: '2.1', privacy: '2.1', minAge: 18,
+  host: 'GitHub Pages, a service of GitHub, Inc.', hostPolicy: 'the GitHub General Privacy Statement' };
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseD = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return ymd(d); };
+const wdOf = (s) => parseD(s).getDay() || 7;
+const weekStart = (s) => addDays(s, 1 - wdOf(s));
+const toMin = (t) => (typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t)) ? (+t.slice(0, 2)) * 60 + (+t.slice(3)) : null;
+const toHM = (m) => `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`;
+const rid = () => { try { return crypto.randomUUID().replace(/-/g, '').slice(0, 20); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); } };
+const clamp = (v, lo, hi, d) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (s) => { const d = parseD(s); return `${DAYS[wdOf(s) - 1]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`; };
+const shortDate = (s) => { const d = parseD(s); return `${MONTHS[d.getMonth()].slice(0, 3)} ${d.getDate()}`; };
+const fullDate = (s) => { const d = parseD(s); return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; };
+
+/* ---------- state ---------- */
+const DEF = { start: '07:00', end: '23:00', buf: 5, clock: 'auto', tz: '', country: '', backupAt: '', backupSnooze: '', installSnooze: '', webOk: false };
+const S = { items: new Map(), routines: new Map(), goals: new Map(), prefs: { ...DEF }, profile: null, profileKnown: false, sel: '', tab: 'day', mode: 'loading', ready: false, stale: false, sig: '', lastToday: '', got: new Set(), fresh: new Set() };
+
+/* ---------- time zones ---------- */
+const TZF = new Map();
+function tzFmt(tz) {
+  if (!TZF.has(tz)) {
+    let f = null;
+    try { f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { f = null; }
+    TZF.set(tz, f);
+  }
+  return TZF.get(tz);
+}
+const validTz = (tz) => typeof tz === 'string' && tz.length > 0 && tz.length < 64 && !!tzFmt(tz);
+function partsIn(tz, date) {
+  date = date || new Date();
+  const f = tz ? tzFmt(tz) : null;
+  if (!f) return { y: date.getFullYear(), m: date.getMonth() + 1, d: date.getDate(), h: date.getHours(), mi: date.getMinutes() };
+  const p = {};
+  for (const x of f.formatToParts(date)) p[x.type] = x.value;
+  return { y: +p.year, m: +p.month, d: +p.day, h: (+p.hour) % 24, mi: +p.minute };
+}
+const DEVICE_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+const curTz = () => S.prefs.tz || '';
+const todayIn = (tz) => { const p = partsIn(tz); return `${p.y}-${pad(p.m)}-${pad(p.d)}`; };
+const nowIn = (tz) => { const p = partsIn(tz); return p.h * 60 + p.mi; };
+const todayS = () => todayIn(curTz());
+const nowMin = () => nowIn(curTz());
+function tzOffset(tz) { const now = new Date(); const p = partsIn(tz, now); return Math.round((Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi) - Math.floor(now.getTime() / 60000) * 60000) / 60000); }
+const fOff = (o) => (o === 0 ? 'GMT' : `GMT${o > 0 ? '+' : '−'}${Math.floor(Math.abs(o) / 60)}${Math.abs(o) % 60 ? ':' + pad(Math.abs(o) % 60) : ''}`);
+const FALLBACK_TZ = ['America/Sao_Paulo', 'America/Bahia', 'America/Fortaleza', 'America/Recife', 'America/Belem', 'America/Manaus', 'America/Cuiaba', 'America/Campo_Grande', 'America/Porto_Velho', 'America/Boa_Vista', 'America/Rio_Branco', 'America/Noronha', 'America/Argentina/Buenos_Aires', 'America/Montevideo', 'America/Santiago', 'America/Lima', 'America/Bogota', 'America/Mexico_City', 'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'America/Toronto', 'Europe/Lisbon', 'Europe/London', 'Europe/Madrid', 'Europe/Paris', 'Europe/Berlin', 'Europe/Rome', 'Africa/Luanda', 'Africa/Maputo', 'Africa/Johannesburg', 'Asia/Dubai', 'Asia/Kolkata', 'Asia/Shanghai', 'Asia/Tokyo', 'Australia/Sydney', 'Pacific/Auckland', 'UTC'];
+let TZLIST = null;
+function tzList() {
+  if (TZLIST) return TZLIST;
+  let ids = [];
+  try { ids = Intl.supportedValuesOf('timeZone'); } catch (e) { ids = []; }
+  if (!ids || !ids.length) ids = FALLBACK_TZ;
+  ids = [...new Set(ids.concat(DEVICE_TZ ? [DEVICE_TZ] : [], ['UTC']))].filter(validTz);
+  TZLIST = ids.map((id) => {
+    const parts = id.split('/');
+    const group = parts.length > 1 ? parts[0] : 'Other';
+    const city = (parts.length > 1 ? parts.slice(1).join(' / ') : id).replace(/_/g, ' ');
+    return { id, group, label: `${city} (${fOff(tzOffset(id))})` };
+  }).sort((a, b) => a.group.localeCompare(b.group) || a.label.localeCompare(b.label));
+  return TZLIST;
+}
+function tzOptions(cur) {
+  let h = '', g = '';
+  for (const z of tzList()) {
+    if (z.group !== g) { if (g) h += '</optgroup>'; g = z.group; h += `<optgroup label="${esc(g)}">`; }
+    h += `<option value="${esc(z.id)}"${z.id === cur ? ' selected' : ''}>${esc(z.label)}${z.id === DEVICE_TZ ? ' · this device' : ''}</option>`;
+  }
+  return h + (g ? '</optgroup>' : '');
+}
+const CC = 'AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ');
+let CLIST = null;
+function countryList() {
+  if (CLIST) return CLIST;
+  let dn = null;
+  try { dn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { dn = null; }
+  CLIST = CC.map((c) => { let n = c; try { n = (dn && dn.of(c)) || c; } catch (e) { n = c; } return { c, n }; }).sort((a, b) => a.n.localeCompare(b.n));
+  return CLIST;
+}
+const countryName = (c) => { const x = countryList().find((k) => k.c === c); return x ? x.n : ''; };
+function guessCountry() {
+  try { const l = new Intl.Locale(navigator.language || 'en'); const r = (l.maximize ? l.maximize() : l).region; if (r && CC.includes(r)) return r; } catch (e) { /* unknown */ }
+  return '';
+}
+const countryOptions = (cur) => `<option value="">Choose…</option>` + countryList().map((x) => `<option value="${x.c}"${x.c === cur ? ' selected' : ''}>${esc(x.n)}</option>`).join('');
+const tzPreview = (tz) => (validTz(tz) ? `Local time there: ${fT(nowIn(tz))}, ${longDate(todayIn(tz))}` : '');
+
+/* ---------- formatting ---------- */
+let SYS12 = false;
+try { SYS12 = !!new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hour12; } catch (e) { /* keep 24h */ }
+const is12 = () => S.prefs.clock === '12' || (S.prefs.clock === 'auto' && SYS12);
+function fT(m) {
+  m = ((Math.round(m) % 1440) + 1440) % 1440;
+  const h = Math.floor(m / 60), mm = pad(m % 60);
+  return is12() ? `${h % 12 || 12}:${mm} ${h < 12 ? 'am' : 'pm'}` : `${pad(h)}:${mm}`;
+}
+function fTick(m) { const h = Math.floor(m / 60) % 24; return is12() ? `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}` : `${pad(h)}:00`; }
+function fD(m) { m = Math.max(0, Math.round(m)); if (m < 60) return `${m}m`; const h = Math.floor(m / 60), r = m % 60; return r ? `${h}h ${r}m` : `${h}h`; }
+const hm = (m) => { m = Math.max(0, Math.round(m)); return `${Math.floor(m / 60)}:${pad(m % 60)}`; };
+const fNum = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(/\.0$/, ''));
+function daysLabel(days) {
+  const k = [...days].sort().join('');
+  if (k === '1234567') return 'Every day';
+  if (k === '12345') return 'Weekdays';
+  if (k === '67') return 'Weekends';
+  return [...days].sort().map((n) => DAYS[n - 1].slice(0, 3)).join(', ');
+}
+function stampLabel(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const p = partsIn(curTz(), d);
+  return `${fullDate(`${p.y}-${pad(p.m)}-${pad(p.d)}`)}, ${fT(p.h * 60 + p.mi)}`;
+}
+function dayRange() { const a = toMin(S.prefs.start), b = toMin(S.prefs.end); return [a, b > a ? b : 1440]; }
+function defaultStart() {
+  const ds = toMin(S.prefs.start);
+  if (S.sel !== todayS()) return toHM(Math.max(ds, 540));
+  return toHM(Math.min(1410, Math.max(ds, Math.ceil((nowMin() + 10) / 30) * 30)));
+}
+
+/* ---------- data shape: everything read from storage is cleaned ---------- */
+const BAD_KEYS = ['__proto__', 'constructor', 'prototype'];
+const str = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+const dt = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '');
+const tm = (v) => (toMin(v) == null ? '' : v);
+const okId = (v) => typeof v === 'string' && /^[A-Za-z0-9_-]{1,60}$/.test(v) && !BAD_KEYS.includes(v);
+const cleanList = (v, max) => (Array.isArray(v) ? v : []).slice(0, max).filter((x) => x && typeof x === 'object').map((x) => ({ id: okId(x.id) ? x.id : rid(), t: str(x.t, 80), done: !!x.done }));
+function cleanItem(id, d) {
+  d = d && typeof d === 'object' ? d : {};
+  if (d.routine) {
+    const checks = {};
+    if (d.checks && typeof d.checks === 'object') for (const k of Object.keys(d.checks).slice(0, 40)) if (okId(k) && d.checks[k] === true) checks[k] = true;
+    return { id, routine: okId(d.routine) ? d.routine : 'x', date: dt(d.date), done: !!d.done, skip: !!d.skip, checks, start: tm(d.start), dur: d.dur ? clamp(d.dur, 5, 720, 0) : 0, title: str(d.title, 80), note: typeof d.note === 'string' ? d.note.slice(0, 600) : null };
+  }
+  return { id, kind: ['commit', 'task', 'disrupt'].includes(d.kind) ? d.kind : 'task', date: dt(d.date), start: tm(d.start), dur: clamp(d.dur, 5, 720, 30), title: str(d.title, 80), note: str(d.note, 600), done: !!d.done, dropped: !!d.dropped, prio: d.prio ? 1 : 0, goal: okId(d.goal) ? d.goal : '', checklist: cleanList(d.checklist, 30), created: clamp(d.created, 0, 9e15, 0) };
+}
+function cleanRoutine(id, d) {
+  d = d && typeof d === 'object' ? d : {};
+  const days = [...new Set((Array.isArray(d.days) ? d.days : []).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 7))].sort();
+  return { id, title: str(d.title, 80), days, start: tm(d.start) || '08:00', dur: clamp(d.dur, 5, 720, 60), checklist: cleanList(d.checklist, 30).map(({ id: i, t }) => ({ id: i, t })), note: str(d.note, 600), goal: okId(d.goal) ? d.goal : '', from: dt(d.from), until: dt(d.until), created: clamp(d.created, 0, 9e15, 0) };
+}
+function cleanGoal(id, d) {
+  d = d && typeof d === 'object' ? d : {};
+  const log = {};
+  if (d.log && typeof d.log === 'object') for (const k of Object.keys(d.log).slice(-400)) if (dt(k)) { const v = clamp(d.log[k], 0, 1000, 0); if (v) log[k] = v; }
+  return { id, type: d.type === 'objective' ? 'objective' : 'target', title: str(d.title, 80), target: clamp(d.target, 0.5, 1000, 3), unit: d.unit === 'hours' ? 'hours' : 'times', per: d.per === 'day' ? 'day' : 'week', log, due: dt(d.due), steps: cleanList(d.steps, 40), note: str(d.note, 600), created: clamp(d.created, 0, 9e15, 0) };
+}
+function cleanPrefs(d) {
+  d = d && typeof d === 'object' ? d : {};
+  return { start: tm(d.start) || DEF.start, end: tm(d.end) || DEF.end, buf: [0, 5, 10, 15].includes(d.buf) ? d.buf : DEF.buf, clock: ['auto', '12', '24'].includes(d.clock) ? d.clock : 'auto', tz: validTz(d.tz) ? d.tz : '', country: CC.includes(d.country) ? d.country : '', backupAt: dt(d.backupAt), backupSnooze: dt(d.backupSnooze), installSnooze: dt(d.installSnooze), webOk: d.webOk === true };
+}
+function cleanProfile(d) {
+  if (!d || typeof d !== 'object') return null;
+  const iso = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(v) ? v : '');
+  return { termsVersion: str(d.termsVersion, 12), privacyVersion: str(d.privacyVersion, 12), acceptedAt: iso(d.acceptedAt), firstAcceptedAt: iso(d.firstAcceptedAt), ageConfirmed: d.ageConfirmed === true, minAge: d.minAge === 18 ? 18 : 0, country: CC.includes(d.country) ? d.country : '', tz: validTz(d.tz) ? d.tz : '', app: str(d.app, 12) };
+}
+const CLEAN = { items: cleanItem, routines: cleanRoutine, goals: cleanGoal };
+
+/* ---------- building a day ---------- */
+function entryOf(it) {
+  const s = toMin(it.start);
+  return { key: it.id, id: it.id, rid: '', kind: it.kind, date: it.date, title: it.title, start: it.start, s, e: s == null ? null : Math.min(1440, s + it.dur), dur: it.dur, note: it.note, goal: it.goal, prio: it.prio, done: it.done, skip: false, dropped: it.dropped, checklist: it.checklist, created: it.created };
+}
+const routineOn = (r, date) => r.days.includes(wdOf(date)) && (!r.from || date >= r.from) && (!r.until || date <= r.until);
+function dayEntries(date) {
+  const out = [];
+  for (const r of S.routines.values()) {
+    if (!routineOn(r, date)) continue;
+    const key = `r-${r.id}-${date}`, o = S.items.get(key), ov = o && o.routine === r.id ? o : null;
+    const start = (ov && ov.start) || r.start, dur = (ov && ov.dur) || r.dur, s = toMin(start);
+    out.push({ key, id: '', rid: r.id, kind: 'commit', date, title: (ov && ov.title) || r.title, start, s, e: Math.min(1440, s + dur), dur, note: ov && ov.note != null ? ov.note : r.note, goal: r.goal, prio: 0, done: !!(ov && ov.done), skip: !!(ov && ov.skip), dropped: false, days: r.days, checklist: r.checklist.map((c) => ({ id: c.id, t: c.t, done: !!(ov && ov.checks[c.id]) })), created: r.created });
+  }
+  for (const it of S.items.values()) if (!it.routine && it.date === date) out.push(entryOf(it));
+  const ko = { disrupt: 0, commit: 1, task: 2 };
+  return out.sort((a, b) => ((a.s ?? 9999) - (b.s ?? 9999)) || (ko[a.kind] - ko[b.kind]) || (a.created - b.created));
+}
+const blocking = (e) => e.s != null && !e.skip && !e.dropped;
+function freeTime(E, from, to) {
+  const iv = E.filter(blocking).map((e) => [Math.max(e.s, from), Math.min(e.e, to)]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+  let busy = 0, cur = null;
+  for (const [a, b] of iv) { if (!cur || a > cur[1]) { if (cur) busy += cur[1] - cur[0]; cur = [a, b]; } else cur[1] = Math.max(cur[1], b); }
+  if (cur) busy += cur[1] - cur[0];
+  return Math.max(0, to - from - busy);
+}
+function overlapsOf(date, key, s, e) {
+  return dayEntries(date).filter((x) => x.key !== key && blocking(x) && x.kind !== 'disrupt' && x.s < e && x.e > s);
+}
+
+/* ---------- reshuffle: commitments stay, flexible tasks move ---------- */
+function plan(date, opts) {
+  opts = opts || {};
+  const [ds, de] = dayRange(), buf = S.prefs.buf;
+  const from = date === todayS() ? Math.max(ds, Math.ceil(nowMin() / 5) * 5) : ds;
+  const extra = opts.extra || [];
+  const all = dayEntries(date).concat(extra);
+  const busy = all.filter((e) => blocking(e) && (e.kind !== 'task' || e.done)).map((e) => [e.s, e.e]);
+  const tasks = all.filter((e) => e.kind === 'task' && !e.done && !e.dropped);
+  const kept = [], movers = [];
+  for (const e of tasks.filter((x) => x.s != null).sort((a, b) => a.s - b.s)) {
+    const hit = (iv) => iv.some(([a, b]) => e.s < b && e.e > a);
+    if (e.e <= from || hit(busy) || hit(kept)) movers.push(e); else kept.push([e.s, e.e]);
+  }
+  if (opts.anytime) for (const e of tasks) if (e.s == null) movers.push(e);
+  movers.sort((a, b) => (b.prio - a.prio) || ((a.s ?? 9999) - (b.s ?? 9999)) || (a.created - b.created));
+  const occ = busy.concat(kept);
+  const fit = (t0, dur) => {
+    let t = Math.ceil(t0 / 5) * 5;
+    for (let g = 0; g < 300; g++) {
+      const c = occ.find(([a, b]) => t < b + buf && t + dur + buf > a);
+      if (!c) break;
+      t = Math.ceil((c[1] + buf) / 5) * 5;
+    }
+    return t + dur <= de ? t : null;
+  };
+  const moves = [], unfit = [];
+  for (const e of movers) {
+    let t = e.s != null && e.s > from ? fit(e.s, e.dur) : null;
+    if (t == null) t = fit(from, e.dur);
+    if (t == null) { unfit.push(e); continue; }
+    occ.push([t, t + e.dur]);
+    if (t !== e.s) moves.push({ e, to: t });
+  }
+  const conflicts = [];
+  for (const d of extra) if (d.kind === 'disrupt') for (const c of all) if (c.kind === 'commit' && blocking(c) && !c.done && c.s < d.e && c.e > d.s && !conflicts.includes(c)) conflicts.push(c);
+  return { moves, unfit, conflicts };
+}
+function planChanges(pl) {
+  const ch = [];
+  for (const { e, to } of pl.moves) if (S.items.has(e.id)) ch.push({ col: 'items', id: e.id, data: { ...S.items.get(e.id), start: toHM(to) } });
+  for (const e of pl.unfit) if (e.s != null && S.items.has(e.id)) ch.push({ col: 'items', id: e.id, data: { ...S.items.get(e.id), start: '' } });
+  return ch;
+}
+
+/* ---------- storage: everything stays on this device ----------
+   In the iOS app the agenda is kept with Capacitor Preferences (iOS UserDefaults): durable, included in the
+   device's own backups and never sent anywhere. In a browser preview it falls back to localStorage. */
+const LS = 'nightdrive.agenda.v1';
+const CAP = window.Capacitor;
+const NATIVE = !!(CAP && typeof CAP.isNativePlatform === 'function' && CAP.isNativePlatform());
+const plugin = (name) => (NATIVE && typeof CAP.registerPlugin === 'function' ? CAP.registerPlugin(name) : null);
+const Prefs = plugin('Preferences'), Files = plugin('Filesystem'), Sharer = plugin('Share');
+const Store = {
+  async read() { if (Prefs) { const r = await Prefs.get({ key: LS }); return r && typeof r.value === 'string' ? r.value : null; } return localStorage.getItem(LS); },
+  async write(v) { if (Prefs) await Prefs.set({ key: LS, value: v }); else localStorage.setItem(LS, v); },
+  async clear() { if (Prefs) await Prefs.remove({ key: LS }); else localStorage.removeItem(LS); },
+};
+/* Web version: on iPhone, Safari can erase the data of websites that are not on the Home Screen after
+   some days without a visit, so the app asks to be installed first and reminds people to keep a backup. */
+const WEB = !NATIVE;
+const UA = navigator.userAgent || '';
+const IOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = (() => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } })();
+const IN_APP = /FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|musical_ly/.test(UA);
+const NEEDS_INSTALL = WEB && IOS && !STANDALONE;
+const TOUCH = (() => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
+const DEVICE = NATIVE ? 'this iPhone' : 'this device';
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (S.ready) render(); });
+window.addEventListener('appinstalled', () => { installEvt = null; if (S.ready) render(); });
+function keepStorage() {
+  if (!WEB || !navigator.storage || !navigator.storage.persist) return;
+  navigator.storage.persisted().then((p) => p || navigator.storage.persist()).catch(() => {});
+}
+let writing = false, dirty = false;
+function serialize() {
+  const o = { v: 1, items: {}, routines: {}, goals: {}, prefs: { ...S.prefs }, profile: S.profile };
+  for (const k of ['items', 'routines', 'goals']) for (const [id, v] of S[k]) { const b = { ...v }; delete b.id; o[k][id] = b; }
+  return JSON.stringify(o);
+}
+/* Every change is written right away; changes made while a write is running are folded into the next one. */
+function saveLocal() { dirty = true; if (!writing) pump(); }
+async function pump() {
+  if (S.noWrite) { dirty = false; return; }
+  writing = true;
+  while (dirty) {
+    dirty = false;
+    try { await Store.write(serialize()); S.lsWarned = false; }
+    catch (e) { if (!S.lsWarned) { S.lsWarned = true; toast(NATIVE ? "Couldn't save on this device. Free up some storage, then try again." : "This browser won't keep your changes."); } }
+  }
+  writing = false;
+}
+const flushSave = () => (dirty && !writing ? pump() : Promise.resolve());
+function persist() { if (S.mode === 'local') saveLocal(); }
+function ensureWindow() { /* all data is in memory; nothing to load */ }
+async function startLocal() {
+  S.mode = 'local';
+  let text = null;
+  try { text = await Store.read(); } catch (e) { S.noWrite = true; }
+  if (text) {
+    try {
+      const raw = JSON.parse(text) || {};
+      for (const k of ['items', 'routines', 'goals']) for (const [id, d] of Object.entries(raw[k] || {})) if (okId(id)) S[k].set(id, CLEAN[k](id, d));
+      S.prefs = cleanPrefs(raw.prefs);
+      S.profile = cleanProfile(raw.profile);
+    } catch (e) {
+      /* Unreadable data is set aside, never overwritten, so it can still be recovered. */
+      try { if (Prefs) await Prefs.set({ key: `${LS}.unreadable.${Date.now()}`, value: text }); else localStorage.setItem(`${LS}.unreadable`, text); } catch (e2) { S.noWrite = true; }
+      S.items = new Map(); S.routines = new Map(); S.goals = new Map(); S.prefs = { ...DEF }; S.profile = null;
+    }
+  }
+  S.sel = todayS(); S.lastToday = S.sel;
+  S.ready = true; S.profileKnown = true; render();
+  if (S.noWrite) toast("Couldn't open your saved agenda. Close the app completely and open it again.");
+}
+async function boot() {
+  S.sel = todayS(); S.lastToday = S.sel;
+  render();
+  await startLocal();
+  if (WEB && 'serviceWorker' in navigator && document.querySelector('link[rel="manifest"]')) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+  if (STANDALONE && S.profile) keepStorage();
+}
+
+/* ---------- changes + undo ---------- */
+const undoStack = [];
+function raw(col, id) {
+  if (col === 'prefs') return { ...S.prefs };
+  if (col === 'profile') return S.profile ? { ...S.profile } : null;
+  const v = S[col].get(id);
+  return v ? JSON.parse(JSON.stringify(v)) : null;
+}
+function write(col, id, data) {
+  let body = null;
+  if (col === 'prefs') { S.prefs = cleanPrefs(data); body = { ...S.prefs }; }
+  else if (col === 'profile') { S.profile = data ? cleanProfile(data) : null; body = S.profile ? { ...S.profile } : null; }
+  else if (data == null) S[col].delete(id);
+  else { const c = CLEAN[col](id, data); S[col].set(id, c); body = { ...c }; delete body.id; body.updated = Date.now(); }
+  persist(col, id, body);
+}
+function commit(label, changes, mode) {
+  mode = mode || 'toast';
+  changes = changes.filter(Boolean);
+  if (!changes.length) return false;
+  const before = changes.map((c) => ({ col: c.col, id: c.id, data: raw(c.col, c.id) }));
+  for (const c of changes) write(c.col, c.id, c.data);
+  if (mode !== 'none') { undoStack.push(before); if (undoStack.length > 30) undoStack.shift(); }
+  if (S.warn) { toast(S.warn); S.warn = ''; }
+  else if (mode === 'toast' && label) toast(label, true);
+  render();
+  return true;
+}
+function undo(n) {
+  n = n || 1;
+  let did = false;
+  while (n-- > 0) {
+    const b = undoStack.pop();
+    if (!b) break;
+    for (const x of [...b].reverse()) write(x.col, x.id, x.data);
+    did = true;
+  }
+  if (did) { toast('Undone'); render(); }
+}
+function patchEntry(e, patch) {
+  if (e.rid) {
+    if (!S.routines.has(e.rid)) return null;
+    const o = S.items.get(e.key);
+    const base = o ? { ...o } : { routine: e.rid, date: e.date, checks: {}, done: false, skip: false, start: '', dur: 0, title: '', note: null };
+    return { col: 'items', id: e.key, data: { ...base, ...patch, routine: e.rid, date: e.date } };
+  }
+  const it = S.items.get(e.id);
+  return it ? { col: 'items', id: e.id, data: { ...it, ...patch } } : null;
+}
+function toggleCheck(e, cid) {
+  if (e.rid) {
+    const o = S.items.get(e.key);
+    const checks = { ...(o ? o.checks : {}) };
+    if (checks[cid]) delete checks[cid]; else checks[cid] = true;
+    commit('', [patchEntry(e, { checks })], 'none');
+  } else {
+    const it = S.items.get(e.id);
+    if (it) commit('', [{ col: 'items', id: e.id, data: { ...it, checklist: it.checklist.map((c) => (c.id === cid ? { ...c, done: !c.done } : c)) } }], 'none');
+  }
+}
+function pushEntry(e, mins) {
+  const s = e.s + mins;
+  if (s + (e.e - e.s) > 1440) { toast('That would run past midnight.'); return; }
+  commit(`Pushed to ${fT(s)}`, [patchEntry(e, { start: toHM(s) })]);
+}
+function endRoutine(id) {
+  const r = S.routines.get(id);
+  if (!r) return;
+  const t = todayS();
+  if (!r.from || r.from >= t) commit('Routine removed', [{ col: 'routines', id, data: null }]);
+  else commit('Removed from today on', [{ col: 'routines', id, data: { ...r, until: addDays(t, -1) } }]);
+}
+function oldTasks() {
+  const t = todayS(), lo = addDays(t, -14);
+  return [...S.items.values()].filter((i) => !i.routine && i.kind === 'task' && !i.done && !i.dropped && i.date && i.date < t && i.date >= lo);
+}
+function reshuffleNow() {
+  const pl = plan(S.sel, { anytime: true });
+  const ch = planChanges(pl);
+  if (!ch.length && !pl.unfit.length) { toast('Your day already fits.'); return; }
+  commit('Day reshuffled', ch, 'silent');
+  resultSheet(pl, 'Your day, reshuffled', ch.length ? 1 : 0);
+}
+function logGoal(id) {
+  const g = S.goals.get(id);
+  if (!g) return;
+  const step = g.unit === 'hours' ? 0.5 : 1, lo = addDays(todayS(), -180), log = {};
+  for (const [k, v] of Object.entries(g.log)) if (k >= lo) log[k] = v;
+  log[S.sel] = Math.round(((log[S.sel] || 0) + step) * 10) / 10;
+  commit(g.unit === 'hours' ? 'Logged 30 min' : 'Logged +1', [{ col: 'goals', id, data: { ...g, log } }]);
+}
+function goalProgress(g) {
+  const dates = g.per === 'day' ? [S.sel] : Array.from({ length: 7 }, (_, i) => addDays(weekStart(S.sel), i));
+  let v = 0;
+  for (const d of dates) {
+    v += g.log[d] || 0;
+    for (const e of dayEntries(d)) if (e.goal === g.id && e.done && !e.skip) v += g.unit === 'hours' ? (e.s == null ? e.dur : e.e - e.s) / 60 : 1;
+  }
+  return Math.round(v * 10) / 10;
+}
+
+/* ---------- export + delete (data subject rights) ---------- */
+const EXPORT_FILE = 'night-drive-agenda-export.json';
+async function exportJson() {
+  return JSON.stringify({ app: APP.name, appVersion: APP.version, exportedAt: new Date().toISOString(), profile: S.profile, settings: S.prefs, routines: [...S.routines.values()], goals: [...S.goals.values()], items: [...S.items.values()] }, null, 2);
+}
+/* Saves the export as a file and opens the iOS share sheet (Save to Files, AirDrop, Mail...). */
+async function shareExport(json) {
+  const w = await Files.writeFile({ path: EXPORT_FILE, data: json, directory: 'CACHE', encoding: 'utf8' });
+  try { await Sharer.share({ title: 'Night Drive Agenda data', url: w.uri, dialogTitle: 'Back up and export' }); }
+  finally { Files.deleteFile({ path: EXPORT_FILE, directory: 'CACHE' }).catch(() => {}); }
+}
+async function deleteEverything() {
+  while (writing) await new Promise((r) => setTimeout(r, 50));
+  dirty = false;
+  let errors = 0;
+  try { if (Prefs) await Prefs.clear(); else { for (const k of Object.keys(localStorage)) if (k.startsWith(LS)) localStorage.removeItem(k); } } catch (e) { if (Prefs) errors++; }
+  if (Files) await Files.deleteFile({ path: EXPORT_FILE, directory: 'CACHE' }).catch(() => {});
+  S.items = new Map(); S.routines = new Map(); S.goals = new Map(); S.prefs = { ...DEF }; S.profile = null;
+  undoStack.length = 0;
+  S.sel = todayS(); S.lastToday = S.sel; S.tab = 'day';
+  return errors;
+}
+
+/* ---------- legal documents (one text for the web app and the iPhone app: no account, data stays on the device) ---------- */
+const ph = (v, label) => (v ? esc(v) : `<mark>${esc(label)}</mark>`);
+function legalDoc(kind) {
+  const C = ph(LEGAL.controller, 'name of the person or company responsible');
+  const ID = LEGAL.taxId ? esc(LEGAL.taxId) : '';
+  const E = ph(LEGAL.email, 'contact e-mail');
+  const D = LEGAL.dpo ? esc(LEGAL.dpo) : E;
+  const HOST = ph(LEGAL.host, 'hosting service of the web version'), HP = ph(LEGAL.hostPolicy, 'its privacy policy');
+  const eff = esc(fullDate(LEGAL.effective));
+  const ul = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  if (kind === 'terms') return { title: 'Terms of Use', meta: `Version ${LEGAL.terms} · Effective ${eff}`, sec: [
+    ['1. Who we are', [`${APP.name} (“the app”, “we”), offered as a web app and as an iPhone app, is provided by ${C}${ID ? `, ${ID}` : ''}. You can reach us at ${E}.`]],
+    ['2. Accepting these terms', ['By completing the setup and using the app you agree to these Terms of Use and confirm that you have read our Privacy Policy. If you do not agree, do not use the app.']],
+    ['3. Who can use the app', ['You must be at least 18 years old to use the app. During setup you confirm this yourself by ticking a box; we do not ask for documents, photos or any proof of age. If you are under 18, do not use the app.']],
+    ['4. No account, your device', ['The app does not require an account. Everything you add is stored only on your device, and we never receive it, so we cannot recover it for you. You are responsible for keeping your device secure and for keeping backups.', 'In the web version your browser holds the data: removing the app from your Home Screen, clearing your browser’s website data or using private browsing can erase it, and in Safari, websites that are not installed on the Home Screen can have their data erased after some days without a visit. Install the app on your Home Screen and use Back up now, in Settings under Privacy and data, regularly to keep a copy.']],
+    ['5. Your content', ['Everything you add, such as commitments, tasks, checklists, notes and goals, remains yours. We have no access to it, we do not use it for advertising and we never sell it.']],
+    ['6. Acceptable use', ['Do not use the app to break the law, to store content you have no right to store, to disrupt the website or its hosting, or to reverse engineer the app beyond what the law allows.']],
+    ['7. What the app is, and is not', ['The app is a personal planning tool. Reshuffled schedules, time estimates and goal counts are suggestions to help you organize; you remain responsible for your decisions and commitments. The app does not send reminders or notifications and must not be relied on for medical, safety-critical, legal or financial deadlines.']],
+    ['8. Updates and availability', ['We may update the app, change or remove features, or stop offering it. The web version updates itself when you are online. Because your data is on your device, you can export it at any time in Settings, under Privacy and data.']],
+    ['9. Liability', ['The app is provided “as is” and free of charge. To the extent permitted by law, we are not liable for indirect damages, lost data or missed commitments arising from use of the app. Nothing in these terms limits rights you have under consumer protection law, including the Brazilian Consumer Defense Code (Law 8,078/1990), or any liability that the law does not allow to be limited.']],
+    ['10. Apple App Store', ['If you got the app from Apple’s App Store, Apple’s standard Licensed Application End User License Agreement also applies. These terms are between you and us, not Apple. We alone are responsible for the app, its content, maintenance and support, and for handling any claims about it, including product liability, legal compliance and intellectual property claims; Apple has no obligation to provide maintenance or support. You confirm that you are not located in a country subject to a U.S. Government embargo and are not on any U.S. Government list of prohibited or restricted parties. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them against you.']],
+    ['11. Ending use', ['You can stop using the app at any time. Delete all my data, in Settings under Privacy and data, erases everything the app stored on your device; removing the app does the same.']],
+    ['12. Changes to these terms', ['We may update these terms. For material changes we will ask you to review and accept the new version in the app before you continue. The version and effective date are shown at the top of this page.']],
+    ['13. Governing law', ['These terms are governed by the laws of the Federative Republic of Brazil. If you are a consumer, you may bring claims before the courts of your place of residence, and mandatory consumer protections of your country of residence continue to apply.']],
+    ['14. Contact', [`Questions about these terms or the app: ${E}.`]],
+  ] };
+  return { title: 'Privacy Policy', meta: `Version ${LEGAL.privacy} · Effective ${eff}`, sec: [
+    ['1. The short version', ['We do not collect any personal data. Everything you add to the app stays on your device. There is no account, no user database, no analytics, no advertising, no tracking and no cookies. The iPhone app makes no network connections at all. The web version is downloaded from a hosting service, which necessarily sees the connection, as explained in section 5.']],
+    ['2. Who is responsible', [`${C}${ID ? ` (${ID})` : ''} publishes ${APP.name} and is responsible for it under the Brazilian General Data Protection Law (LGPD, Law 13,709/2018) and, where applicable, the EU and UK General Data Protection Regulation. Privacy contact (encarregado): ${D}.`]],
+    ['3. What the app keeps on your device', [ul([
+      'Setup: your country or region, your time zone, your confirmation that you are 18 or older, and a record of which versions of these documents you accepted and when.',
+      'Content you create: commitments, tasks, checklists, unexpected events, goals, objectives, notes and settings, including when you last made a backup.',
+    ]), 'This information is kept in the app’s storage on your device. We cannot see it, and no one else can through the app. The app does not ask for your name, e-mail, phone number, location, contacts or photos, and does not use advertising or device identifiers.']],
+    ['4. Why, and on what legal basis', ['The app uses this information only on your device, to work for you: to show and organize your agenda, adjust it to your time zone and reshuffle your day. To the extent data protection law treats this as processing by us, the legal basis is the performance of a contract with you (LGPD art. 7, V; GDPR art. 6(1)(b)). Delivering the web version through a hosting service relies on our legitimate interest in making the app available and secure (LGPD art. 7, IX; GDPR art. 6(1)(f)). We do not use any information for advertising, profiling or automated decisions.']],
+    ['5. Hosting, backups, exports and Apple', [
+      `Web version: it is hosted on ${HOST}. When your browser downloads the app or checks for an update, the host necessarily receives your IP address and basic technical information, such as your browser type, to deliver the files and protect its service, and handles them under ${HP}. We do not receive these records and they never include your agenda. Once installed, the web app works offline from your device and contacts the host only to check for updates.`,
+      'Backups: the web version keeps your data in your browser, which may not include it in your device backups, so keep a copy with Back up now, in Settings under Privacy and data. If you use the iPhone app and turn on iCloud Backup or back up your device to a computer, those backups include its data; they are handled by Apple, or by you, under Apple’s terms, not by us.',
+      'Exports: when you export your data, the app creates a file and hands it to your device. It goes only where you choose, such as Files, iCloud Drive, AirDrop or Mail, and from then on is subject to that destination’s terms.',
+      'Apple may share with us anonymous App Store statistics, and crash reports from people who chose to share them with app developers in iOS settings. These do not include your agenda.',
+    ]],
+    ['6. International transfers', ['The connection data handled by the hosting service of the web version may be processed outside your country, including in the United States. This relies on the mechanisms permitted by LGPD article 33 and, where applicable, Chapter V of the GDPR.']],
+    ['7. Sensitive information', ['The app does not ask for sensitive personal data, such as information about health, religious beliefs, political opinions or sex life. Please avoid writing it in titles or notes. If you choose to, it stays on your device like everything else.']],
+    ['8. How long it is kept', ['Until you delete it. Items you delete are removed right away. Delete all my data, in Settings under Privacy and data, erases everything the app stored, including your setup and acceptance record. Removing the app also erases its data from your device. In the web version, clearing your browser’s website data erases it too, and Safari can erase the data of websites that are not installed on the Home Screen after some days without a visit. Copies you exported, or that are inside your own device backups, follow those copies.']],
+    ['9. Security', ['Your agenda never leaves your device through the app. The web version is delivered only over encrypted connections (HTTPS). Your device keeps the data in the app’s storage, and iPhones encrypt it when locked with a passcode. The app contains no advertising or analytics code, and everything it reads back, including restored backups, is checked before it is shown. Keep your device protected with a passcode to protect your agenda.']],
+    ['10. Your rights', ['Under the LGPD (art. 18) you may confirm whether your data is processed, access it, correct it, have it deleted, take it to another service (portability), learn with whom it is shared, learn about not giving consent and its consequences, and withdraw your consent. If the GDPR applies to you, you may also restrict or object to processing and lodge a complaint with your supervisory authority. California residents: we do not sell or share personal information.', `Because your data is only on your device, you exercise these rights directly in the app: edit anything to correct it; use Settings → Privacy and data → Export my data for access and portability; and use Delete all my data to erase everything and withdraw your consent. We hold no copy to send or delete. For anything else, write to ${E}; we reply within 15 days. You may also file a complaint with the ANPD at gov.br/anpd.`]],
+    ['11. Children and teenagers', ['The app is meant for adults aged 18 and over, who confirm their age during setup. We do not ask for identity documents or photos.']],
+    ['12. Changes to this policy', ['If we change how the app handles information, for example by adding an optional sync service, we will update this policy and ask you to review it in the app before anything changes for you.']],
+    ['13. Contact', [`Privacy questions and requests: ${D}.`]],
+  ] };
+}
+const RIGHTS = [
+  ['Access and portability', 'Export a copy of everything the app stores, as a file you can keep or send.', 'export'],
+  ['Correction', 'Edit any item, goal or setting directly; changes apply immediately.', ''],
+  ['Deletion and withdrawal of consent', 'Erase everything the app stored, at any time.', 'delete'],
+  ['Information', 'See what the app keeps, where, and why in the Privacy Policy.', 'privacy'],
+  ['Complaint', 'Contact us, or file a complaint with the ANPD (Brazil) or your local data protection authority.', ''],
+];
+
+/* ---------- icons ---------- */
+const sv = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  share: sv('<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/>'),
+  left: sv('<path d="M15 5l-7 7 7 7"/>'),
+  right: sv('<path d="M9 5l7 7-7 7"/>'),
+  x: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  detour: sv('<path d="M5 20v-5.5A5.5 5.5 0 0110.5 9H19"/><path d="M15 5l4 4-4 4"/>'),
+  shuffle: sv('<path d="M3 7h3.2c2 0 3.2 1 4.3 2.8l2.6 4.4c1.1 1.8 2.3 2.8 4.3 2.8H21"/><path d="M3 17h3.2c1.4 0 2.4-.5 3.2-1.4M14.6 8.4c.8-.9 1.8-1.4 3.2-1.4H21"/><path d="M18.5 4.5L21 7l-2.5 2.5M18.5 14.5L21 17l-2.5 2.5"/>'),
+  bring: sv('<path d="M4 12h13"/><path d="M13 7l5 5-5 5"/><path d="M20 5v14"/>'),
+};
+
+/* ---------- render ---------- */
+function renderSync() {
+  const el = $('#sync');
+  el.textContent = '';
+}
+function summaryLine(date) {
+  const t = todayS(), isT = date === t, past = date < t;
+  const E = dayEntries(date).filter((e) => !e.skip && !e.dropped);
+  const [a, b] = dayRange();
+  const todo = E.filter((e) => e.kind !== 'disrupt');
+  const done = todo.filter((e) => e.done).length;
+  if (past) return todo.length ? `<b>${done}</b> of ${todo.length} done` : 'Nothing was planned';
+  const from = isT ? Math.max(a, nowMin()) : a;
+  const free = from < b ? freeTime(E, from, b) : 0;
+  if (!todo.length) return isT ? `<b>${fD(free)}</b> free today` : 'Nothing planned yet';
+  return `<b>${done}</b> of ${todo.length} done · <b>${fD(free)}</b> free${isT ? ' left' : ''}`;
+}
+function renderHeader() {
+  const t = todayS(), sel = S.sel, isT = sel === t, day = S.tab === 'day';
+  $('#dl').textContent = S.tab === 'routine' ? 'Every week' : isT ? longDate(sel) : `${DAYS[wdOf(sel) - 1].slice(0, 3)}, ${shortDate(sel)}${sel.slice(0, 4) !== t.slice(0, 4) ? `, ${sel.slice(0, 4)}` : ''}`;
+  $('#todayBtn').hidden = isT || S.tab === 'routine';
+  $('#big').hidden = !day; $('#subl').hidden = !day; $('#week').hidden = S.tab === 'routine';
+  if (day) {
+    const clk = $('#clk');
+    if (isT) {
+      const s = fT(nowMin()), m = s.match(/^(.*) (am|pm)$/);
+      clk.textContent = m ? m[1] : s; $('#ampm').textContent = m ? m[2] : '';
+    } else {
+      clk.textContent = sel === addDays(t, 1) ? 'Tomorrow' : sel === addDays(t, -1) ? 'Yesterday' : DAYS[wdOf(sel) - 1];
+      $('#ampm').textContent = '';
+    }
+    clk.classList.toggle('word', !isT);
+    $('#subl').innerHTML = S.ready ? summaryLine(sel) : '&nbsp;';
+  }
+  renderSync();
+}
+function renderWeek() {
+  const ws = weekStart(S.sel), t = todayS();
+  let h = `<button type="button" class="wn" data-act="wk" data-n="-7" aria-label="Previous week">${IC.left}</button>`;
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(ws, i), has = S.ready && dayEntries(d).some((e) => !e.skip && !e.dropped);
+    h += `<button type="button" class="wd${d === S.sel ? ' sel' : ''}${d === t ? ' tdy' : ''}${has ? ' has' : ''}" data-act="day" data-date="${d}" aria-pressed="${d === S.sel}" aria-label="${esc(longDate(d))}"><small>${DAYS[i][0]}</small><b>${parseD(d).getDate()}</b><i></i></button>`;
+  }
+  $('#week').innerHTML = h + `<button type="button" class="wn" data-act="wk" data-n="7" aria-label="Next week">${IC.right}</button>`;
+}
+function nowCard(sched, any, n) {
+  const vis = sched.filter(blocking);
+  const live = vis.filter((e) => e.s <= n && n < e.e);
+  const cur = live.find((e) => e.kind === 'disrupt') || live.find((e) => !e.done) || live[0];
+  const next = vis.find((e) => !e.done && e.s > n && e !== cur);
+  const [a, b] = dayRange();
+  if (cur) {
+    const el = n - cur.s, left = cur.e - n, pct = Math.min(100, Math.max(0, (el / Math.max(1, cur.e - cur.s)) * 100));
+    const cd = cur.checklist.filter((c) => c.done).length;
+    return `<div class="now${cur.kind === 'disrupt' ? ' w' : ''}" data-act="open" data-key="${esc(cur.key)}">
+      <div class="lab"><span class="live"></span>${cur.kind === 'disrupt' ? 'Now · Unexpected' : 'Now'}</div>
+      <h2>${esc(cur.title || 'Untitled')}</h2>
+      <div class="scrub"><span>${hm(el)}</span><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><span>-${hm(left)}</span></div>
+      ${cur.checklist.length ? `<div class="sub">${cd} of ${cur.checklist.length} attached done</div>` : ''}
+      ${next ? `<div class="next"><span>Up next · ${esc(next.title)}</span><span>${fT(next.s)}</span></div>` : ''}
+    </div>`;
+  }
+  if (next) {
+    const prevEnd = Math.max(a, ...vis.filter((e) => e.e <= n).map((e) => e.e));
+    const gap = next.s - prevEnd, el = n - prevEnd, pct = gap > 0 ? Math.min(100, Math.max(0, (el / gap) * 100)) : 0;
+    return `<div class="now" data-act="open" data-key="${esc(next.key)}">
+      <div class="lab">Free until ${fT(next.s)}</div>
+      <h2>${esc(next.title || 'Untitled')}</h2>
+      <div class="sub">Starts in ${fD(next.s - n)} · ${fD(next.e - next.s)}</div>
+      ${n >= prevEnd ? `<div class="scrub"><span>${hm(el)}</span><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><span>-${hm(next.s - n)}</span></div>` : ''}
+    </div>`;
+  }
+  if (!sched.length && !any.length) return '';
+  const open = any.filter((e) => !e.done).length, late = n >= b, early = n < a;
+  return `<div class="now">
+    <div class="lab">${late ? 'After hours' : early ? 'Early hours' : 'Rest of the day'}</div>
+    <h2>${late ? "That's the day." : early ? `Day starts at ${fT(a)}` : 'Nothing else scheduled'}</h2>
+    <div class="sub">${open ? `${open} anytime task${open > 1 ? 's' : ''} still open.` : late ? 'Rest well.' : 'Open road from here.'}</div>
+    ${open && !late ? '<button type="button" class="btn sm" data-act="fit">Fit them in</button>' : ''}
+  </div>`;
+}
+function dayBar(sched, isT, n) {
+  const [a0, b0] = dayRange();
+  const vis = sched.filter(blocking);
+  const lo = Math.min(a0, ...vis.map((e) => e.s)), hi = Math.max(b0, ...vis.map((e) => e.e));
+  const span = Math.max(60, hi - lo), P = (m) => ((m - lo) / span) * 100;
+  const blocks = vis.map((e) => `<i class="blk k-${e.kind}${e.done ? ' done' : ''}" style="left:${P(e.s).toFixed(2)}%;width:${Math.max(0.8, ((e.e - e.s) / span) * 100).toFixed(2)}%"></i>`).join('');
+  const step = span > 720 ? 240 : 180;
+  let ticks = `<span class="l">${fTick(lo)}</span><span class="r">${hi >= 1440 ? (is12() ? '12 am' : '24:00') : fTick(hi)}</span>`;
+  for (let m = Math.ceil((lo + 1) / step) * step; m < hi; m += step) { const p = P(m); if (p > 17 && p < 83) ticks += `<span style="left:${p.toFixed(2)}%">${fTick(m)}</span>`; }
+  const nm = isT && n >= lo && n <= hi ? `<b class="nowm" style="left:${P(n).toFixed(2)}%"></b>` : '';
+  return `<div class="daybar" aria-hidden="true"><div class="track">${blocks}${nm}</div><div class="ticks">${ticks}</div></div>`;
+}
+function checks(e) {
+  if (!e.checklist.length) return '';
+  return `<ul class="chk">${e.checklist.map((c) => `<li class="${c.done ? 'on' : ''}"><button type="button" class="cb${c.done ? ' on' : ''}" data-act="check" data-key="${esc(e.key)}" data-cid="${esc(c.id)}" aria-pressed="${c.done}" aria-label="${esc(c.t)}"></button><span>${esc(c.t)}</span></li>`).join('')}</ul>`;
+}
+function itemRow(e, cur, past, pastDay) {
+  const meta = [`${fT(e.s)} – ${fT(e.e)}`, fD(e.e - e.s)];
+  if (e.rid) meta.push(daysLabel(e.days));
+  const g = e.goal && S.goals.get(e.goal);
+  if (g) meta.push(`Counts toward ${g.title}`);
+  if (e.prio) meta.push('Priority');
+  if (e.skip) meta.push('Skipped today');
+  else if (e.dropped) meta.push('Let go');
+  else if (past && e.kind === 'task' && !e.done) meta.push(pastDay ? 'Not done' : 'Overdue');
+  const k = esc(e.key);
+  const node = e.kind === 'disrupt' ? '<span class="node" aria-hidden="true"></span>' : `<button type="button" class="node" data-act="toggle" data-key="${k}" aria-pressed="${e.done}" aria-label="Done: ${esc(e.title)}"></button>`;
+  return `<li class="it k-${e.kind}${e.done ? ' done' : ''}${cur ? ' cur' : ''}${past ? ' past' : ''}${e.skip ? ' skip' : ''}${e.dropped ? ' gone' : ''}">
+    <div class="t">${fT(e.s)}</div>${node}
+    <div class="body" data-act="open" data-key="${k}">
+      ${e.kind === 'disrupt' ? '<span class="tag">Unexpected</span>' : ''}
+      <button type="button" class="ttl" data-act="open" data-key="${k}">${esc(e.title || 'Untitled')}</button>
+      <div class="meta">${meta.map(esc).join(' · ')}</div>
+      ${checks(e)}
+      ${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}
+    </div></li>`;
+}
+function timeline(sched, date, n) {
+  if (!sched.length) return '';
+  const t = todayS(), isT = date === t, pastDay = date < t;
+  const live = isT && sched.some((e) => blocking(e) && e.s <= n && n < e.e);
+  let h = `<ol class="tl" style="--tc:${is12() ? 66 : 50}px">`, prevEnd = null, placed = !isT || live;
+  const nowLine = `<li class="nowl" aria-label="Now ${fT(n)}"><span class="t">${fT(n)}</span><span class="dot"></span><span class="ln"></span></li>`;
+  for (const e of sched) {
+    if (blocking(e) && prevEnd != null && e.s - prevEnd >= 15) h += `<li class="gap" aria-hidden="true"><span>Free · ${fD(e.s - prevEnd)}</span></li>`;
+    if (!placed && e.s > n) { h += nowLine; placed = true; }
+    h += itemRow(e, isT && blocking(e) && e.s <= n && n < e.e, pastDay || (isT && e.e <= n), pastDay);
+    if (blocking(e)) prevEnd = Math.max(prevEnd ?? 0, e.e);
+  }
+  if (!placed) h += nowLine;
+  return h + '</ol>';
+}
+function anytime(list) {
+  const open = list.filter((e) => !e.done).length, pastDay = S.sel < todayS();
+  return `<div class="sec"><h3>Anytime</h3>${open && !pastDay ? '<button type="button" class="link" data-act="fit">Fit into my day</button>' : ''}</div>
+  <ul class="any">${list.map((e) => {
+    const k = esc(e.key), cd = e.checklist.filter((c) => c.done).length;
+    const meta = [fD(e.dur), e.prio ? 'Priority' : '', e.checklist.length ? `${cd}/${e.checklist.length} attached` : ''].filter(Boolean).join(' · ');
+    return `<li class="ar${e.done ? ' done' : ''}"><button type="button" class="cb${e.done ? ' on' : ''}" data-act="toggle" data-key="${k}" aria-pressed="${e.done}" aria-label="Done: ${esc(e.title)}"></button><div class="body" data-act="open" data-key="${k}"><button type="button" class="ttl" data-act="open" data-key="${k}">${esc(e.title || 'Untitled')}</button><div class="meta">${esc(meta)}</div></div></li>`;
+  }).join('')}</ul>`;
+}
+const hasContent = () => S.items.size + S.routines.size + S.goals.size >= 3;
+const daysSince = (d) => (d ? Math.round((parseD(todayS()) - parseD(d)) / 864e5) : Infinity);
+function backupLabel() {
+  const n = daysSince(S.prefs.backupAt);
+  return n === Infinity ? 'never' : n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`;
+}
+function backupDue() {
+  if (!WEB || !S.profile || !hasContent()) return false;
+  if (S.prefs.backupSnooze && todayS() < S.prefs.backupSnooze) return false;
+  if (S.prefs.backupAt) return daysSince(S.prefs.backupAt) >= 7;
+  const first = (S.profile.firstAcceptedAt || '').slice(0, 10);
+  return daysSince(dt(first)) >= 2;
+}
+const installOffer = () => WEB && !STANDALONE && (IOS || installEvt) && !(S.prefs.installSnooze && todayS() < S.prefs.installSnooze);
+function keepBanner() {
+  if (installOffer()) return `<div class="banner keep"><div><b>Install Night Drive</b><small>${IOS ? "On your Home Screen it keeps its own storage, so Safari won't erase your agenda." : 'Open it like an app, even offline.'}</small></div><div class="bb"><button type="button" class="btn sm" data-act="install">${installEvt ? 'Install' : 'How'}</button><button type="button" class="btn sm" data-act="install-later">Later</button></div></div>`;
+  if (backupDue()) return `<div class="banner keep"><div><b>Back up your agenda</b><small>Last backup: ${backupLabel()}. It lives only on ${DEVICE}.</small></div><div class="bb"><button type="button" class="btn sm" data-act="backup">Back up</button><button type="button" class="btn sm" data-act="backup-later">Later</button></div></div>`;
+  return '';
+}
+const snooze = (key, days) => commit('', [{ col: 'prefs', id: 'main', data: { ...S.prefs, [key]: addDays(todayS(), days) } }], 'none');
+const markBackup = () => commit('', [{ col: 'prefs', id: 'main', data: { ...S.prefs, backupAt: todayS(), backupSnooze: '' } }], 'none');
+function installSteps() {
+  return `<ol class="steps"><li><span class="n">1</span><span>In Safari, tap <b>Share</b> ${IC.share}. If you don't see it, tap <b>⋯</b> first.</span></li><li><span class="n">2</span><span>Choose <b>Add to Home Screen</b>. You may need to scroll down.</span></li><li><span class="n">3</span><span>Tap <b>Add</b>, then open <b>Night Drive</b> from your Home Screen.</span></li></ol>`;
+}
+function installSheet() {
+  const sh = {};
+  sh.draw = () => `${head('Install Night Drive')}<p class="hint">Installed on your Home Screen, the app opens full screen, works offline and keeps its own storage, which Safari doesn't erase.</p>${installSteps()}<div class="box" style="margin-top:22px"><b>Already have an agenda here in Safari?</b><p>The installed app starts empty, because iPhone keeps its storage apart from Safari. To bring your agenda along: here, tap Back up now and save the file to Files; then, in the installed app, open Settings → Privacy and data → Restore.</p><button type="button" class="btn sm" style="margin-top:12px" data-s="export">Back up now</button></div><div class="sh-f"><button type="button" class="btn pri wide" data-s="close">Done</button></div>`;
+  sh.on = (a) => { if (a === 'export') { exportSheet(() => installSheet()); return true; } return false; };
+  openSheet(sh);
+}
+function banner() {
+  const l = oldTasks();
+  if (!l.length) return '';
+  return `<div class="banner"><div><b>${l.length} unfinished from earlier</b><small>${esc(l.slice(0, 3).map((i) => i.title).join(', '))}${l.length > 3 ? '…' : ''}</small></div><div class="bb"><button type="button" class="btn sm" data-act="bring">Bring to today</button><button type="button" class="btn sm ghost" data-act="letgo">Let go</button></div></div>`;
+}
+const sigOf = (sched, n) => sched.map((e) => (e.e <= n ? 'p' : e.s <= n ? 'c' : 'f')).join('');
+const unfinishedOn = (date) => dayEntries(date).filter((e) => e.kind === 'task' && !e.done && !e.dropped);
+function renderDay() {
+  const root = $('#v-day');
+  if (!S.ready) { root.innerHTML = '<div class="now"><div class="lab">Loading</div><h2>Getting your day…</h2></div>'; return; }
+  const date = S.sel, t = todayS(), isT = date === t, pastDay = date < t, n = nowMin();
+  const E = dayEntries(date), sched = E.filter((e) => e.s != null), any = E.filter((e) => e.s == null && !e.dropped);
+  let h = isT ? nowCard(sched, any, n) : '';
+  if (pastDay) {
+    const left = unfinishedOn(date).length;
+    h += `<div class="acts${left ? '' : ' one'}"><button type="button" class="btn warn" data-act="disrupt">${IC.detour}Something came up</button>${left ? `<button type="button" class="btn" data-act="bringday">${IC.bring}Move ${left} to today</button>` : ''}</div>`;
+  } else {
+    h += `<div class="acts"><button type="button" class="btn warn" data-act="disrupt">${IC.detour}Something came up</button><button type="button" class="btn" data-act="shuffle">${IC.shuffle}Reshuffle</button></div>`;
+  }
+  if (sched.some(blocking)) h += dayBar(sched, isT, n);
+  if (isT) h += keepBanner() + banner();
+  if (!sched.length && !any.length) {
+    h += pastDay
+      ? '<div class="empty"><p class="et">Nothing was planned for this day.</p><p>Past days keep what you planned and what got done.</p></div>'
+      : `<div class="empty"><p class="et">Nothing planned${isT ? ' yet' : ' for this day'}.</p><p>The road's clear. Add what's coming up, or set up the things you do every week.</p><div class="eb"><button type="button" class="btn" data-act="new" data-kind="commit">Commitment</button><button type="button" class="btn" data-act="new" data-kind="task">Task</button></div><button type="button" class="link" data-act="tab" data-tab="routine">Set up your weekly routine</button></div>`;
+  }
+  h += timeline(sched, date, n);
+  if (any.length) h += anytime(any);
+  root.innerHTML = h;
+  S.sig = date + sigOf(sched, n);
+}
+function goalCard(g) {
+  const v = goalProgress(g), pct = Math.min(100, (v / g.target) * 100), met = v >= g.target;
+  const when = g.per === 'week' ? 'this week' : S.sel === todayS() ? 'today' : `on ${shortDate(S.sel)}`;
+  const amt = g.unit === 'hours' ? `${fNum(v)} of ${fNum(g.target)} hours` : `${fNum(v)} of ${fNum(g.target)} ${g.target === 1 ? 'time' : 'times'}`;
+  const id = esc(g.id);
+  return `<div class="card goal${met ? ' met' : ''}"><div class="gr"><div class="body" data-act="goal" data-id="${id}"><button type="button" class="ttl" data-act="goal" data-id="${id}">${esc(g.title || 'Untitled goal')}</button><div class="meta">${esc(met ? `${amt} · done ${when}` : `${amt} ${when}`)}</div></div><button type="button" class="plus" data-act="log" data-id="${id}" aria-label="${g.unit === 'hours' ? 'Log 30 minutes' : 'Log one'}: ${esc(g.title)}">${g.unit === 'hours' ? '+30m' : '+1'}</button></div><div class="pb"><i style="width:${pct.toFixed(1)}%"></i></div></div>`;
+}
+function dueLabel(due) {
+  const diff = Math.round((parseD(due) - parseD(todayS())) / 864e5);
+  if (diff === 0) return 'Due today';
+  if (diff === 1) return 'Due tomorrow';
+  if (diff > 1) return diff <= 60 ? `${diff} days left` : `Due ${shortDate(due)}`;
+  return `${-diff} day${diff === -1 ? '' : 's'} past due`;
+}
+function objCard(g) {
+  const n = g.steps.length, d = g.steps.filter((s) => s.done).length, id = esc(g.id);
+  const parts = [n ? `${d} of ${n} steps` : 'No steps yet'];
+  if (g.due) parts.push(dueLabel(g.due));
+  return `<div class="card obj"><div class="body" data-act="goal" data-id="${id}"><button type="button" class="ttl" data-act="goal" data-id="${id}">${esc(g.title || 'Untitled objective')}</button><div class="meta">${esc(parts.join(' · '))}</div></div><div class="pb"><i style="width:${(n ? (d / n) * 100 : 0).toFixed(1)}%"></i></div>${n ? `<ul class="chk">${g.steps.map((s) => `<li class="${s.done ? 'on' : ''}"><button type="button" class="cb${s.done ? ' on' : ''}" data-act="step" data-id="${id}" data-cid="${esc(s.id)}" aria-pressed="${s.done}" aria-label="${esc(s.t)}"></button><span>${esc(s.t)}</span></li>`).join('')}</ul>` : ''}</div>`;
+}
+function renderGoals() {
+  const root = $('#v-goals');
+  if (!S.ready) { root.innerHTML = '<p class="muted">Loading…</p>'; return; }
+  const ws = weekStart(S.sel);
+  const all = [...S.goals.values()].sort((a, b) => a.created - b.created);
+  const tg = all.filter((g) => g.type === 'target'), ob = all.filter((g) => g.type === 'objective');
+  let h = `<div class="vh"><h2>Goals</h2><p>Week of ${esc(shortDate(ws))} – ${esc(shortDate(addDays(ws, 6)))}</p></div>`;
+  h += '<div class="sec"><h3>Goals</h3><button type="button" class="link" data-act="newgoal" data-type="target">New goal</button></div>';
+  h += tg.length ? tg.map(goalCard).join('') : '<div class="card emptyc"><p>Things you want to do regularly, like <b>gym 4 times a week</b> or <b>study 10 hours</b>. Link commitments and tasks to a goal and they count when you mark them done.</p></div>';
+  h += '<div class="sec"><h3>Objectives</h3><button type="button" class="link" data-act="newgoal" data-type="objective">New objective</button></div>';
+  h += ob.length ? ob.map(objCard).join('') : '<div class="card emptyc"><p>Bigger things you\'re working toward, broken into steps. Pass the driving test, finish the semester, save for a trip.</p></div>';
+  root.innerHTML = h;
+}
+function routineCard(r) {
+  const id = esc(r.id), g = S.goals.get(r.goal);
+  const meta = [daysLabel(r.days), r.checklist.length ? `${r.checklist.length} attached` : '', g ? `Counts toward ${g.title}` : ''].filter(Boolean).join(' · ');
+  return `<div class="card rt" data-act="routine" data-id="${id}"><div class="rtm"><b>${fT(toMin(r.start))}</b><small>${fD(r.dur)}</small></div><div><button type="button" class="ttl" data-act="routine" data-id="${id}">${esc(r.title || 'Untitled')}</button><div class="meta">${esc(meta)}</div><div class="dots" aria-hidden="true">${DAYS.map((d, i) => `<span class="${r.days.includes(i + 1) ? 'on' : ''}">${d[0]}</span>`).join('')}</div></div></div>`;
+}
+function activeRoutines() {
+  const t = todayS();
+  return [...S.routines.values()].filter((r) => !r.until || r.until >= t);
+}
+function renderRoutine() {
+  const root = $('#v-routine');
+  if (!S.ready) { root.innerHTML = '<p class="muted">Loading…</p>'; return; }
+  const t = todayS();
+  const rs = activeRoutines().filter((r) => !r.from || r.from <= addDays(t, 365)).sort((a, b) => toMin(a.start) - toMin(b.start));
+  let h = '<div class="vh"><h2>Weekly routine</h2><p>The commitments you repeat. They show up on their days by themselves, and you can still change or skip a single day from the Day view.</p></div>';
+  h += `<div class="sec"><h3>${rs.length ? `${rs.length} repeating` : 'Nothing repeating yet'}</h3><button type="button" class="link" data-act="newroutine">Add</button></div>`;
+  h += rs.length ? rs.map(routineCard).join('') : '<div class="card emptyc"><p>Start from one of these, then set your own days and times.</p><div class="eb"><button type="button" class="btn" data-act="preset" data-p="school">School</button><button type="button" class="btn" data-act="preset" data-p="gym">Gym</button></div></div>';
+  root.innerHTML = h;
+}
+function render() {
+  renderHeader();
+  if (S.tab !== 'routine') renderWeek();
+  for (const t of ['day', 'goals', 'routine']) $('#v-' + t).hidden = S.tab !== t;
+  if (S.tab === 'day') renderDay(); else if (S.tab === 'goals') renderGoals(); else renderRoutine();
+  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-current', b.dataset.tab === S.tab ? 'page' : 'false');
+  $('#fab').setAttribute('aria-label', S.tab === 'goals' ? 'New goal' : S.tab === 'routine' ? 'New routine' : 'Add to this day');
+  syncOnb();
+}
+
+/* ---------- toast ---------- */
+/* Shown as a popover where supported, so it stays visible above an open sheet. */
+let toastT = 0;
+const TOAST = $('#toast'), POP = typeof TOAST.showPopover === 'function';
+if (POP) { TOAST.setAttribute('popover', 'manual'); TOAST.hidden = false; }
+function hideToast() {
+  clearTimeout(toastT);
+  if (POP) { try { if (TOAST.matches(':popover-open')) TOAST.hidePopover(); } catch (e) { /* already hidden */ } } else TOAST.hidden = true;
+}
+function toast(msg, withUndo) {
+  TOAST.innerHTML = `<span>${esc(msg)}</span>${withUndo ? '<button type="button" data-act="undo">Undo</button>' : ''}`;
+  if (POP) { try { if (TOAST.matches(':popover-open')) TOAST.hidePopover(); TOAST.showPopover(); } catch (e) { TOAST.removeAttribute('popover'); TOAST.hidden = false; } } else TOAST.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(hideToast, withUndo ? 6000 : Math.max(2800, msg.length * 60));
+}
+
+/* ---------- onboarding: account, region, terms ---------- */
+let OB = null;
+const BEHIND = () => [$('#app'), $('#fab'), $('.tabs'), $('.sky')];
+const needsOnb = () => S.profileKnown && (!S.profile || S.profile.termsVersion !== LEGAL.terms || S.profile.privacyVersion !== LEGAL.privacy || !S.profile.ageConfirmed || S.profile.minAge !== LEGAL.minAge);
+function syncOnb() {
+  const el = $('#onb');
+  if (needsOnb()) {
+    if (!OB) {
+      const upd = !!(S.profile && S.profile.acceptedAt);
+      OB = { step: upd ? 3 : (NEEDS_INSTALL && !S.prefs.webOk ? 0 : 1), upd, browser: false, country: S.prefs.country || (S.profile && S.profile.country) || guessCountry(), tz: S.prefs.tz || DEVICE_TZ || 'UTC', age: false, terms: false, privacy: false, err: '' };
+      drawOnb(true);
+    }
+    el.hidden = false; document.body.classList.add('lock');
+    for (const n of BEHIND()) n.inert = true;
+  } else if (OB || !el.hidden) {
+    OB = null; el.hidden = true; el.innerHTML = ''; document.body.classList.remove('lock');
+    for (const n of BEHIND()) n.inert = false;
+  }
+}
+const ck = (k, on, text) => `<button type="button" class="ck" role="checkbox" aria-checked="${on}" aria-labelledby="ck-${k}" data-o="ck" data-k="${k}"><span class="cb${on ? ' on' : ''}" aria-hidden="true"></span><span id="ck-${k}">${esc(text)}</span></button>`;
+function drawOnb(focus) {
+  const o = OB, el = $('#onb');
+  if (!o) return;
+  const total = o.upd ? 1 : 3;
+  let h = `<div class="sky" aria-hidden="true"></div><div class="ob"><div class="obt"><span class="brand">${esc(APP.name)}</span>${total > 1 && o.step > 0 ? `<span class="step">Step ${o.step} of ${total}</span>` : ''}</div>`;
+  if (o.step === 0) {
+    h += `<h1 id="ob-h" tabindex="-1">Install it first.</h1>
+    <p class="lead">On iPhone, your agenda is only safe once the app is on your Home Screen. Safari can erase the saved data of websites you don't open for a while; installed, the app keeps its own storage and works offline.</p>
+    ${installSteps()}
+    ${IN_APP ? '<div class="box"><b>Opened inside another app?</b><p>Adding to the Home Screen only works in Safari. Use the menu of this app to open the page in Safari, then follow the steps.</p></div>' : '<p class="hint">Opened the link from another app, like WhatsApp or Instagram? Open it in Safari first.</p>'}
+    <div class="grow"></div><div class="obf one"><button type="button" class="btn" data-o="browser">Continue in Safari instead</button></div>`;
+  } else if (o.step === 1) {
+    h += `<h1 id="ob-h" tabindex="-1">Welcome.</h1>
+    <p class="lead">A planner for your commitments, tasks and goals that rearranges the rest of your day when something comes up.</p>
+    <div class="box"><b>No account needed</b><p>Everything you add is saved only on ${DEVICE}. Nothing is sent to us or anyone else, and there's no password to create.${WEB ? ' Keep a backup now and then: Settings → Privacy and data.' : ''}</p></div>
+    <ul class="pts"><li>Plan each day on one timeline of fixed commitments and flexible tasks.</li><li>Attach a checklist to anything, like meal prep before the gym.</li><li>Log what comes up and the rest of the day reshuffles around it.</li><li>Track weekly goals and longer objectives.</li></ul>
+    <div class="grow"></div><div class="obf one"><button type="button" class="btn pri" data-o="next">Continue</button></div>`;
+  } else if (o.step === 2) {
+    h += `<h1 id="ob-h" tabindex="-1">Where are you?</h1>
+    <p class="lead">Your time zone sets the clock, what counts as today and how the day reshuffles. You can change it later in Settings.</p>
+    ${field('o-country', 'Country or region', `<select id="o-country" autocomplete="country">${countryOptions(o.country)}</select>`)}
+    ${field('o-tz', 'Time zone', `<select id="o-tz">${tzOptions(o.tz)}</select>`)}
+    <p class="hint" id="o-now">${esc(tzPreview(o.tz))}</p>
+    ${o.err ? `<p class="err" role="alert">${esc(o.err)}</p>` : ''}
+    <div class="grow"></div><div class="obf"><button type="button" class="btn" data-o="back">Back</button><button type="button" class="btn pri" data-o="next">Continue</button></div>`;
+  } else {
+    const ok = o.age && o.terms && o.privacy;
+    h += `<h1 id="ob-h" tabindex="-1">${o.upd ? 'We updated our terms' : 'Terms and your privacy'}</h1>
+    <p class="lead">${o.upd ? 'Please review the new versions before you continue.' : 'The short version, before the full documents.'}</p>
+    <ul class="pts"><li>Your agenda stays on ${DEVICE}. We never receive it.</li><li>No account, no ads, no tracking, no analytics.</li><li>Export or delete everything at any time in Settings, under Privacy and data.</li><li>Please keep health, financial and other sensitive details out of your notes.</li></ul>
+    <div class="docs"><button type="button" class="btn" data-o="terms">Terms of Use</button><button type="button" class="btn" data-o="privacy">Privacy Policy</button></div>
+    <button type="button" class="link" data-o="rights">Your rights over your data</button>
+    <div class="age"><p class="qq" id="q-age">Are you 18 or older?</p><p class="hint">Just tick the box. No document or photo needed.</p>${ck('age', o.age, 'Yes, I am 18 or older.')}</div>
+    <div class="cks">
+      ${ck('terms', o.terms, 'I have read and agree to the Terms of Use.')}
+      ${ck('privacy', o.privacy, 'I have read the Privacy Policy and understand how my data is processed.')}
+    </div>
+    <p class="ver">Terms v${esc(LEGAL.terms)} · Privacy Policy v${esc(LEGAL.privacy)} · Effective ${esc(fullDate(LEGAL.effective))}</p>
+    <div class="grow"></div><div class="obf${o.upd ? ' one' : ''}">${o.upd ? '' : '<button type="button" class="btn" data-o="back">Back</button>'}<button type="button" class="btn pri" data-o="accept"${ok ? '' : ' disabled'}>Agree and continue</button></div>`;
+  }
+  el.innerHTML = h + '</div>';
+  if (focus) { el.scrollTop = 0; const hd = document.getElementById('ob-h'); if (hd) hd.focus({ preventScroll: true }); }
+}
+function acceptTerms() {
+  const o = OB;
+  if (!o || !(o.age && o.terms && o.privacy)) return;
+  const tz = validTz(o.tz) ? o.tz : (S.prefs.tz || (validTz(DEVICE_TZ) ? DEVICE_TZ : ''));
+  const country = CC.includes(o.country) ? o.country : S.prefs.country;
+  const nowIso = new Date().toISOString();
+  const prof = { termsVersion: LEGAL.terms, privacyVersion: LEGAL.privacy, acceptedAt: nowIso, firstAcceptedAt: (S.profile && S.profile.firstAcceptedAt) || nowIso, ageConfirmed: true, minAge: LEGAL.minAge, country, tz, app: APP.version };
+  const upd = o.upd;
+  const wasToday = S.sel === todayS();
+  commit('', [{ col: 'prefs', id: 'main', data: { ...S.prefs, tz, country, webOk: S.prefs.webOk || !!o.browser } }, { col: 'profile', id: 'me', data: prof }], 'none');
+  keepStorage();
+  if (wasToday) S.sel = todayS();
+  S.lastToday = todayS();
+  render();
+  toast(upd ? 'Thanks. You can carry on.' : "You're all set.");
+}
+
+/* ---------- sheets ---------- */
+const dlg = $('#sheet'), sb = $('#sb');
+let SH = null;
+const head = (t) => `<div class="grab" aria-hidden="true"></div><div class="sh-h"><h2 id="sh-t" tabindex="-1">${esc(t)}</h2><button type="button" class="icon" data-s="close" aria-label="Close">${IC.x}</button></div>`;
+const seg = (name, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" data-s="${name}" data-v="${v}" aria-pressed="${cur === v}">${esc(l)}</button>`).join('')}</div>`;
+const field = (id, label, input) => `<div class="f"><label for="${id}">${esc(label)}</label>${input}</div>`;
+const errHtml = (sh) => (sh.err ? `<p class="err" role="alert">${esc(sh.err)}</p>` : '');
+function durField(cur, list) {
+  return `<div class="f"><span class="lbl" id="l-dur">How long</span><div class="chips" role="group" aria-labelledby="l-dur">${list.map((d) => `<button type="button" class="chip" data-s="dur" data-v="${d}" aria-pressed="${cur === d}">${fD(d)}</button>`).join('')}<label class="chip num"><input id="f-dur" type="number" inputmode="numeric" min="5" max="720" step="5" value="${cur}" aria-label="Minutes"><span>min</span></label></div></div>`;
+}
+function listEditor(items, prefix, addId, addAct, delAct, placeholder, pending, max) {
+  return `<div class="cl">${items.map((c) => `<div class="ci"><input id="${prefix}${esc(c.id)}" type="text" maxlength="80" value="${esc(c.t)}" aria-label="Item"><button type="button" class="rm" data-s="${delAct}" data-v="${esc(c.id)}" aria-label="Remove">${IC.x}</button></div>`).join('')}${items.length < max ? `<div class="add"><input id="${addId}" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="${esc(placeholder)}" value="${esc(pending)}"><button type="button" class="btn" data-s="${addAct}">Add</button></div>` : ''}</div>`;
+}
+const chev = sv('<path d="M9 6l6 6-6 6"/>');
+function openSheet(sh) {
+  SH = sh;
+  sb.innerHTML = sh.draw();
+  if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
+  dlg.scrollTop = 0;
+  const h = document.getElementById('sh-t');
+  if (h) h.focus({ preventScroll: true });
+}
+function closeSheet() { SH = null; if (dlg.open) dlg.close(); }
+function redraw(sh) { if (SH === sh) sb.innerHTML = sh.draw(); }
+function fail(sh, msg) { sh.err = msg; sb.innerHTML = sh.draw(); const e = sb.querySelector('.err'); if (e) e.scrollIntoView({ block: 'nearest' }); }
+const PRESETS = {
+  school: { title: 'School', start: '07:00', dur: 330, days: [1, 2, 3, 4, 5], checklist: ['Homework', 'Basic knowledge for the day'] },
+  gym: { title: 'Gym', start: '18:00', dur: 90, days: [1, 3, 5], checklist: ['Meal prep before gym'] },
+};
+
+function itemSheet(opt) {
+  const m = opt.mode, e = opt.entry;
+  let F;
+  if (m === 'routine') { const r = opt.routine; F = { kind: 'commit', title: r.title, start: r.start, dur: r.dur, days: [...r.days], checklist: r.checklist.map((c) => ({ ...c })), goal: r.goal, note: r.note, prio: 0, date: '', anytime: false, scope: 'week' }; }
+  else if (m === 'inst') { const r = S.routines.get(e.rid); if (!r) return; F = { kind: 'commit', title: e.title, start: e.start, dur: e.dur, days: [...r.days], checklist: r.checklist.map((c) => ({ ...c })), goal: r.goal, note: e.note, prio: 0, date: e.date, anytime: false, scope: 'day' }; }
+  else if (m === 'edit') { F = { kind: e.kind, title: e.title, start: e.start || defaultStart(), dur: e.dur, days: [], checklist: e.checklist.map((c) => ({ ...c })), goal: e.goal, note: e.note, prio: e.prio, date: e.date, anytime: !e.start, scope: 'day' }; }
+  else {
+    const p = opt.preset || {}, kind = opt.kind || 'task';
+    F = { kind, title: p.title || '', start: p.start || defaultStart(), dur: p.dur || (kind === 'commit' ? 60 : 30), days: p.days ? [...p.days] : opt.routineOnly ? [1, 2, 3, 4, 5] : [], checklist: (p.checklist || []).map((t) => ({ id: rid(), t, done: false })), goal: '', note: '', prio: 0, date: opt.routineOnly ? todayS() : S.sel, anytime: kind === 'task', scope: 'day' };
+  }
+  const sh = { F, err: '', pending: '' };
+  sh.draw = () => {
+    const k = F.kind, week = m === 'routine' || (m === 'inst' && F.scope === 'week'), dayOnly = m === 'inst' && F.scope === 'day';
+    const title = m === 'new' ? (opt.routineOnly ? 'New routine' : k === 'commit' ? 'New commitment' : 'New task') : m === 'routine' ? 'Routine' : k === 'disrupt' ? 'Unexpected' : k === 'commit' ? 'Commitment' : 'Task';
+    let h = head(title);
+    if (m === 'inst') h += `<div class="f">${seg('scope', [['day', 'This day only'], ['week', 'Every week']], F.scope)}<p class="hint">${dayOnly ? `Changes apply to ${esc(longDate(F.date))} only.` : 'Time and day changes apply from today on. Earlier days keep their record.'}</p></div>`;
+    if ((m === 'new' && !opt.routineOnly) || (m === 'edit' && k !== 'disrupt')) h += `<div class="f">${seg('kind', [['task', 'Task'], ['commit', 'Commitment']], k)}<p class="hint">${k === 'task' ? 'Flexible. Moves into free time when plans change.' : 'Fixed time. Stays put when the day reshuffles.'}</p></div>`;
+    h += field('f-title', 'Title', `<input id="f-title" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" value="${esc(F.title)}" placeholder="${k === 'commit' ? 'School, gym, work…' : k === 'disrupt' ? 'What happened' : 'Read 20 pages, call the bank…'}">`);
+    const showDate = !week && !dayOnly && !opt.routineOnly && !(k === 'commit' && F.days.length && m === 'new');
+    const startF = field('f-start', 'Starts', `<input id="f-start" type="time" value="${esc(F.start)}">`);
+    const dateF = field('f-date', 'Date', `<input id="f-date" type="date" value="${esc(F.date)}">`);
+    if (k === 'task') {
+      const when = `<div class="f"><span class="lbl">When</span>${seg('anytime', [['any', 'Anytime'], ['at', 'Set time']], F.anytime ? 'any' : 'at')}</div>`;
+      h += showDate ? `<div class="row2">${dateF}${when}</div>` : when;
+      if (!F.anytime) h += startF;
+    } else h += showDate ? `<div class="row2">${dateF}${startF}</div>` : startF;
+    h += durField(F.dur, k === 'commit' ? [30, 60, 90, 120, 180, 300] : [15, 30, 45, 60, 90, 120]);
+    if (k === 'commit' && !dayOnly) {
+      const lbl = week || opt.routineOnly ? 'Repeats on' : 'Repeat every week';
+      h += `<div class="f"><span class="lbl" id="l-days">${lbl}</span><div class="days" role="group" aria-labelledby="l-days">${DAYS.map((d, i) => `<button type="button" data-s="day" data-v="${i + 1}" aria-pressed="${F.days.includes(i + 1)}" aria-label="${d}">${d.slice(0, 2)}</button>`).join('')}</div>${week || opt.routineOnly ? '' : `<p class="hint">${F.days.length ? `Repeats ${esc(daysLabel(F.days))}, starting ${esc(shortDate(F.date || S.sel))}.` : 'Leave empty for a one-time commitment.'}</p>`}</div>`;
+    }
+    if (k !== 'disrupt' && !dayOnly) h += `<div class="f"><span class="lbl">Attached</span>${listEditor(F.checklist, 'f-cl-', 'f-cl-new', 'cl-add', 'cl-del', k === 'commit' ? 'e.g. meal prep before gym' : 'Add a step', sh.pending, 30)}</div>`;
+    if (dayOnly && F.checklist.length) h += '<p class="hint">Attached items belong to every week. Switch to Every week to change them.</p>';
+    const tg = [...S.goals.values()].filter((g) => g.type === 'target');
+    if (k !== 'disrupt' && !dayOnly && tg.length) h += field('f-goal', 'Counts toward', `<select id="f-goal"><option value="">No goal</option>${tg.map((g) => `<option value="${esc(g.id)}"${F.goal === g.id ? ' selected' : ''}>${esc(g.title)}</option>`).join('')}</select>`);
+    if (k === 'task') h += `<button type="button" class="sw" role="switch" data-s="prio" aria-checked="${!!F.prio}"><span>Priority<small>Placed first when the day reshuffles</small></span><span class="k"></span></button>`;
+    h += field('f-note', 'Note', `<textarea id="f-note" maxlength="600" rows="2" placeholder="Optional. Avoid sensitive details.">${esc(F.note)}</textarea>`);
+    h += errHtml(sh);
+    const q = [];
+    if (m === 'edit' || m === 'inst') {
+      if (e.kind !== 'disrupt') q.push(['q-done', e.done ? 'Not done' : 'Mark done']);
+      if (e.s != null && !e.skip) q.push(['q-push', 'Push 15 min']);
+      if (m === 'edit' && e.kind === 'task') q.push(['q-tom', e.date < todayS() ? 'Move to today' : 'Tomorrow']);
+      if (m === 'inst') q.push(['q-skip', e.skip ? 'Bring back' : 'Skip today']);
+      q.push(m === 'inst' ? ['q-endr', 'Remove routine'] : ['q-del', 'Delete']);
+    } else if (m === 'routine') q.push(['q-endr', 'Remove routine']);
+    h += `<div class="sh-f">${q.length ? `<div class="qa">${q.map(([a, l]) => `<button type="button" class="btn sm${a === 'q-del' || a === 'q-endr' ? ' dz' : ''}" data-s="${a}">${l}</button>`).join('')}</div>` : ''}<button type="submit" class="btn pri wide">${m === 'new' ? 'Add' : 'Save'}</button></div>`;
+    return h;
+  };
+  sh.collect = () => {
+    const v = (id) => document.getElementById(id);
+    if (v('f-title')) F.title = v('f-title').value;
+    if (v('f-date')) F.date = dt(v('f-date').value) || F.date;
+    if (v('f-start')) F.start = v('f-start').value;
+    if (v('f-dur')) F.dur = clamp(v('f-dur').value, 5, 720, F.dur);
+    if (v('f-goal')) F.goal = v('f-goal').value;
+    if (v('f-note')) F.note = v('f-note').value;
+    for (const c of F.checklist) { const el = v('f-cl-' + c.id); if (el) c.t = el.value; }
+    if (v('f-cl-new')) sh.pending = v('f-cl-new').value;
+  };
+  sh.on = (a, el) => {
+    switch (a) {
+      case 'kind': F.kind = el.dataset.v; if (F.kind === 'task') F.days = []; else if (toMin(F.start) == null) F.start = defaultStart(); break;
+      case 'scope': F.scope = el.dataset.v; break;
+      case 'anytime': F.anytime = el.dataset.v === 'any'; if (!F.anytime && toMin(F.start) == null) F.start = defaultStart(); break;
+      case 'dur': F.dur = +el.dataset.v; break;
+      case 'day': { const d = +el.dataset.v; F.days = F.days.includes(d) ? F.days.filter((x) => x !== d) : [...F.days, d].sort(); break; }
+      case 'prio': F.prio = F.prio ? 0 : 1; break;
+      case 'cl-add': if (sh.pending.trim() && F.checklist.length < 30) { F.checklist.push({ id: rid(), t: sh.pending.trim().slice(0, 80), done: false }); sh.pending = ''; sh.refocus = 'f-cl-new'; } break;
+      case 'cl-del': F.checklist = F.checklist.filter((c) => c.id !== el.dataset.v); break;
+      case 'q-done': closeSheet(); commit('', [patchEntry(e, { done: !e.done })], 'none'); return true;
+      case 'q-push': closeSheet(); pushEntry(e, 15); return true;
+      case 'q-tom': { closeSheet(); const to = e.date < todayS() ? todayS() : addDays(e.date, 1); commit(to === todayS() ? 'Moved to today' : 'Moved to tomorrow', [patchEntry(e, { date: to, start: '' })]); return true; }
+      case 'q-skip': closeSheet(); commit(e.skip ? 'Back on' : 'Skipped today', [patchEntry(e, { skip: !e.skip })]); return true;
+      case 'q-del': closeSheet(); commit('Deleted', [{ col: 'items', id: e.id, data: null }]); return true;
+      case 'q-endr': closeSheet(); endRoutine(m === 'routine' ? opt.routine.id : e.rid); return true;
+      default: break;
+    }
+    return false;
+  };
+  sh.save = () => {
+    sh.collect();
+    if (sh.pending.trim() && F.checklist.length < 30 && F.kind !== 'disrupt') { F.checklist.push({ id: rid(), t: sh.pending.trim().slice(0, 80), done: false }); sh.pending = ''; }
+    const title = F.title.trim().slice(0, 80);
+    if (!title) return fail(sh, 'Give it a name.');
+    let start = '';
+    if (F.kind === 'task' && F.anytime) start = '';
+    else if (toMin(F.start) != null) start = F.start;
+    else return fail(sh, F.kind === 'task' ? 'Pick a time, or choose Anytime.' : 'Pick a start time.');
+    const dur = clamp(F.dur, 5, 720, 30);
+    if (start && toMin(start) + dur > 1440) return fail(sh, 'That runs past midnight. Shorten it or start earlier.');
+    const cl = F.checklist.map((c) => ({ id: c.id, t: c.t.trim().slice(0, 80), done: !!c.done })).filter((c) => c.t);
+    const note = F.note.trim().slice(0, 600);
+    const goal = okId(F.goal) && S.goals.has(F.goal) ? F.goal : '';
+    const week = m === 'routine' || (m === 'inst' && F.scope === 'week');
+    const toRoutine = week || (F.kind === 'commit' && F.days.length > 0 && (m === 'new' || m === 'edit'));
+    const ch = [];
+    let label = 'Saved', jump = '', checkKey = '', checkDate = '';
+    const t = todayS();
+    if (toRoutine) {
+      if (!F.days.length) return fail(sh, 'Pick at least one day.');
+      const days = [...F.days].sort();
+      const oldId = m === 'routine' ? opt.routine.id : m === 'inst' ? e.rid : '';
+      const cur = oldId ? S.routines.get(oldId) : null;
+      if ((m === 'routine' || m === 'inst') && !cur) return fail(sh, 'This routine was removed on another device.');
+      const body = { title, days, start, dur, checklist: cl.map((c) => ({ id: c.id, t: c.t })), note, goal };
+      const schedChanged = cur && (cur.start !== start || cur.dur !== dur || cur.days.join() !== days.join());
+      if (cur && schedChanged && cur.from && cur.from < t) {
+        const nid = rid();
+        ch.push({ col: 'routines', id: oldId, data: { ...cur, until: addDays(t, -1) } });
+        ch.push({ col: 'routines', id: nid, data: { ...body, from: t, until: cur.until && cur.until >= t ? cur.until : '', created: cur.created } });
+        for (const o of S.items.values()) {
+          if (o.routine !== oldId || o.date < t) continue;
+          ch.push({ col: 'items', id: o.id, data: null });
+          ch.push({ col: 'items', id: `r-${nid}-${o.date}`, data: { ...o, routine: nid, start: '', dur: 0 } });
+        }
+        label = 'Routine updated from today on';
+      } else {
+        const id = oldId || rid();
+        ch.push({ col: 'routines', id, data: { ...(cur || {}), ...body, from: cur ? cur.from : opt.routineOnly ? t : (dt(F.date) || S.sel), until: cur ? cur.until : '', created: cur ? cur.created : Date.now() } });
+        if (m === 'inst') { const o = S.items.get(e.key); if (o && (o.start || o.dur || o.title || o.note != null)) ch.push({ col: 'items', id: o.id, data: { ...o, start: '', dur: 0, title: '', note: null } }); }
+        label = cur ? 'Routine updated' : 'Added to your routine';
+      }
+      if (m === 'edit') ch.push({ col: 'items', id: e.id, data: null });
+      if (m === 'new' && !opt.routineOnly) jump = dt(F.date) || S.sel;
+    } else if (m === 'inst') {
+      const r = S.routines.get(e.rid);
+      if (!r) return fail(sh, 'This routine was removed on another device.');
+      ch.push(patchEntry(e, { start: start !== r.start ? start : '', dur: dur !== r.dur ? dur : 0, title: title !== r.title ? title : '', note: note !== r.note ? note : null }));
+      label = 'Changed for this day'; checkKey = e.key; checkDate = e.date;
+    } else {
+      const id = m === 'edit' ? e.id : rid(), cur = S.items.get(id), date = dt(F.date) || S.sel;
+      if (m === 'edit' && !cur) return fail(sh, 'This item was deleted on another device.');
+      ch.push({ col: 'items', id, data: { ...(cur || {}), kind: F.kind, date, start, dur, title, note, prio: F.kind === 'task' && F.prio ? 1 : 0, goal, checklist: cl, done: cur ? cur.done : false, dropped: cur ? cur.dropped : false, created: cur ? cur.created : Date.now() } });
+      label = cur ? 'Saved' : 'Added';
+      jump = date; checkKey = id; checkDate = date;
+    }
+    closeSheet();
+    if (jump && jump !== S.sel) { S.sel = jump; ensureWindow(); }
+    if (checkKey && start && F.kind !== 'disrupt') {
+      const ov = overlapsOf(checkDate, checkKey, toMin(start), toMin(start) + dur);
+      if (ov.length) label += ` · overlaps ${ov[0].title}${ov.length > 1 ? ` and ${ov.length - 1} more` : ''}`;
+    }
+    commit(label, ch);
+  };
+  openSheet(sh);
+}
+
+function disruptSheet() {
+  const isT = S.sel === todayS(), pastDay = S.sel < todayS();
+  const F = { title: '', start: isT ? toHM(Math.floor(nowMin() / 5) * 5) : S.prefs.start, dur: 60, re: !pastDay };
+  const sh = { F, err: '' };
+  sh.draw = () => head('Something came up')
+    + `<p class="hint">${pastDay ? 'Log what happened that day, to keep an honest record.' : 'Log what happened and how long it takes. Commitments stay where they are, and flexible tasks move into the time you have left.'}</p>`
+    + field('f-title', 'What happened', `<input id="f-title" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" value="${esc(F.title)}" placeholder="Traffic, flat tire, extra shift…">`)
+    + field('f-start', 'From', `<input id="f-start" type="time" value="${esc(F.start)}">`)
+    + durField(F.dur, [15, 30, 60, 90, 120, 180])
+    + (pastDay ? '' : `<button type="button" class="sw" role="switch" data-s="re" aria-checked="${F.re}"><span>Reshuffle my day<small>Moves tasks that overlap or were missed</small></span><span class="k"></span></button>`)
+    + errHtml(sh)
+    + '<div class="sh-f"><button type="submit" class="btn pri wide">Log it</button></div>';
+  sh.collect = () => {
+    const v = (id) => document.getElementById(id);
+    if (v('f-title')) F.title = v('f-title').value;
+    if (v('f-start')) F.start = v('f-start').value;
+    if (v('f-dur')) F.dur = clamp(v('f-dur').value, 5, 720, F.dur);
+  };
+  sh.on = (a, el) => { if (a === 'dur') F.dur = +el.dataset.v; if (a === 're') F.re = !F.re; return false; };
+  sh.save = () => {
+    sh.collect();
+    const s = toMin(F.start);
+    if (s == null) return fail(sh, 'Pick when it started.');
+    const dur = Math.max(5, Math.min(clamp(F.dur, 5, 720, 60), 1440 - s));
+    const id = rid();
+    const it = { kind: 'disrupt', date: S.sel, start: F.start, dur, title: F.title.trim().slice(0, 80) || 'Something came up', note: '', checklist: [], created: Date.now() };
+    const ch = [{ col: 'items', id, data: it }];
+    let pl = null;
+    if (F.re && !pastDay) { pl = plan(S.sel, { extra: [entryOf(cleanItem(id, it))] }); ch.push(...planChanges(pl)); }
+    closeSheet();
+    const show = pl && (pl.moves.length || pl.unfit.length || pl.conflicts.length);
+    commit('Logged', ch, show ? 'silent' : 'toast');
+    if (show) resultSheet(pl, 'Plans changed', 1);
+  };
+  openSheet(sh);
+}
+
+function resultSheet(pl, title, base) {
+  const done = new Set();
+  const sh = {};
+  sh.draw = () => {
+    let h = head(title);
+    if (pl.moves.length) h += `<div class="f"><span class="lbl">Moved</span><ul class="res">${pl.moves.map(({ e, to }) => `<li><span>${esc(e.title)}</span><span class="tm">${e.s == null ? 'Anytime' : fT(e.s)} → <b>${fT(to)}</b></span></li>`).join('')}</ul></div>`;
+    if (pl.conflicts.length) h += `<div class="f"><span class="lbl">Overlaps with what came up</span><ul class="res">${pl.conflicts.map((c) => `<li><span>${esc(c.title)}<small>${fT(c.s)} – ${fT(c.e)}</small></span>${done.has(c.key) ? '<span class="tm">Skipped</span>' : `<button type="button" class="btn sm" data-s="skip" data-v="${esc(c.key)}">Skip today</button>`}</li>`).join('')}</ul><p class="hint">Commitments never move on their own. Skip them here or leave them as they are.</p></div>`;
+    if (pl.unfit.length) h += `<div class="f"><span class="lbl">Didn't fit today</span><ul class="res">${pl.unfit.map((u) => `<li><span>${esc(u.title)}<small>${fD(u.dur)} · ${done.has(u.key) ? 'tomorrow' : 'under Anytime'}</small></span>${done.has(u.key) ? '<span class="tm">Moved</span>' : `<button type="button" class="btn sm" data-s="tom" data-v="${esc(u.key)}">Tomorrow</button>`}</li>`).join('')}</ul></div>`;
+    return h + `<div class="sh-f two"><button type="button" class="btn" data-s="undo"${base + done.size ? '' : ' disabled'}>Undo</button><button type="button" class="btn pri" data-s="close">Done</button></div>`;
+  };
+  sh.on = (a, el) => {
+    const key = el.dataset.v;
+    if (a === 'skip') { const c = pl.conflicts.find((x) => x.key === key); if (c && !done.has(key) && commit('', [patchEntry(c, { skip: true })], 'silent')) done.add(key); }
+    if (a === 'tom') { const u = pl.unfit.find((x) => x.key === key); if (u && !done.has(key) && commit('', [patchEntry(u, { date: addDays(u.date, 1), start: '' })], 'silent')) done.add(key); }
+    if (a === 'undo') { closeSheet(); undo(base + done.size); return true; }
+    return false;
+  };
+  openSheet(sh);
+}
+
+function goalSheet(g, type) {
+  const isNew = !g;
+  const F = g ? { type: g.type, title: g.title, target: g.target, unit: g.unit, per: g.per, due: g.due, steps: g.steps.map((s) => ({ ...s })), note: g.note } : { type: type === 'objective' ? 'objective' : 'target', title: '', target: 3, unit: 'times', per: 'week', due: '', steps: [], note: '' };
+  const sh = { F, err: '', pending: '' };
+  sh.draw = () => {
+    const tgt = F.type === 'target';
+    let h = head(isNew ? (tgt ? 'New goal' : 'New objective') : tgt ? 'Goal' : 'Objective');
+    if (isNew) h += `<div class="f">${seg('type', [['target', 'Goal'], ['objective', 'Objective']], F.type)}<p class="hint">${tgt ? 'Something you repeat. Gym 4 times a week, study 10 hours.' : "Something you're working toward, in steps."}</p></div>`;
+    h += field('f-title', 'Title', `<input id="f-title" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" value="${esc(F.title)}" placeholder="${tgt ? 'Gym, study, read…' : 'Pass the driving test…'}">`);
+    if (tgt) {
+      h += `<div class="row2">${field('f-target', 'Target', `<input id="f-target" type="number" inputmode="decimal" min="0.5" max="1000" step="0.5" value="${F.target}">`)}<div class="f"><span class="lbl">Counted in</span>${seg('unit', [['times', 'Times'], ['hours', 'Hours']], F.unit)}</div></div>`;
+      h += `<div class="f"><span class="lbl">Every</span>${seg('per', [['week', 'Week'], ['day', 'Day']], F.per)}</div>`;
+      h += `<p class="hint">Link commitments and tasks to this goal from their edit screen. They count when you mark them done${F.unit === 'hours' ? ', by how long they take' : ''}. Use ${F.unit === 'hours' ? '+30m' : '+1'} on the goal for anything else.</p>`;
+    } else {
+      h += field('f-due', 'Target date', `<input id="f-due" type="date" value="${esc(F.due)}">`);
+      h += `<div class="f"><span class="lbl">Steps</span>${listEditor(F.steps, 'f-st-', 'f-st-new', 'st-add', 'st-del', 'Add a step', sh.pending, 40)}</div>`;
+    }
+    h += field('f-note', 'Note', `<textarea id="f-note" maxlength="600" rows="2" placeholder="Optional. Avoid sensitive details.">${esc(F.note)}</textarea>`);
+    h += errHtml(sh);
+    return h + `<div class="sh-f">${isNew ? '' : '<div class="qa"><button type="button" class="btn sm dz" data-s="del">Delete</button></div>'}<button type="submit" class="btn pri wide">${isNew ? 'Add' : 'Save'}</button></div>`;
+  };
+  sh.collect = () => {
+    const v = (id) => document.getElementById(id);
+    if (v('f-title')) F.title = v('f-title').value;
+    if (v('f-target')) F.target = clamp(v('f-target').value, 0.5, 1000, F.target);
+    if (v('f-due')) F.due = dt(v('f-due').value);
+    if (v('f-note')) F.note = v('f-note').value;
+    for (const s of F.steps) { const el = v('f-st-' + s.id); if (el) s.t = el.value; }
+    if (v('f-st-new')) sh.pending = v('f-st-new').value;
+  };
+  sh.on = (a, el) => {
+    if (a === 'type' || a === 'unit' || a === 'per') F[a] = el.dataset.v;
+    if (a === 'st-add' && sh.pending.trim() && F.steps.length < 40) { F.steps.push({ id: rid(), t: sh.pending.trim().slice(0, 80), done: false }); sh.pending = ''; sh.refocus = 'f-st-new'; }
+    if (a === 'st-del') F.steps = F.steps.filter((s) => s.id !== el.dataset.v);
+    if (a === 'del') { closeSheet(); commit('Deleted', [{ col: 'goals', id: g.id, data: null }]); return true; }
+    return false;
+  };
+  sh.save = () => {
+    sh.collect();
+    if (sh.pending.trim() && F.type === 'objective' && F.steps.length < 40) { F.steps.push({ id: rid(), t: sh.pending.trim().slice(0, 80), done: false }); sh.pending = ''; }
+    const title = F.title.trim().slice(0, 80);
+    if (!title) return fail(sh, 'Give it a name.');
+    if (g && !S.goals.has(g.id)) return fail(sh, 'This goal was deleted on another device.');
+    const id = g ? g.id : rid();
+    const data = { ...(g || {}), type: F.type, title, target: F.target, unit: F.unit, per: F.per, due: F.due, steps: F.steps.map((s) => ({ id: s.id, t: s.t.trim().slice(0, 80), done: !!s.done })).filter((s) => s.t), note: F.note.trim().slice(0, 600), log: g ? g.log : {}, created: g ? g.created : Date.now() };
+    closeSheet();
+    commit(isNew ? (F.type === 'target' ? 'Goal added' : 'Objective added') : 'Saved', [{ col: 'goals', id, data }]);
+  };
+  openSheet(sh);
+}
+
+function docSheet(kind, back) {
+  const d = legalDoc(kind);
+  openSheet({ draw: () => `${head(d.title)}<div class="doc"><p class="ver">${d.meta}</p>${d.sec.map(([hd, ps]) => `<h3>${esc(hd)}</h3>${ps.map((p) => (p.startsWith('<ul') ? p : `<p>${p}</p>`)).join('')}`).join('')}</div><div class="sh-f"><button type="button" class="btn wide" data-s="back">${back ? 'Back' : 'Done'}</button></div>`, on: (a) => { if (a === 'back') { if (back) back(); else closeSheet(); return true; } return false; } });
+}
+function rightsSheet(back) {
+  const sh = {};
+  sh.draw = () => `${head('Your rights')}<p class="hint">Data protection laws such as Brazil's LGPD and the EU and UK GDPR give you control over your personal data. Here is how each right works in this app.</p><ul class="rights">${RIGHTS.map(([t, d]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul><p class="hint">Contact: ${ph(LEGAL.email, 'contact e-mail')}. We reply within 15 days.</p><div class="sh-f"><button type="button" class="btn wide" data-s="back">${back ? 'Back' : 'Done'}</button></div>`;
+  sh.on = (a) => { if (a === 'back') { if (back) back(); else closeSheet(); return true; } return false; };
+  openSheet(sh);
+}
+function dataNote() {
+  if (NATIVE) return "Only on this iPhone, in the app's private storage. Nothing is sent to us or anyone else. Your iCloud or computer backups include it if you use them, and deleting the app erases it.";
+  if (STANDALONE) return "Only on this device, in the app's own storage. Nothing is sent to us or anyone else. Removing the app from your Home Screen or clearing website data erases it, so keep a backup.";
+  return IOS
+    ? "Only in Safari on this iPhone. Safari can erase it if you don't open the page for a while, so install the app on your Home Screen and keep a backup."
+    : 'Only in this browser on this device. Clearing website data erases it, so keep a backup.';
+}
+function privacySheet() {
+  const sh = {};
+  const self = () => privacySheet();
+  sh.draw = () => {
+    const p = S.profile;
+    let h = head('Privacy and data');
+    h += `<div class="box" style="margin-top:12px"><b>Where your data lives</b><p>${esc(dataNote())}</p>${installOffer() || (WEB && !STANDALONE && IOS) ? '<button type="button" class="btn sm" style="margin-top:12px" data-s="install">How to install</button>' : ''}</div>`;
+    h += `<p class="gl">Backup</p><p class="hint">Last backup: ${backupLabel()}. Save the file somewhere safe, like iCloud Drive or your computer, and restore it on any device.</p><div class="sh-f two" style="margin-top:12px"><button type="button" class="btn" data-s="export">Back up now</button><button type="button" class="btn" data-s="restore">Restore</button></div>`;
+    if (p && p.acceptedAt) h += `<p class="hint">You accepted Terms v${esc(p.termsVersion)} and Privacy Policy v${esc(p.privacyVersion)} on ${esc(stampLabel(p.acceptedAt))}.</p>`;
+    h += '<p class="gl">Your rights</p><ul class="rights">';
+    for (const [t, d, act] of RIGHTS) h += `<li><b>${esc(t)}</b><span>${esc(d)}</span>${act === 'export' ? '<button type="button" class="btn sm" style="margin-top:10px" data-s="export">Export my data</button>' : act === 'privacy' ? '<button type="button" class="link" data-s="privacy">Read the Privacy Policy</button>' : ''}</li>`;
+    h += '</ul>';
+    h += `<div class="rows"><button type="button" class="row" data-s="terms"><span>Terms of Use</span>${chev}</button><button type="button" class="row" data-s="privacy"><span>Privacy Policy</span>${chev}</button></div>`;
+    h += `<p class="hint">Questions or requests: ${ph(LEGAL.email, 'contact e-mail')}.</p>`;
+    h += '<div class="danger"><b>Delete all my data</b><p>Erases your commitments, tasks, routine, goals, settings and acceptance records from the app. This cannot be undone.</p><button type="button" class="btn sm dzf" data-s="delete">Delete all my data</button></div>';
+    return h;
+  };
+  sh.on = (a) => {
+    if (a === 'export') { exportSheet(self); return true; }
+    if (a === 'restore') { restoreSheet(self); return true; }
+    if (a === 'install') { installSheet(); return true; }
+    if (a === 'terms') { docSheet('terms', self); return true; }
+    if (a === 'privacy') { docSheet('privacy', self); return true; }
+    if (a === 'delete') { deleteSheet(self); return true; }
+    return false;
+  };
+  openSheet(sh);
+}
+/* Export = backup. iPhone app: a file through the iOS share sheet. Web on a phone: the browser's share sheet
+   (Save to Files, iCloud Drive, AirDrop...). Web on a computer: a download. Copy works everywhere. */
+const backupName = () => `night-drive-agenda-backup-${todayS()}.json`;
+function webCanShareFiles() {
+  if (NATIVE || !TOUCH || !navigator.canShare) return false;
+  try { return navigator.canShare({ files: [new File(['{}'], 'x.json', { type: 'application/json' })] }); } catch (e) { return false; }
+}
+const isCancel = (e) => (e && e.name === 'AbortError') || /cancel/i.test(String((e && e.message) || e));
+function downloadFile(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function exportSheet(back) {
+  const sh = { json: '', state: 'loading', busy: false };
+  const nativeShare = !!(Files && Sharer), webShare = webCanShareFiles();
+  const fileLabel = nativeShare || webShare ? 'Save or share file' : 'Download file';
+  sh.draw = () => `${head('Back up and export')}<p class="hint">A complete copy of what the app stores, in JSON, a standard format other services can read. Keep it somewhere safe, like iCloud Drive or your computer; Restore, in Privacy and data, brings it back on any device.</p>${sh.state === 'loading' ? '<p class="hint">Preparing…</p>' : `<div class="sh-f two"><button type="button" class="btn pri" data-s="file"${sh.busy ? ' disabled' : ''}>${fileLabel}</button><button type="button" class="btn" data-s="copy">Copy</button></div><div class="f"><label for="f-json">Your data</label><textarea id="f-json" readonly rows="8">${esc(sh.json)}</textarea></div>`}<div class="sh-f"><button type="button" class="btn wide" data-s="back">Back</button></div>`;
+  const done = (msg) => { markBackup(); if (msg) toast(msg); };
+  sh.on = (a) => {
+    if (a === 'back') { back(); return true; }
+    if (a === 'copy') {
+      const fallback = () => { const t = document.getElementById('f-json'); if (t) { t.focus(); t.select(); } toast('Select all and copy the text below.'); };
+      try { navigator.clipboard.writeText(sh.json).then(() => done('Copied. Paste it somewhere safe.'), fallback); } catch (e) { fallback(); }
+      return true;
+    }
+    if (a !== 'file' || sh.busy) return a === 'file';
+    if (nativeShare) {
+      sh.busy = true; redraw(sh);
+      shareExport(sh.json).then(() => done(''), (e) => { if (!isCancel(e)) toast("Couldn't create the file. Use Copy instead."); })
+        .finally(() => { sh.busy = false; if (SH === sh) redraw(sh); });
+    } else if (webShare) {
+      /* must start right away, inside the tap, or the browser refuses to open the share sheet */
+      navigator.share({ files: [new File([sh.json], backupName(), { type: 'application/json' })], title: 'Night Drive Agenda backup' })
+        .then(() => done(''), (e) => { if (!isCancel(e)) { downloadFile(backupName(), sh.json); done('Downloaded.'); } });
+    } else {
+      try { downloadFile(backupName(), sh.json); done('Downloaded.'); } catch (e) { toast("Couldn't download. Use Copy instead."); }
+    }
+    return true;
+  };
+  openSheet(sh);
+  exportJson().then((j) => { sh.json = j; sh.state = 'ready'; redraw(sh); }, () => { sh.json = ''; sh.state = 'ready'; redraw(sh); });
+}
+
+/* Restore = bring back a backup file (or its text). Everything is checked and cleaned like data read from storage. */
+const MAX_BACKUP = 5 * 1024 * 1024;
+function parseBackup(text) {
+  const bad = { err: "This isn't a Night Drive Agenda backup. Choose the .json file made with Back up now." };
+  if (typeof text !== 'string' || !text.trim() || text.length > MAX_BACKUP) return text && text.length > MAX_BACKUP ? { err: 'This file is too large to be a backup.' } : bad;
+  let raw;
+  try { raw = JSON.parse(text); } catch (e) { return bad; }
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.items) || !Array.isArray(raw.routines) || !Array.isArray(raw.goals)) return bad;
+  const out = { items: new Map(), routines: new Map(), goals: new Map(), prefs: raw.settings && typeof raw.settings === 'object' ? cleanPrefs(raw.settings) : null, at: typeof raw.exportedAt === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(raw.exportedAt) ? raw.exportedAt : '' };
+  for (const [k, max] of [['items', 20000], ['routines', 500], ['goals', 500]]) {
+    for (const d of raw[k].slice(0, max)) if (d && typeof d === 'object' && okId(d.id)) out[k].set(d.id, CLEAN[k](d.id, d));
+  }
+  return out;
+}
+function restoreSheet(back) {
+  const sh = { b: null, err: '', busy: false };
+  const count = (m) => [...m.values()].filter((i) => !i.routine).length;
+  const summary = (b) => `${count(b.items)} items, ${b.routines.size} in your routine, ${b.goals.size} goals`;
+  sh.draw = () => {
+    let h = `${head('Restore from a backup')}<p class="hint">Bring back a backup you made with Back up now, from Files, iCloud Drive or wherever you saved it.</p>`;
+    if (!sh.b) {
+      h += `<div class="sh-f"><label class="btn pri filebtn" for="f-file">Choose backup file</label><input id="f-file" class="vh-in" type="file" accept="application/json,.json,text/plain"></div>`
+        + field('f-paste', 'Or paste the backup text', '<textarea id="f-paste" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>')
+        + errHtml(sh)
+        + '<div class="sh-f two"><button type="button" class="btn" data-s="back">Cancel</button><button type="button" class="btn" data-s="check">Check text</button></div>';
+    } else {
+      const here = S.items.size + S.routines.size + S.goals.size;
+      h += `<div class="box" style="margin-top:16px"><b>Backup${sh.b.at ? ` from ${esc(stampLabel(sh.b.at))}` : ''}</b><p>${esc(summary(sh.b))}.</p></div>`
+        + `<p class="hint">${here ? `This replaces everything on ${DEVICE} (${esc(summary({ items: S.items, routines: S.routines, goals: S.goals }))}). If you want to keep it, back it up first.` : 'Your agenda here is empty, so nothing will be lost.'}</p>`
+        + errHtml(sh)
+        + `<div class="sh-f two"><button type="button" class="btn" data-s="other"${sh.busy ? ' disabled' : ''}>Choose another</button><button type="button" class="btn pri" data-s="apply"${sh.busy ? ' disabled' : ''}>Restore</button></div>`;
+    }
+    return h;
+  };
+  const take = (text) => { const r = parseBackup(text); if (r.err) { sh.err = r.err; sh.b = null; } else { sh.err = ''; sh.b = r; } redraw(sh); };
+  sh.input = (el) => {
+    if (el.id !== 'f-file' || !el.files || !el.files[0]) return;
+    const file = el.files[0];
+    if (file.size > MAX_BACKUP) { sh.err = 'This file is too large to be a backup.'; redraw(sh); return; }
+    file.text().then(take, () => { sh.err = "Couldn't read that file."; redraw(sh); });
+  };
+  sh.on = (a) => {
+    if (a === 'back') { back(); return true; }
+    if (a === 'check') { const t = document.getElementById('f-paste'); take(t ? t.value : ''); return true; }
+    if (a === 'other') { sh.b = null; sh.err = ''; return false; }
+    if (a === 'apply' && sh.b && !sh.busy) {
+      const b = sh.b;
+      S.items = b.items; S.routines = b.routines; S.goals = b.goals;
+      if (b.prefs) S.prefs = { ...b.prefs, tz: b.prefs.tz || S.prefs.tz, country: b.prefs.country || S.prefs.country, webOk: S.prefs.webOk, installSnooze: S.prefs.installSnooze };
+      S.prefs.backupAt = todayS(); S.prefs.backupSnooze = '';
+      undoStack.length = 0;
+      saveLocal();
+      closeSheet(); render();
+      toast(`Restored: ${summary(b)}.`);
+      return true;
+    }
+    return false;
+  };
+  openSheet(sh);
+}
+function deleteSheet(back) {
+  const sh = { busy: false, err: '' };
+  sh.draw = () => `${head('Delete all your data?')}<p class="hint">This permanently erases everything you added to the app, your settings and the record of your acceptance of the terms.</p><p class="hint">If you want a copy, export your data first.</p>${field('f-confirm', 'Type DELETE to confirm', '<input id="f-confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">')}${errHtml(sh)}<div class="sh-f two"><button type="button" class="btn" data-s="back"${sh.busy ? ' disabled' : ''}>Cancel</button><button type="submit" class="btn dzf" id="f-del" disabled>${sh.busy ? 'Deleting…' : 'Delete everything'}</button></div>`;
+  sh.input = (el) => { if (el.id === 'f-confirm') { const b = document.getElementById('f-del'); if (b) b.disabled = el.value.trim() !== 'DELETE' || sh.busy; } };
+  sh.on = (a) => { if (a === 'back' && !sh.busy) { back(); return true; } return a === 'back'; };
+  sh.save = async () => {
+    const v = document.getElementById('f-confirm');
+    if (!v || v.value.trim() !== 'DELETE' || sh.busy) return;
+    sh.busy = true; redraw(sh);
+    const errors = await deleteEverything();
+    closeSheet();
+    render();
+    toast(errors ? "Some data couldn't be deleted. Close the app completely, open it and try again." : 'All your data was deleted.');
+  };
+  openSheet(sh);
+}
+function dayText(date) {
+  const E = dayEntries(date), L = [longDate(date), ''];
+  for (const e of E) {
+    if (e.s == null || e.skip || e.dropped) continue;
+    L.push(`${fT(e.s)}–${fT(e.e)}  ${e.done ? '✓ ' : ''}${e.title}${e.kind === 'disrupt' ? ' (unexpected)' : ''}`);
+    for (const c of e.checklist) L.push(`      ${c.done ? '[x]' : '[ ]'} ${c.t}`);
+  }
+  const any = E.filter((e) => e.s == null && !e.dropped);
+  if (any.length) { L.push('', 'Anytime'); for (const e of any) L.push(`  ${e.done ? '[x]' : '[ ]'} ${e.title} (${fD(e.dur)})`); }
+  return L.join('\n');
+}
+function settingsSheet() {
+  const F = { ...S.prefs };
+  if (!F.tz) F.tz = validTz(DEVICE_TZ) ? DEVICE_TZ : 'UTC';
+  const sh = { F, err: '', copied: false };
+  const back = () => openSheet(sh);
+  sh.draw = () => head('Settings')
+    + '<p class="gl" style="margin-top:8px">Your day</p>'
+    + `<div class="row2">${field('f-ds', 'Day starts', `<input id="f-ds" type="time" value="${esc(F.start)}">`)}${field('f-de', 'Day ends', `<input id="f-de" type="time" value="${esc(F.end)}">`)}</div>`
+    + '<p class="hint">Reshuffling only places tasks inside these hours. An end time earlier than the start counts as midnight.</p>'
+    + `<div class="f"><span class="lbl">Breathing room between tasks</span><div class="chips">${[0, 5, 10, 15].map((b) => `<button type="button" class="chip" data-s="buf" data-v="${b}" aria-pressed="${F.buf === b}">${b ? `${b} min` : 'None'}</button>`).join('')}</div></div>`
+    + `<div class="f"><span class="lbl">Clock</span>${seg('clock', [['auto', 'Auto'], ['12', '12-hour'], ['24', '24-hour']], F.clock)}</div>`
+    + '<p class="gl">Region</p>'
+    + field('f-country', 'Country or region', `<select id="f-country">${countryOptions(F.country)}</select>`)
+    + field('f-tz', 'Time zone', `<select id="f-tz">${tzOptions(F.tz)}</select>`)
+    + `<p class="hint" id="f-tznow">${esc(tzPreview(F.tz))}</p>`
+    + '<p class="gl">Privacy and legal</p>'
+    + `<div class="rows"><button type="button" class="row" data-s="privacy"><span>Privacy and data</span>${chev}</button><button type="button" class="row" data-s="terms"><span>Terms of Use</span>${chev}</button><button type="button" class="row" data-s="policy"><span>Privacy Policy</span>${chev}</button></div>`
+    + '<p class="gl">Share</p>'
+    + `<div class="f"><button type="button" class="btn" data-s="copy">${Sharer ? 'Share' : 'Copy'} ${S.sel === todayS() ? 'today' : esc(shortDate(S.sel))} as text</button>${sh.copied ? `<textarea readonly rows="7" id="f-copy" aria-label="Day as text">${esc(dayText(S.sel))}</textarea>` : ''}</div>`
+    + errHtml(sh)
+    + '<div class="sh-f"><button type="submit" class="btn pri wide">Save</button></div>'
+    + `<p class="ver">${esc(APP.name)} ${esc(APP.version)}</p>`;
+  sh.collect = () => {
+    const v = (id) => document.getElementById(id);
+    if (v('f-ds')) F.start = v('f-ds').value;
+    if (v('f-de')) F.end = v('f-de').value;
+    if (v('f-country')) F.country = v('f-country').value;
+    if (v('f-tz')) F.tz = v('f-tz').value;
+  };
+  sh.input = (el) => { if (el.id === 'f-tz') { F.tz = el.value; const p = document.getElementById('f-tznow'); if (p) p.textContent = tzPreview(F.tz); } };
+  sh.on = (a, el) => {
+    if (a === 'buf') F.buf = +el.dataset.v;
+    if (a === 'clock') F.clock = el.dataset.v;
+    if (a === 'privacy') { privacySheet(); return true; }
+    if (a === 'terms') { docSheet('terms', back); return true; }
+    if (a === 'policy') { docSheet('privacy', back); return true; }
+    if (a === 'copy') {
+      const txt = dayText(S.sel);
+      const showBox = () => { if (SH === sh) { sh.copied = true; sb.innerHTML = sh.draw(); const t = document.getElementById('f-copy'); if (t) t.select(); } };
+      if (Sharer) { Sharer.share({ title: longDate(S.sel), text: txt, dialogTitle: 'Share your day' }).catch((e) => { if (!/cancel/i.test(String((e && e.message) || e))) showBox(); }); return true; }
+      try { navigator.clipboard.writeText(txt).then(() => toast('Copied'), showBox); } catch (e) { showBox(); }
+    }
+    return false;
+  };
+  sh.save = () => {
+    sh.collect();
+    if (toMin(F.start) == null || toMin(F.end) == null) return fail(sh, 'Pick both times.');
+    if (!validTz(F.tz)) return fail(sh, 'Choose a time zone.');
+    const wasToday = S.sel === todayS();
+    closeSheet();
+    commit('', [{ col: 'prefs', id: 'main', data: F }], 'none');
+    if (wasToday) S.sel = todayS();
+    S.lastToday = todayS();
+    ensureWindow(); render();
+    toast('Settings saved');
+  };
+  openSheet(sh);
+}
+
+/* ---------- events ---------- */
+sb.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-s]');
+  if (!el || !SH || el.disabled) return;
+  const a = el.dataset.s;
+  if (a === 'close') { closeSheet(); return; }
+  if (SH.collect) SH.collect();
+  const cur = SH;
+  const closed = cur.on ? cur.on(a, el) : false;
+  if (!closed && SH === cur) {
+    sb.innerHTML = cur.draw();
+    if (cur.refocus) { const f = document.getElementById(cur.refocus); cur.refocus = ''; if (f) f.focus(); }
+  }
+});
+sb.addEventListener('input', (ev) => { if (SH && SH.input) SH.input(ev.target); });
+sb.addEventListener('change', (ev) => { if (SH && SH.input) SH.input(ev.target); });
+sb.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Enter' || ev.isComposing) return;
+  const id = ev.target.id || '';
+  if (id === 'f-cl-new' || id === 'f-st-new') { ev.preventDefault(); const b = sb.querySelector(`[data-s="${id === 'f-cl-new' ? 'cl-add' : 'st-add'}"]`); if (b) b.click(); }
+  else if (/^f-(cl|st)-/.test(id)) ev.preventDefault();
+});
+$('#sf').addEventListener('submit', (ev) => { ev.preventDefault(); if (SH && SH.save) SH.save(); });
+dlg.addEventListener('click', (ev) => { if (ev.target === dlg && !(SH && SH.busy)) closeSheet(); });
+dlg.addEventListener('cancel', (ev) => { if (SH && SH.busy) ev.preventDefault(); });
+dlg.addEventListener('close', () => { if (!dlg.open) SH = null; });
+
+$('#onb').addEventListener('click', (ev) => {
+  const b = ev.target.closest('[data-o]');
+  if (!b || !OB || b.disabled) return;
+  const a = b.dataset.o;
+  if (a === 'next') {
+    if (OB.step === 2) {
+      const c = document.getElementById('o-country'), z = document.getElementById('o-tz');
+      if (c) OB.country = c.value;
+      if (z) OB.tz = z.value;
+      if (!validTz(OB.tz)) { OB.err = 'Choose a time zone.'; drawOnb(false); return; }
+      if (!OB.country) { OB.err = 'Choose your country or region.'; drawOnb(false); return; }
+    }
+    OB.err = ''; OB.step = Math.min(3, OB.step + 1); drawOnb(true);
+  } else if (a === 'back') { OB.err = ''; OB.step = Math.max(1, OB.step - 1); drawOnb(true); }
+  else if (a === 'ck') {
+    const k = b.dataset.k;
+    OB[k] = !OB[k];
+    b.setAttribute('aria-checked', String(OB[k]));
+    b.querySelector('.cb').classList.toggle('on', OB[k]);
+    const acc = $('#onb [data-o="accept"]');
+    if (acc) acc.disabled = !(OB.age && OB.terms && OB.privacy);
+  } else if (a === 'terms') docSheet('terms');
+  else if (a === 'privacy') docSheet('privacy');
+  else if (a === 'rights') rightsSheet();
+  else if (a === 'browser') { OB.browser = true; OB.step = 1; drawOnb(true); }
+  else if (a === 'accept') acceptTerms();
+});
+$('#onb').addEventListener('change', (ev) => {
+  if (!OB) return;
+  if (ev.target.id === 'o-country') OB.country = ev.target.value;
+  if (ev.target.id === 'o-tz') { OB.tz = ev.target.value; const p = document.getElementById('o-now'); if (p) p.textContent = tzPreview(OB.tz); }
+});
+
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-act]');
+  if (!el || el.closest('dialog') || el.closest('#onb')) return;
+  const a = el.dataset.act;
+  if (a === 'undo') { hideToast(); undo(1); return; }
+  if (!S.ready || needsOnb()) { if (!['tab', 'today', 'day', 'wk'].includes(a)) return; }
+  const find = () => dayEntries(S.sel).find((x) => x.key === el.dataset.key);
+  switch (a) {
+    case 'day': S.sel = dt(el.dataset.date) || S.sel; break;
+    case 'wk': S.sel = addDays(S.sel, +el.dataset.n); break;
+    case 'today': S.sel = todayS(); break;
+    case 'tab': S.tab = ['day', 'goals', 'routine'].includes(el.dataset.tab) ? el.dataset.tab : 'day'; window.scrollTo(0, 0); break;
+    case 'gear': settingsSheet(); return;
+    case 'toggle': { const e = find(); if (e) commit('', [patchEntry(e, { done: !e.done })], 'none'); return; }
+    case 'check': { const e = find(); if (e) toggleCheck(e, el.dataset.cid); return; }
+    case 'open': { const e = find(); if (e) itemSheet({ mode: e.rid ? 'inst' : 'edit', entry: e }); return; }
+    case 'new': itemSheet({ mode: 'new', kind: el.dataset.kind === 'commit' ? 'commit' : 'task' }); return;
+    case 'fab':
+      if (S.tab === 'goals') goalSheet(null, 'target');
+      else if (S.tab === 'routine') itemSheet({ mode: 'new', kind: 'commit', routineOnly: true });
+      else itemSheet({ mode: 'new', kind: 'task' });
+      return;
+    case 'disrupt': disruptSheet(); return;
+    case 'install':
+      if (installEvt) { const ev = installEvt; ev.prompt(); ev.userChoice.finally(() => { installEvt = null; render(); }); }
+      else installSheet();
+      return;
+    case 'install-later': snooze('installSnooze', 7); return;
+    case 'backup': exportSheet(() => closeSheet()); return;
+    case 'backup-later': snooze('backupSnooze', 3); return;
+    case 'shuffle': case 'fit': reshuffleNow(); return;
+    case 'bring': { const t = todayS(), l = oldTasks(); commit(`Brought ${l.length} to today`, l.map((i) => ({ col: 'items', id: i.id, data: { ...i, date: t, start: '' } }))); return; }
+    case 'bringday': { const t = todayS(), l = unfinishedOn(S.sel); commit(`Moved ${l.length} to today`, l.map((e) => patchEntry(e, { date: t, start: '' }))); return; }
+    case 'letgo': commit('Let go', oldTasks().map((i) => ({ col: 'items', id: i.id, data: { ...i, dropped: true } }))); return;
+    case 'newgoal': goalSheet(null, el.dataset.type); return;
+    case 'goal': { const g = S.goals.get(el.dataset.id); if (g) goalSheet(g); return; }
+    case 'log': logGoal(el.dataset.id); return;
+    case 'step': { const g = S.goals.get(el.dataset.id); if (g) commit('', [{ col: 'goals', id: g.id, data: { ...g, steps: g.steps.map((s) => (s.id === el.dataset.cid ? { ...s, done: !s.done } : s)) } }], 'none'); return; }
+    case 'routine': { const r = S.routines.get(el.dataset.id); if (r) itemSheet({ mode: 'routine', routine: r }); return; }
+    case 'newroutine': itemSheet({ mode: 'new', kind: 'commit', routineOnly: true }); return;
+    case 'preset': { const p = PRESETS[el.dataset.p]; if (p) itemSheet({ mode: 'new', kind: 'commit', routineOnly: true, preset: p }); return; }
+    default: return;
+  }
+  ensureWindow();
+  render();
+});
+
+/* ---------- clock ---------- */
+function tick() {
+  if (!S.sel) return;
+  const t = todayS();
+  if (t !== S.lastToday) { if (S.sel === S.lastToday) S.sel = t; S.lastToday = t; ensureWindow(); render(); return; }
+  if (S.tab !== 'day') return;
+  renderHeader();
+  if (S.sel !== t || !S.ready) return;
+  const E = dayEntries(t), sched = E.filter((e) => e.s != null), n = nowMin();
+  if (t + sigOf(sched, n) !== S.sig) { renderDay(); return; }
+  const nc = $('#v-day .now');
+  if (nc) nc.outerHTML = nowCard(sched, E.filter((e) => e.s == null && !e.dropped), n);
+  const bar = $('#v-day .daybar');
+  if (bar) bar.outerHTML = dayBar(sched, true, n);
+  const nl = $('#v-day .nowl .t');
+  if (nl) nl.textContent = fT(n);
+}
+setInterval(tick, 20000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushSave(); else tick(); });
+
+boot();
+}
+</script>
+</body>
+</html>
